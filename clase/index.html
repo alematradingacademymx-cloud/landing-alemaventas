@@ -49,12 +49,71 @@ main { padding: 6px max(8px, env(safe-area-inset-right, 0px)) 24px max(8px, env(
 #p-pips, #p-bidask, #p-diapositivas { color-scheme: dark; }
 :root[data-tema="light"] .marca img { filter: brightness(.25); }
 #pizarra-env { padding: 10px max(8px, env(safe-area-inset-right, 0px)) 0 max(8px, env(safe-area-inset-left, 0px)); max-width: 1500px; margin: 0 auto; }
+/* Cronómetro de la clase: discreto en la barra; el mentor lo programa y lo inicia */
+.crono { position: relative; }
+.crono-btn { display: inline-flex; align-items: center; gap: 8px; border: 1px solid var(--borde); background: var(--pista); color: var(--ink); font: 600 .86rem var(--font);
+  padding: 7px 12px; border-radius: 99px; cursor: pointer; font-variant-numeric: tabular-nums; transition: border-color .2s, background .2s, color .2s; }
+.crono-btn:hover { border-color: var(--brand); }
+.crono-btn .pt { width: 8px; height: 8px; border-radius: 50%; background: var(--muted); flex: none; }
+.crono-btn .rest { font-size: 1rem; letter-spacing: .02em; }
+.crono-btn small { font-weight: 500; color: var(--muted); font-size: .76rem; }
+.crono[data-estado="corre"] .pt { background: #2BD49A; box-shadow: 0 0 0 0 rgb(43 212 154 / .6); animation: latido 2s infinite; }
+.crono[data-estado="pausa"] .pt { background: var(--brand); }
+.crono[data-aviso="poco"] .crono-btn { border-color: rgb(254 166 33 / .7); background: rgb(254 166 33 / .14); color: var(--on-ink); }
+.crono[data-aviso="poco"] .pt { background: var(--brand); animation: latidoA 1.2s infinite; }
+.crono[data-aviso="fin"] .crono-btn { border-color: rgb(242 54 69 / .7); background: rgb(242 54 69 / .16); color: #FF6B78; }
+.crono[data-aviso="fin"] .pt { background: #F23645; animation: none; }
+:root[data-tema="light"] .crono[data-aviso="fin"] .crono-btn { color: #C62835; }
+@keyframes latido { 0% { box-shadow: 0 0 0 0 rgb(43 212 154 / .55); } 70% { box-shadow: 0 0 0 7px rgb(43 212 154 / 0); } 100% { box-shadow: 0 0 0 0 rgb(43 212 154 / 0); } }
+@keyframes latidoA { 0% { box-shadow: 0 0 0 0 rgb(254 166 33 / .6); } 70% { box-shadow: 0 0 0 7px rgb(254 166 33 / 0); } 100% { box-shadow: 0 0 0 0 rgb(254 166 33 / 0); } }
+/* barra de avance: línea delgada en el borde de abajo de la barra */
+.crono-avance { position: absolute; left: 0; bottom: -1px; height: 2px; width: 0; background: linear-gradient(90deg, #2BD49A, var(--brand)); transition: width 1s linear, opacity .3s; opacity: 0; pointer-events: none; }
+.crono-avance.ver { opacity: .9; }
+.crono[data-aviso="fin"] ~ .crono-avance, .crono-avance.fin { background: #F23645; }
+/* panel para programar (solo lo usa el mentor) */
+.crono-panel { position: absolute; top: calc(100% + 10px); right: 0; z-index: 20; width: 290px; padding: 14px; border-radius: 14px; background: var(--fondo); border: 1px solid var(--borde);
+  box-shadow: 0 18px 50px rgb(0 0 0 / .45); display: grid; gap: 12px; }
+:root[data-tema="light"] .crono-panel { background: #fff; box-shadow: 0 18px 50px rgb(20 30 50 / .18); }
+.crono-panel[hidden] { display: none; }
+.crono-panel h4 { margin: 0; font-size: .78rem; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: .08em; }
+.crono-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.crono-chips button { border: 1px solid var(--borde); background: var(--pista); color: var(--ink); font: 600 .82rem var(--font); padding: 6px 10px; border-radius: 9px; cursor: pointer; }
+.crono-chips button[aria-pressed="true"] { border-color: var(--brand); background: var(--on); color: var(--on-ink); }
+.crono-min { display: flex; align-items: center; gap: 8px; font-size: .84rem; color: var(--muted); }
+.crono-min input { width: 70px; border: 1px solid var(--borde); background: var(--pista); color: var(--ink); font: 600 .9rem var(--font); padding: 6px 8px; border-radius: 9px; }
+.crono-acc { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.crono-acc button { border: 1px solid var(--borde); background: var(--pista); color: var(--ink); font: 600 .86rem var(--font); padding: 9px; border-radius: 10px; cursor: pointer; }
+.crono-acc .pri { grid-column: 1 / -1; background: var(--brand); border-color: var(--brand); color: #1C1300; }
+.crono-acc button:disabled { opacity: .45; cursor: default; }
+.crono-nota { margin: 0; font-size: .76rem; color: var(--muted); }
+.crono-fin { border-color: rgb(242 54 69 / .45); }
+.crono-fin b { font-size: .95rem; }
+.crono-fin .crono-chips button { flex: 1; padding: 9px 0; border-color: var(--brand); color: var(--on-ink); background: var(--on); }
+.crono-no { border: 1px solid var(--borde); background: transparent; color: var(--muted); font: 500 .84rem var(--font); padding: 8px; border-radius: 10px; cursor: pointer; }
+.crono-no:hover { color: var(--ink); }
+@media (max-width: 560px) { .crono-btn small { display: none; } }
 @media (max-width: 560px) { .marca small, kbd { display: none; } .seg button, .btn { padding: 7px 10px; } }
 </style>
 </head>
 <body>
 <header class="barra">
   <div class="marca"><img src="../images/alema_iso.png.png" alt="ALEMA"><div><b>ALEMA</b><small>Clase en vivo · terminal, pizarra, pips, bid y ask y diapositivas</small></div></div>
+  <div class="crono" id="crono" data-estado="listo">
+    <button type="button" class="crono-btn" id="cronoBtn" title="Cronómetro de la clase" aria-haspopup="dialog" aria-expanded="false"><span class="pt"></span><span class="rest" id="cronoTxt">40:00</span><small id="cronoSub">Iniciar clase</small></button>
+    <div class="crono-panel" id="cronoPanel" role="dialog" aria-label="Programar la clase" hidden>
+      <h4>Duración de la clase</h4>
+      <div class="crono-chips" id="cronoChips"><button type="button" data-min="30">30 min</button><button type="button" data-min="40">40 min</button><button type="button" data-min="60">1 h</button><button type="button" data-min="90">1 h 30</button></div>
+      <label class="crono-min">Otra: <input type="number" id="cronoMin" min="1" max="300" step="1"> minutos</label>
+      <div class="crono-acc"><button type="button" class="pri" id="cronoIniciar">▶ Iniciar clase</button><button type="button" id="cronoMas">+5 min</button><button type="button" id="cronoReiniciar">↺ Reiniciar</button></div>
+      <p class="crono-nota" id="cronoNota">Los alumnos ven el tiempo que falta en la barra. A los 5 minutos del final se pone en ámbar.</p>
+    </div>
+    <div class="crono-panel crono-fin" id="cronoFin" role="dialog" aria-label="Se acabó el tiempo" hidden>
+      <b>Se acabó el tiempo de la clase</b>
+      <p class="crono-nota">¿Quieres extender la clase?</p>
+      <div class="crono-chips"><button type="button" data-ext="5">+5 min</button><button type="button" data-ext="10">+10 min</button><button type="button" data-ext="15">+15 min</button></div>
+      <button type="button" class="crono-no" id="cronoNo">No, terminar la clase</button>
+    </div>
+  </div>
   <div class="seg" role="tablist" aria-label="Herramienta">
     <button type="button" role="tab" data-p="terminal" aria-pressed="true" aria-selected="true">📈 Terminal</button>
     <button type="button" role="tab" data-p="pizarra" aria-pressed="false" aria-selected="false">✏️ Pizarra</button>
@@ -67,6 +126,7 @@ main { padding: 6px max(8px, env(safe-area-inset-right, 0px)) 24px max(8px, env(
     <button type="button" data-tema="light" aria-pressed="false" title="Modo claro">☀️</button>
   </div>
   <button type="button" class="btn" id="completa" title="Pantalla completa">⛶ Pantalla completa</button>
+  <div class="crono-avance" id="cronoAvance"></div>
 </header>
 
 <main>
@@ -131,6 +191,58 @@ main { padding: 6px max(8px, env(safe-area-inset-right, 0px)) 24px max(8px, env(
   else if (marcos[destino]) { actual = destino; }
   ponerTema(tema); verPanel(actual);
   window.addEventListener('hashchange', function () { var h = location.hash.replace('#', ''); if (marcos[h] && h !== actual) verPanel(h); });
+})();
+</script>
+<script>
+// Cronómetro de la clase: guarda el estado en este navegador, así sigue corriendo aunque recargues la página
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var caja = $('crono'), btn = $('cronoBtn'), txt = $('cronoTxt'), sub = $('cronoSub'), panel = $('cronoPanel'), avance = $('cronoAvance');
+  var finP = $('cronoFin'), bIni = $('cronoIniciar'), bMas = $('cronoMas'), bRe = $('cronoReiniciar'), inMin = $('cronoMin'), nota = $('cronoNota');
+  var POCO = 5 * 60000, s;
+  try { s = JSON.parse(localStorage.getItem('clase_crono')); } catch (e) {}
+  if (!s || !s.dur) s = { dur: 40 * 60000, fin: 0, resta: 0, estado: 'listo' };
+  var guardar = function () { try { localStorage.setItem('clase_crono', JSON.stringify(s)); } catch (e) {} };
+  var dd = function (n) { return (n < 10 ? '0' : '') + n; };
+  var fmt = function (ms) { var t = Math.ceil(Math.max(0, ms) / 1000), h = Math.floor(t / 3600), m = Math.floor(t % 3600 / 60), sg = t % 60; return (h ? h + ':' + dd(m) : m) + ':' + dd(sg); };
+  var hora = function (ts) { return new Date(ts).toLocaleTimeString('es-MX', { hour: 'numeric', minute: '2-digit' }); };
+  function resta() { return s.estado === 'corre' ? s.fin - Date.now() : s.estado === 'pausa' ? s.resta : s.estado === 'fin' ? 0 : s.dur; }
+  function pintar() {
+    var r = resta();
+    if (s.estado === 'corre' && r <= 0) { s.estado = 'fin'; s.preguntar = true; guardar(); r = 0; }
+    finP.hidden = !(s.estado === 'fin' && s.preguntar); if (!finP.hidden) panel.hidden = true;
+    caja.dataset.estado = s.estado;
+    caja.dataset.aviso = s.estado === 'fin' ? 'fin' : (s.estado === 'corre' || s.estado === 'pausa') && r <= POCO ? 'poco' : '';
+    txt.textContent = s.estado === 'fin' ? '0:00' : fmt(r);
+    sub.textContent = s.estado === 'listo' ? 'Iniciar clase' : s.estado === 'corre' ? (r <= POCO ? 'últimos minutos' : 'restantes') : s.estado === 'pausa' ? 'en pausa' : 'Clase terminada';
+    btn.title = s.estado === 'corre' ? 'Termina a las ' + hora(s.fin) : 'Cronómetro de la clase';
+    var hecho = s.estado === 'listo' ? 0 : 1 - r / s.dur;
+    avance.style.width = Math.min(100, Math.max(0, hecho * 100)) + '%'; avance.classList.toggle('ver', s.estado !== 'listo'); avance.classList.toggle('fin', s.estado === 'fin');
+    bIni.textContent = s.estado === 'corre' ? '⏸ Pausar' : s.estado === 'pausa' ? '▶ Reanudar' : s.estado === 'fin' ? '▶ Iniciar otra vez' : '▶ Iniciar clase';
+    bMas.disabled = s.estado === 'listo';
+    nota.textContent = s.estado === 'corre' ? 'Termina a las ' + hora(s.fin) + '. A los 5 minutos del final se pone en ámbar.' : 'Los alumnos ven el tiempo que falta en la barra. A los 5 minutos del final se pone en ámbar.';
+    document.querySelectorAll('#cronoChips button').forEach(function (b) { b.setAttribute('aria-pressed', String(+b.dataset.min * 60000 === s.dur)); });
+    if (document.activeElement !== inMin) inMin.value = Math.round(s.dur / 60000);
+  }
+  function ponerDur(min) { min = Math.max(1, Math.min(300, Math.round(min) || 40)); var antes = s.dur; s.dur = min * 60000;
+    if (s.estado === 'corre') s.fin += s.dur - antes; else if (s.estado === 'pausa') s.resta += s.dur - antes; else if (s.estado === 'fin') s.estado = 'listo';
+    guardar(); pintar(); }
+  btn.addEventListener('click', function (e) { e.stopPropagation(); panel.hidden = !panel.hidden; btn.setAttribute('aria-expanded', String(!panel.hidden)); });
+  document.addEventListener('click', function (e) { if (!panel.hidden && !caja.contains(e.target)) { panel.hidden = true; btn.setAttribute('aria-expanded', 'false'); } });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !panel.hidden) { panel.hidden = true; btn.setAttribute('aria-expanded', 'false'); } });
+  document.querySelectorAll('#cronoChips button').forEach(function (b) { b.addEventListener('click', function () { ponerDur(+b.dataset.min); }); });
+  inMin.addEventListener('change', function () { ponerDur(+inMin.value); });
+  bIni.addEventListener('click', function () {
+    if (s.estado === 'corre') { s.resta = s.fin - Date.now(); s.estado = 'pausa'; }
+    else if (s.estado === 'pausa') { s.fin = Date.now() + s.resta; s.estado = 'corre'; }
+    else { s.preguntar = false; s.fin = Date.now() + s.dur; s.estado = 'corre'; panel.hidden = true; btn.setAttribute('aria-expanded', 'false'); }
+    guardar(); pintar(); });
+  bMas.addEventListener('click', function () { if (s.estado === 'corre') s.fin += POCO; else if (s.estado === 'pausa') s.resta += POCO; else if (s.estado === 'fin') { s.fin = Date.now() + POCO; s.estado = 'corre'; s.preguntar = false; } s.dur += POCO; guardar(); pintar(); });
+  // al terminar: preguntar si se extiende (no se cierra nada)
+  finP.querySelectorAll('[data-ext]').forEach(function (b) { b.addEventListener('click', function () { var ms = +b.dataset.ext * 60000; s.fin = Date.now() + ms; s.dur += ms; s.estado = 'corre'; s.preguntar = false; guardar(); pintar(); }); });
+  $('cronoNo').addEventListener('click', function () { s.preguntar = false; guardar(); pintar(); });
+  bRe.addEventListener('click', function () { s.preguntar = false; s.estado = 'listo'; s.fin = 0; s.resta = 0; guardar(); pintar(); });
+  pintar(); setInterval(pintar, 1000);
 })();
 </script>
 </body>
