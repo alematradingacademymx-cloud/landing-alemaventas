@@ -299,8 +299,22 @@ body.con-cuenta #bCuenta { display: none; }
 @media (max-width: 1640px) { .av-largo { display: none; } }
 @media (max-width: 1500px) { .av-largo2 { display: none; } #bInd, #bReplay { font-size: 0; gap: 0; } }
 @media (max-width: 1400px) { .av-corto { display: none; } }
-@media (max-width: 1100px) { #bCuenta { display: none !important; } .av-flot { display: block; position: absolute; left: 50%; bottom: 62px; transform: translateX(-50%); z-index: 7; background: var(--ambar); color: #1C1300; font-weight: 700;
-    border-radius: 99px; padding: 11px 18px; box-shadow: 0 10px 26px rgb(0 0 0 / .45); white-space: nowrap; font-size: 14px; } body.con-cuenta .av-flot { display: none; } }
+/* lo que no cabe pasa al menú "⋯" (ver BARRA en cuenta.js); si ni así cabe, la cuenta pasa a la píldora flotante */
+.en-mas { display: none !important; }
+body.cta-flot #bCuenta { display: none !important; }
+body.cta-flot .av-flot { display: block; position: absolute; left: 50%; bottom: 62px; transform: translateX(-50%); z-index: 7; background: var(--ambar); color: #1C1300; font-weight: 700;
+  border-radius: 99px; padding: 11px 18px; box-shadow: 0 10px 26px rgb(0 0 0 / .45); white-space: nowrap; font-size: 14px; }
+body.con-cuenta .av-flot { display: none !important; }
+#menuMas { position: fixed; z-index: 60; min-width: 230px; padding: 6px; border-radius: 12px; background: var(--panel); border: 1px solid var(--linea); box-shadow: 0 14px 34px rgb(0 0 0 / .4); display: grid; gap: 2px; }
+#menuMas[hidden] { display: none; }
+#menuMas button { display: flex; align-items: center; gap: 10px; width: 100%; padding: 9px 10px; border-radius: 8px; color: var(--tinta); font: inherit; font-size: 13.5px; text-align: left; white-space: nowrap; }
+#menuMas button:hover, #menuMas button:focus-visible { background: var(--panel2); outline: 0; }
+#menuMas .ico { width: 20px; display: grid; place-items: center; font-size: 15px; color: var(--tenue); }
+#menuMas .ico svg { width: 18px; height: 18px; }
+#menuMas .mm-cta { color: var(--ambar); font-weight: 700; }
+#bMas.on { background: var(--panel2); }
+/* en celular la barra se desliza de lado, pero el botón "⋯" se queda siempre visible a la derecha */
+#bMas { position: sticky; right: 0; z-index: 2; background: var(--panel); flex: none; }
 </style>
 </head>
 <body>
@@ -322,6 +336,8 @@ body.con-cuenta #bCuenta { display: none; }
     <button class="tb av-cta" id="bCuenta" title="Gratis: dibujos e indicadores sin límite">Crear mi cuenta gratis</button>
     <button class="tb" id="bFoto" title="Guardar imagen"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="13" r="3.2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8 7l1.5-2h5L16 7" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
     <button class="tb" id="bPantalla" title="Pantalla completa"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
+    <button class="tb" id="bMas" hidden title="Más opciones" aria-haspopup="true" aria-expanded="false"><svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.8" fill="currentColor"/><circle cx="12" cy="12" r="1.8" fill="currentColor"/><circle cx="19" cy="12" r="1.8" fill="currentColor"/></svg></button>
+    <div id="menuMas" role="menu" hidden></div>
   </header>
   <nav id="izq" aria-label="Herramientas de dibujo"></nav>
   <main id="zona">
@@ -1193,7 +1209,7 @@ function imagenConMarca() {
 function armarArriba() {
   $("#tfs").innerHTML = TFS.map(t => `<button class="tb tf" data-tf="${t.k}">${t.l}</button>`).join("");
   $("#tfs").addEventListener("click", e => { const b = e.target.closest("[data-tf]"); if (b) cambiarTf(TFS.find(t => t.k === b.dataset.tf)); });
-  $("#bSimbolo").onclick = ventanaSimbolos; $("#bInd").onclick = () => conCuenta("indicador", ventanaIndicadores); $("#bReplay").onclick = iniciarReplay;
+  $("#bSimbolo").onclick = ventanaSimbolos; $("#bInd").onclick = () => conCuenta("indicador", ventanaIndicadores); $("#bReplay").onclick = () => S.replay ? salirReplay() : conCuenta("repeticion", iniciarReplay);
   $("#tipo").onchange = e => { S.tipo = e.target.value; guardar("tipo", S.tipo); armarDatos(); pedirDibujo(); }; $("#tipo").value = S.tipo;
   $("#bFoto").onclick = () => conCuenta("guardar", () => { const a = document.createElement("a"); a.download = `AlemaView_${S.a.s}_${S.tf.l}.png`; a.href = imagenConMarca(); a.click(); });
   $("#bTema").onclick = () => aplicarTema(COL.bg === "#FFFFFF" ? "oscuro" : "claro"); aplicarTema(leer("tema", "oscuro"));
@@ -1649,11 +1665,69 @@ const ACC = (() => {
   return { iniciar, salir, pedirCuenta };
 })();
 
+/* ---------- barra superior que se ajusta al ancho ----------
+   Mide la barra: si no cabe, manda al menú "⋯" los botones en este orden (primero lo menos usado) hasta que quepa.
+   Si aun así no cabe, "Crear mi cuenta gratis" pasa a la píldora flotante. */
+const BARRA = (() => {
+  const ORDEN = ["bPantalla", "bFoto", "bInscribete", "bMaterial", "bApoyo", "bTema", "bReplay", "bInd"];
+  const NOMBRE = { bPantalla: "Pantalla completa", bFoto: "Guardar imagen", bInscribete: "Inscríbete al Programa Académico", bMaterial: "Material gratis",
+    bApoyo: "Apoya para que siga gratis", bInd: "Indicadores" };
+  const ICONO = { bInscribete: "🎓", bMaterial: "📚", bApoyo: "♥" };
+  const $b = id => document.getElementById(id);
+  let ajustando = false;
+  function ajustar() {
+    const h = $b("arriba"), mas = $b("bMas"); if (!h || !mas || ajustando) return; ajustando = true;
+    try {
+      cerrar(); ORDEN.forEach(id => $b(id) && $b(id).classList.remove("en-mas")); document.body.classList.remove("cta-flot"); mas.hidden = true;
+      const cabe = () => h.scrollWidth <= h.clientWidth + 1;
+      const ocultoPorCss = () => ORDEN.some(id => $b(id) && getComputedStyle($b(id)).display === "none");
+      if (cabe() && !ocultoPorCss()) return;
+      mas.hidden = false;
+      for (const id of ORDEN) { if (cabe()) break; const e = $b(id); if (e) e.classList.add("en-mas"); }
+      if (!cabe() && !document.body.classList.contains("con-cuenta")) document.body.classList.add("cta-flot");
+    } finally { ajustando = false; }
+  }
+  function etiqueta(id) {
+    if (id === "bReplay") return typeof S !== "undefined" && S.replay ? "Salir de repetición" : "Repetición";
+    if (id === "bTema") return ($b("bTema").title || "Cambiar tema");
+    return NOMBRE[id];
+  }
+  function cerrar() { const m = $b("menuMas"); if (m && !m.hidden) { m.hidden = true; $b("bMas").classList.remove("on"); $b("bMas").setAttribute("aria-expanded", "false"); } }
+  function abrir() {
+    const m = $b("menuMas"), mas = $b("bMas"); if (!m.hidden) return cerrar();
+    const ids = ORDEN.slice().reverse().filter(id => $b(id) && getComputedStyle($b(id)).display === "none");
+    m.innerHTML = ""; ids.forEach(id => {
+      const o = $b(id), it = document.createElement("button"), ico = document.createElement("span"), svg = o.querySelector("svg");
+      it.setAttribute("role", "menuitem"); ico.className = "ico"; if (svg && !ICONO[id]) ico.appendChild(svg.cloneNode(true)); else ico.textContent = ICONO[id] || "";
+      it.append(ico, document.createTextNode(etiqueta(id))); if (id === "bInscribete") it.classList.add("mm-cta");
+      it.onclick = () => { cerrar(); o.click(); }; m.appendChild(it);
+    });
+    const r = mas.getBoundingClientRect(); m.hidden = false;
+    m.style.top = (r.bottom + 6) + "px"; m.style.left = Math.max(8, Math.min(window.innerWidth - m.offsetWidth - 8, r.right - m.offsetWidth)) + "px";
+    mas.classList.add("on"); mas.setAttribute("aria-expanded", "true"); const p = m.querySelector("button"); if (p) p.focus();
+  }
+  function iniciar() {
+    $b("bMas").onclick = e => { e.stopPropagation(); abrir(); };
+    document.addEventListener("click", e => { if (!e.target.closest("#menuMas, #bMas")) cerrar(); });
+    document.addEventListener("keydown", e => { if (e.key === "Escape") cerrar(); });
+    window.addEventListener("resize", ajustar);
+    // se vuelve a medir cuando cambia algo de la barra (entrar/salir de la cuenta, textos de botones)
+    let pend = false; const pedir = () => { if (!pend) { pend = true; requestAnimationFrame(() => { pend = false; ajustar(); }); } };
+    new MutationObserver(ms => { if (ms.some(m => !(m.target.closest && m.target.closest("#bMas, #menuMas")) && !(m.target.parentElement && m.target.parentElement.closest("#menuMas")))) pedir(); })
+      .observe($b("arriba"), { subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: ["hidden"] });
+    const conCta = () => document.body.classList.contains("con-cuenta"); let antes = conCta();
+    new MutationObserver(() => { const ahora = conCta(); if (ahora !== antes) { antes = ahora; pedir(); } }).observe(document.body, { attributes: true, attributeFilter: ["class"] });
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(ajustar);
+    ajustar();
+  }
+  return { iniciar, ajustar };
+})();
+
 </script>
 <script>
 // Arranque: la gráfica carga de inmediato (sin cuenta); la sesión guardada se revisa en paralelo.
 (function () {
-  window.iniciarPlataforma(); ACC.iniciar();
+  window.iniciarPlataforma(); ACC.iniciar(); BARRA.iniciar();
   document.getElementById("bCuenta").onclick = document.getElementById("bCuentaMovil").onclick = () => window.pedirCuenta("boton");
   document.getElementById("bApoyo").onclick = () => window.ventanaApoyo();
   document.getElementById("bMaterial").onclick = () => window.ventanaMaterial();
