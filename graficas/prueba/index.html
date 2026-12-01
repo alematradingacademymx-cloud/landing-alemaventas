@@ -518,11 +518,51 @@ async function actualizarVivo() {
     if (S.a !== a || S.tf !== tf || S.todo !== v || S.replay) return;
     const alFinal = S.der >= S.b.length - 1, antes = v.length;
     fusionarVivo(v, L, tf, a);
+    const uv = v[v.length - 1]; uv.cReal = uv.c; VIVO.pt = L.pt || (L.length ? L[L.length - 1].t + 60000 : 0); VIVO.ok = Date.now();
     armarDatos(); if (alFinal) S.der += v.length - antes;
     pedirDibujo(); VIVO.fallos = 0;
   } catch (e) { VIVO.fallos++; if (VIVO.fallos >= 3) VIVO.espera = Date.now() + 5 * 60000; console.warn("Precio en vivo no disponible:", e.message); }
   finally { VIVO.ocupado = false; }
 }
+
+/* ---------- movimiento entre actualizaciones ----------
+   Cripto: operaciones reales de Binance al instante (websocket).
+   Lo demás: entre una actualización real y otra, el último precio se mueve de 1 a 3 pipetas, siempre dentro del máximo y el
+   mínimo reales de la vela (nunca dibuja mechas falsas) y cerca del último precio real. Cuando llega el precio real, la vela
+   toma su valor real (fusionarVivo la rearma desde los datos). */
+const TICK = { ws: null, sim: null, rearmar: false };
+function velaViva() { // la última vela, solo si es la vela en curso
+  if (S.replay || !S.todo || !S.todo.real) return null; const u = S.todo[S.todo.length - 1], now = Date.now();
+  return u && now >= u.t && now < u.t + tfMs() ? u : null; }
+function refrescarVela() { if (S.tipo === "heikin") TICK.rearmar = true; else pedirDibujo(); }
+function pasoSimulado() {
+  TICK.sim = setTimeout(pasoSimulado, 700 + Math.random() * 1600);
+  if (document.hidden || BINANCE[S.a.s] || S.arrastre) return;
+  const u = velaViva(), now = Date.now(); if (!u || u.cReal === undefined) return;
+  if (!VIVO.ok || now - VIVO.ok > 120000 || !VIVO.pt || now - VIVO.pt > 10 * 60000) return; // mercado cerrado o sin precio real reciente
+  const pip = 10 ** -S.a.d, lo = Math.max(u.l, u.cReal - 5 * pip), hi = Math.min(u.h, u.cReal + 5 * pip); if (hi - lo < 2 * pip) return;
+  const paso = (1 + Math.floor(Math.random() * 3)) * pip, haciaReal = u.c < u.cReal ? 1 : u.c > u.cReal ? -1 : 0;
+  const dir = haciaReal && Math.random() < .6 ? haciaReal : Math.random() < .5 ? 1 : -1;
+  const p = Math.min(hi, Math.max(lo, Math.round((u.c + dir * paso) / pip) * pip)); if (p === u.c) return;
+  u.c = p; refrescarVela();
+}
+function conectarTicks() {
+  if (TICK.ws) { TICK.ws.onclose = TICK.ws.onmessage = null; try { TICK.ws.close(); } catch (e) {} TICK.ws = null; }
+  const a = S.a, par = BINANCE[a.s]; if (!par || !S.todo || !S.todo.real || typeof WebSocket === "undefined") return;
+  let ws; try { ws = new WebSocket(`wss://stream.binance.com:9443/ws/${par.toLowerCase()}@aggTrade`); } catch (e) { return; }
+  TICK.ws = ws;
+  ws.onmessage = ev => {
+    if (S.a !== a || S.replay) return; let m; try { m = JSON.parse(ev.data); } catch (e) { return; }
+    const v = S.todo, ult = v[v.length - 1], ms = tfMs(), T = m.T; if (!ult || !T || T < ult.t) return;
+    let aj = VIVO.ajuste[a.s] || 0; if (Math.abs(aj) > ult.c * .01) aj = 0;
+    const p = +m.p + aj, vol = Math.round(+m.p * +m.q);
+    if (T >= ult.t + ms) { const alFinal = S.der >= S.b.length - 1;
+      v.push({ t: ult.t + Math.floor((T - ult.t) / ms) * ms, o: p, h: p, l: p, c: p, v: vol, vivo: true }); armarDatos(); if (alFinal) S.der += 1; pedirDibujo(); return; }
+    ult.c = p; ult.h = Math.max(ult.h, p); ult.l = Math.min(ult.l, p); ult.v += vol; refrescarVela();
+  };
+  ws.onclose = () => { if (TICK.ws === ws) { TICK.ws = null; setTimeout(() => { if (!TICK.ws && S.a === a) conectarTicks(); }, 5000); } };
+}
+setInterval(() => { if (TICK.rearmar) { TICK.rearmar = false; armarDatos(); pedirDibujo(); } }, 500);
 
 /* ALEMA Gráficas · indicadores y osciladores (cálculo puro sobre las velas). */
 "use strict";
@@ -1177,7 +1217,7 @@ async function cargar(a, tf, mantenerT) {
   S.dib = (leer("dib_" + a.s, []) || []).filter(d => d && d.pts); S.idSig = S.dib.reduce((m, d) => Math.max(m, d.id || 0), 0) + 1; S.sel = null; barraDib();
   S.escalas = {}; armarDatos();
   if (tDer && !S.replay) S.der = idxDeT(tDer); else S.der = S.b.length - 1 + 6;
-  armarLeyenda(); pedirDibujo(); actualizarVivo();
+  armarLeyenda(); pedirDibujo(); actualizarVivo(); conectarTicks();
 }
 const cambiarTf = tf => cargar(S.a, tf, true);
 const cambiarActivo = a => cargar(a, S.tf, false);
@@ -1413,7 +1453,8 @@ async function iniciar() {
   const u = leer("ultimo", null), a = u && ACTIVOS.find(x => x.s === u.s) || ACTIVOS[0], tf = u && TFS.find(x => x.k === u.tf) || TFS[5];
   await cargar(a, tf, false);
   setInterval(() => { if (!S.replay && !S.arrastre) pedirDibujo(); }, 1000); // cuenta regresiva de la vela
-  setInterval(actualizarVivo, 30000); // precio en vivo
+  setInterval(actualizarVivo, 15000); // precio en vivo
+  pasoSimulado(); // pipetas entre actualizaciones
   document.addEventListener("visibilitychange", () => { if (!document.hidden) actualizarVivo(); });
 }
 window.iniciarPlataforma = iniciar; // la arranca el acceso (acceso.js) cuando la sesión es válida
