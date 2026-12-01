@@ -490,3 +490,16 @@ body.temario-abierto { overflow: hidden; }
 @media (min-width: 1401px) { .menu { gap: 0; } .menu a { padding: 8px 8px; } }
 @media (min-width: 901px) and (max-width: 980px) { .marca span { display: none; } }
 @media (max-width: 960px) { .menu a { padding: 8px 3px; font-size: .74rem; } }
+/* ALEMA View en la portada */
+.av-promo { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 34px; padding: 26px 30px; align-items: center; }
+.av-promo .acciones { display: flex; gap: 10px; flex-wrap: wrap; }
+.av-promo .letra-chica { margin: 14px 0 0; font-size: .78rem; color: var(--tenue); }
+.av-ventana { display: block; border-radius: 14px; overflow: hidden; border: 1px solid rgb(255 255 255 / .1); background: #0B0F17; box-shadow: 0 30px 60px -30px rgb(0 0 0 / .9); text-decoration: none; transition: transform .25s, border-color .25s; }
+.av-ventana:hover { transform: translateY(-3px); border-color: rgb(254 166 33 / .45); }
+.av-ventana .av-barra { display: flex; align-items: center; gap: 6px; padding: 9px 12px; background: #151A24; border-bottom: 1px solid rgb(255 255 255 / .06); }
+.av-ventana .av-barra i { width: 9px; height: 9px; border-radius: 50%; background: #3A4252; }
+.av-ventana .av-barra span { margin-left: 8px; font-size: .72rem; color: var(--tenue); background: rgb(255 255 255 / .05); padding: 3px 10px; border-radius: 99px; }
+.av-ventana img { display: block; width: 100%; height: auto; }
+.av-promo h2.av-nombre { font-size: clamp(1.7rem, 3.4vw, 2.4rem); }
+.av-nombre em { font-style: normal; color: var(--ambar); }
+@media (max-width: 900px) { .av-promo { grid-template-columns: 1fr; padding: 20px; } .av-promo .acciones .btn { flex: 1 1 200px; } }
