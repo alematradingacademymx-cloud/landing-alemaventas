@@ -266,6 +266,41 @@ body.con-cuenta #bCuenta { display: none; }
     border-radius: 99px; padding: 11px 18px; box-shadow: 0 10px 26px rgb(0 0 0 / .45); white-space: nowrap; font-size: 14px; }
   body.con-cuenta .av-flot { display: none; }
 }
+
+/* apoyo voluntario */
+.av-apoyo { background: none; }
+.av-montos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.av-monto { display: grid; place-items: center; gap: 0; padding: 14px 6px; border-radius: 12px; border: 1px solid var(--ambar); background: rgb(254 166 33 / .1); color: var(--tinta); text-decoration: none; font-size: 22px; font-weight: 800; }
+.av-monto small { font-size: 11px; font-weight: 600; color: var(--tenue); }
+.av-monto:hover { background: var(--ambar); color: #1C1300; } .av-monto:hover small { color: #1C1300; }
+.av-cambio a { color: var(--azul); font-weight: 600; }
+/* globo de datos: se esconde cuando estorba */
+#muestra { display: none !important; } /* sin globo de fuente de datos */
+/* cargador neutro */
+#cargando { position: absolute; inset: 0 68px 28px 0; z-index: 5; display: grid; place-content: center; grid-auto-flow: column; gap: 10px; align-items: center; background: var(--bg); color: var(--tenue); font-size: 13px; }
+#cargando[hidden] { display: none; }
+.giro { width: 18px; height: 18px; border-radius: 50%; border: 2px solid var(--linea); border-top-color: var(--ambar); animation: giro .8s linear infinite; }
+@keyframes giro { to { transform: rotate(360deg); } }
+
+/* marca Alema View dentro de la gráfica (abajo a la izquierda, lejos de la flecha) */
+#marcaAV { position: absolute; left: 12px; bottom: 40px; z-index: 4; display: flex; align-items: center; gap: 7px; padding: 5px 11px 5px 9px; border-radius: 99px;
+  background: var(--vidrio); border: 1px solid var(--linea); backdrop-filter: blur(8px); color: var(--tinta); font-size: 12px; font-weight: 700; letter-spacing: .02em; pointer-events: none; opacity: .9; }
+#marcaAV i { width: 15px; height: 14px; background: var(--ambar); -webkit-mask: var(--logo) center / contain no-repeat; mask: var(--logo) center / contain no-repeat; }
+/* material gratis */
+.av-mat { display: grid; gap: 8px; }
+.av-guia { display: grid; grid-template-columns: 40px 1fr auto; align-items: center; gap: 12px; padding: 10px 12px; border: 1px solid var(--linea); border-radius: 12px; background: var(--panel2); }
+.av-port { width: 40px; height: 50px; border-radius: 6px; display: grid; place-items: center; font-size: 20px; background: linear-gradient(160deg, #1B2A4A, #0E1626); border: 1px solid rgb(254 166 33 / .45); }
+.av-guia b { font-size: 14px; line-height: 1.3; }
+.av-abrir { background: var(--ambar); color: #1C1300 !important; border-radius: 9px; padding: 8px 14px; font-weight: 700; font-size: 13px; text-decoration: none; }
+.av-abrir:hover { background: #FFB84D; }
+@media (max-width: 700px) { #marcaAV { bottom: 36px; font-size: 11px; } }
+
+/* que todo quepa en la barra en pantallas medianas */
+@media (max-width: 1640px) { .av-largo { display: none; } }
+@media (max-width: 1500px) { .av-largo2 { display: none; } #bInd, #bReplay { font-size: 0; gap: 0; } }
+@media (max-width: 1400px) { .av-corto { display: none; } }
+@media (max-width: 1100px) { #bCuenta { display: none !important; } .av-flot { display: block; position: absolute; left: 50%; bottom: 62px; transform: translateX(-50%); z-index: 7; background: var(--ambar); color: #1C1300; font-weight: 700;
+    border-radius: 99px; padding: 11px 18px; box-shadow: 0 10px 26px rgb(0 0 0 / .45); white-space: nowrap; font-size: 14px; } body.con-cuenta .av-flot { display: none; } }
 </style>
 </head>
 <body>
@@ -281,7 +316,8 @@ body.con-cuenta #bCuenta { display: none; }
     <span class="espacio"></span>
     <button class="tb" id="bTema" title="Cambiar a modo claro"></button>
     <button class="tb" id="bUsuario" hidden></button>
-    <a class="tb av-apoyo" id="bApoyo" href="https://alematradingacademy.com.mx/#programa" target="_blank" rel="noopener" title="Aportación voluntaria para que Alema View siga gratis">♥ Apoya para que siga gratis</a>
+    <button class="tb av-apoyo" id="bApoyo" title="Aportación voluntaria para que Alema View siga gratis">♥<span class="av-corto"> Apoya</span><span class="av-largo"> para que siga gratis</span></button>
+    <button class="tb av-sec" id="bMaterial" title="Guías de apoyo gratis de ALEMA Trading Academy">📚<span class="av-corto"> Material</span><span class="av-largo2"> gratis</span></button>
     <a class="tb av-sec" id="bInscribete" href="https://alematradingacademy.com.mx/#programa" target="_blank" rel="noopener" title="Programa Académico de ALEMA Trading Academy">Inscríbete</a>
     <button class="tb av-cta" id="bCuenta" title="Gratis: dibujos e indicadores sin límite">Crear mi cuenta gratis</button>
     <button class="tb" id="bFoto" title="Guardar imagen"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="13" r="3.2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8 7l1.5-2h5L16 7" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
@@ -293,7 +329,9 @@ body.con-cuenta #bCuenta { display: none; }
     <div id="avMejoras">Alema View sigue creciendo: estamos agregando mejoras para darte la mejor experiencia.<button id="avMejorasX" aria-label="Cerrar aviso">×</button></div>
     <div id="leyenda"></div>
     <button id="bCuentaMovil" class="av-flot">Crear mi cuenta gratis · sin límites</button>
-    <div id="muestra">Datos de muestra</div>
+    <div id="muestra" hidden></div>
+    <div id="marcaAV" aria-hidden="true"><i></i>Alema View</div>
+    <div id="cargando" hidden><span class="giro"></span>Cargando velas…</div>
     <button id="irPresente" title="Ir a la última vela" aria-label="Ir a la última vela"><svg viewBox="0 0 24 24"><path d="M6 6l6 6-6 6M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
     <div id="barraDib" hidden></div>
     <div id="avisoHerr" hidden></div>
@@ -308,6 +346,8 @@ body.con-cuenta #bCuenta { display: none; }
 window.GRAFICAS_DATOS = "https://raw.githubusercontent.com/alematradingacademymx-cloud/landing-alemaventas/graficas-datos/";
 // Cuentas (gratis, mentores y admin): Apps Script "ALEMA Gráficas · Accesos".
 window.GRAFICAS_ACCESO = "https://script.google.com/macros/s/AKfycbzIGhCQnSQfqjnI_ghaROiW5GoiatmNLrEiyZkGsDcizizMuVeB4wX_7Do1p2Br19ZB/exec";
+// Aportación voluntaria: links de Clip por monto (si alguno está vacío, ese botón abre WhatsApp con el monto).
+window.APOYO_CLIP = { 50: "", 100: "", 200: "" };
 </script>
 <script>
 /* ALEMA Gráficas · activos, temporalidades y datos.
@@ -669,6 +709,7 @@ function iman(i, p, y, pa) { const b = S.b[Math.max(0, Math.min(S.b.length - 1, 
 function botonPresente() {
   const b = document.getElementById("irPresente"); if (!b || !S.b.length) return;
   const lejos = iDeX(plotW()) < S.b.length - 1.5; b.classList.toggle("ver", lejos);
+  const mu = document.getElementById("muestra"); if (mu) mu.classList.toggle("oculto", lejos || !!S.replay);
   b.style.right = (W - plotW() + 14) + "px"; b.style.bottom = (EJE_T + 40) + "px";
 }
 function irAlPresente() {
@@ -1058,7 +1099,11 @@ function marcarArriba() { $("#simbolo").textContent = S.a.s; document.querySelec
 async function cargar(a, tf, mantenerT) {
   const tFin = S.replay ? S.todo[S.replay.fin] && S.todo[S.replay.fin].t : null, tDer = mantenerT ? tDeIdx(S.der) : null;
   S.a = a; S.tf = tf; marcarArriba(); guardar("ultimo", { s: a.s, tf: tf.k });
-  S.todo = await cargarVelas(a, tf); const mu = $("#muestra"); mu.hidden = false;
+  const mu = $("#muestra"), carga = $("#cargando"), enCache = !!CACHE_VELAS[a.s + "|" + tf.k];
+  if (!enCache && carga) { carga.hidden = false; mu.hidden = true; }
+  try { S.todo = await cargarVelas(a, tf); } finally { if (carga) carga.hidden = true; }
+  if (S.a !== a || S.tf !== tf) return; // el usuario ya eligió otro activo mientras cargaba
+  mu.hidden = false;
   mu.textContent = S.todo.real ? `Velas reales · ${S.todo.fuente || "Yahoo Finanzas"}${S.todo.fuente === "Dukascopy" ? (S.todo.mezcla ? " (volumen de ticks) + Yahoo en lo más antiguo" : " (volumen de ticks)") : ""} · actualizado ${new Date(S.todo.act).toLocaleString("es-MX", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" })}` : "Datos de muestra";
   if (S.replay && tFin) { let i = S.todo.findIndex(x => x.t > tFin); S.replay.fin = (i < 0 ? S.todo.length : i) - 1; }
   S.dib = (leer("dib_" + a.s, []) || []).filter(d => d && d.pts); S.idSig = S.dib.reduce((m, d) => Math.max(m, d.id || 0), 0) + 1; S.sel = null; barraDib();
@@ -1278,12 +1323,12 @@ function ventanaDibujo(orig) {
 /* ---------- repetición (replay) ---------- */
 function iniciarReplay() {
   if (S.replay) return salirReplay();
-  S.replay = { eligiendo: true, fin: S.todo.length - 1, vel: 1, timer: null }; $("#bReplay").classList.add("on"); $("#replayAviso").hidden = false; elegirHerr("cursor");
+  S.replay = { eligiendo: true, fin: S.todo.length - 1, vel: 1, timer: null }; $("#bReplay").classList.add("on"); $("#bReplay").lastChild.textContent = "Salir de repetición"; $("#replayAviso").hidden = false; elegirHerr("cursor");
 }
 function textoReplay() { const b = S.todo[S.replay.fin]; $("#rFecha").textContent = b ? fmtT(b.t, true) : ""; $("#rPlay").textContent = S.replay.timer ? "⏸" : "▶"; }
 function pasoReplay() { if (!S.replay || S.replay.fin >= S.todo.length - 1) { pausarReplay(); return; } const enVista = iDeX(plotW()) >= S.b.length - 2; S.replay.fin++; armarDatos(); if (enVista) S.der += 1; textoReplay(); pedirDibujo(); }
 function pausarReplay() { if (S.replay && S.replay.timer) { clearInterval(S.replay.timer); S.replay.timer = null; textoReplay(); } }
-function salirReplay() { pausarReplay(); S.replay = null; $("#replay").hidden = true; $("#replayAviso").hidden = true; $("#bReplay").classList.remove("on"); armarDatos(); S.der = S.b.length - 1 + 6; pedirDibujo(); }
+function salirReplay() { $("#bReplay").lastChild.textContent = "Repetición"; pausarReplay(); S.replay = null; $("#replay").hidden = true; $("#replayAviso").hidden = true; $("#bReplay").classList.remove("on"); armarDatos(); S.der = S.b.length - 1 + 6; pedirDibujo(); }
 function armarReplay() {
   $("#rPlay").onclick = () => { if (S.replay.timer) return pausarReplay(); S.replay.timer = setInterval(pasoReplay, 1000 / S.replay.vel); textoReplay(); };
   $("#rPaso").onclick = () => { pausarReplay(); pasoReplay(); };
@@ -1350,7 +1395,7 @@ const ACC = (() => {
         <button class="av-pri" id="avOk">Crear mi cuenta gratis</button>
         <p class="av-legal">Al crear tu cuenta aceptas el <a href="/graficas/privacidad/" target="_blank" rel="noopener">aviso de privacidad</a> y que ALEMA Trading Academy te contacte por WhatsApp.</p>
         <p class="av-cambio">¿Ya tienes cuenta? <button type="button" data-vista="entrar">Inicia sesión</button></p>` : `
-        <label class="av-c">WhatsApp o usuario<input type="text" id="avU" autocomplete="username" autocapitalize="none" spellcheck="false" placeholder="Tu WhatsApp (o tu usuario de mentor)"></label>
+        <label class="av-c">WhatsApp<input type="text" id="avU" autocomplete="username" autocapitalize="none" spellcheck="false" placeholder="Tu WhatsApp a 10 dígitos"></label>
         <label class="av-c">Contraseña<span class="av-ver"><input type="password" id="avC" autocomplete="current-password"><button type="button" data-ver="avC" aria-label="Mostrar u ocultar la contraseña">👁</button></span></label>
         <p class="err-v" id="avE" hidden></p>
         <button class="av-pri" id="avOk">Entrar</button>
@@ -1373,7 +1418,7 @@ const ACC = (() => {
         if (d.clave.length < 8) return err("Tu contraseña debe tener al menos 8 caracteres.");
       } else {
         d = { usuario: $a("avU").value.trim(), clave: $a("avC").value };
-        if (!d.usuario || !d.clave) return err("Escribe tu WhatsApp (o usuario) y tu contraseña.");
+        if (!d.usuario || !d.clave) return err("Escribe tu WhatsApp y tu contraseña.");
       }
       b.disabled = true; b.textContent = vista === "registro" ? "Creando tu cuenta…" : "Entrando…";
       try {
@@ -1387,6 +1432,34 @@ const ACC = (() => {
     };
     setTimeout(() => { const c = $a("avN") || $a("avU"); if (c) c.focus(); }, 60);
   }
+  /* ---------- aportación voluntaria (Clip $50 / $100 / $200 o WhatsApp) ---------- */
+  function ventanaApoyo() {
+    const L = window.APOYO_CLIP || {}, WA = "https://wa.me/528136462129?text=";
+    const ir = m => L[m] || WA + encodeURIComponent(`¡Hola! Quiero apoyar a Alema View con $${m} MXN.`);
+    abrirVentana(`<header>Apoya para que siga gratis<button data-cerrar>×</button></header>
+      <div class="cuerpo av-cuenta">
+        <p class="av-txt">Alema View es y seguirá siendo gratis. Si te sirve, puedes hacer una aportación voluntaria para ayudarnos a mantenerla y seguir agregando mejoras. ¡Gracias! 🧡</p>
+        <div class="av-montos">${[50, 100, 200].map(m => `<a class="av-monto" href="${ir(m)}" target="_blank" rel="noopener">$${m}<small>MXN</small></a>`).join("")}</div>
+        <p class="av-legal">Pago seguro con Clip.</p>
+        <p class="av-cambio">¿Prefieres transferencia u otra cantidad? <a href="${WA + encodeURIComponent("¡Hola! Quiero hacer una aportación a Alema View por transferencia.")}" target="_blank" rel="noopener">Escríbenos por WhatsApp</a></p>
+      </div>`).querySelector(".ven").classList.add("ven-av");
+  }
+  /* ---------- material de apoyo gratis (el mismo del portal) ---------- */
+  let materialCache = null;
+  async function ventanaMaterial() {
+    const v = abrirVentana(`<header>📚 Material de apoyo gratis<button data-cerrar>×</button></header>
+      <div class="cuerpo av-cuenta"><p class="av-txt">Guías de ALEMA Trading Academy para aprender a usar las herramientas de tus gráficas. Gratis con tu cuenta de Alema View.</p>
+      <div id="avMat" class="av-mat"><p class="av-legal"><span class="giro"></span> Cargando material…</p></div>
+      <p class="av-cambio">¿Quieres aprender con un mentor en vivo? <a href="https://alematradingacademy.com.mx/#programa" target="_blank" rel="noopener">Conoce el Programa Académico</a></p></div>`);
+    v.querySelector(".ven").classList.add("ven-av");
+    try { if (!materialCache) { const j = await api("material"); if (j.ok) materialCache = j.material; } } catch (e) {}
+    const caja = $a("avMat"); if (!caja) return;
+    if (!materialCache || !materialCache.length) { caja.innerHTML = '<p class="av-legal">Muy pronto encontrarás aquí material de apoyo gratis.</p>'; return; }
+    const libre = window.CUENTA && window.CUENTA.ok;
+    caja.innerHTML = materialCache.map((m, i) => `<div class="av-guia"><span class="av-port">📘</span><b>${esc(m.nombre)}</b>
+      ${libre ? `<a class="av-abrir" href="${esc(m.url)}" target="_blank" rel="noopener">Abrir</a>` : `<button class="av-abrir" data-mat="${i}">Abrir</button>`}</div>`).join("");
+    caja.onclick = e => { if (e.target.closest("[data-mat]")) { cerrarVentana(); pedirCuenta("material", ventanaMaterial); } };
+  }
   /* ---------- menú de usuario (barra de arriba) ---------- */
   function menuUsuario() {
     const b = $a("bUsuario"); if (!b) return; b.hidden = false; b.innerHTML = `👤 ${esc(S2.yo.nombre)} ▾`;
@@ -1394,7 +1467,15 @@ const ACC = (() => {
       ${S2.yo.rol === "admin" ? '<button data-op="usuarios">👥 Usuarios y accesos</button>' : ""}<button data-op="clave">🔑 Cambiar mi contraseña</button><button data-op="salir">⎋ Salir</button>`,
       op => op === "usuarios" ? panelUsuarios() : op === "clave" ? miClave() : salir(), true);
   }
-  async function salir() { try { await api("salir"); } catch (e) {} borrarSes(); location.reload(); }
+  // Salir sin recargar: la gráfica sigue ahí y vuelve a verse como invitado
+  async function salir() {
+    try { await api("salir"); } catch (e) {}
+    borrarSes(); S2.token = ""; S2.yo = null; window.CUENTA = null;
+    document.body.classList.remove("con-cuenta"); const b = $a("bUsuario"); if (b) { b.hidden = true; b.innerHTML = ""; }
+    try { cerrarMenu(); cerrarVentana(); } catch (e) {}
+    try { if (S.herr !== "cursor") elegirHerr("cursor"); } catch (e) {}
+    aviso("Cerraste sesión");
+  }
   function aviso(t) { let a = $a("avisoAcc"); if (!a) { a = document.createElement("div"); a.id = "avisoAcc"; document.body.appendChild(a); } a.textContent = t; a.hidden = false; clearTimeout(aviso.t); aviso.t = setTimeout(() => a.hidden = true, 3200); }
   function miClave() {
     const v = abrirVentana(`<header>Cambiar mi clave<button data-cerrar>×</button></header><div class="cuerpo cfg">
@@ -1415,7 +1496,7 @@ const ACC = (() => {
     const equipo = j.usuarios.filter(u => u.rol !== "publico"), publico = j.usuarios.filter(u => u.rol === "publico").sort((x, y) => String(y.creado).localeCompare(String(x.creado)));
     const filas = equipo.map(u => `<div class="filaU"><div class="infoU"><div class="lin"><b>${esc(u.nombre)}</b>${chip(u.rol === "admin" ? "Admin" : "Mentor", u.rol === "admin" ? "am" : "az")}${u.activo ? chip("Activo", "ve") : chip("Desactivado", "ro")}</div>
         <small>@${esc(u.usuario)} · último acceso: ${fecha(u.ultimo)}</small></div>
-      <div class="accU">${u.usuario === S2.yo.usuario ? '<small class="tu">Tú</small>' : `<button data-u="editar" data-id="${esc(u.usuario)}">Editar</button><button data-u="activar" data-id="${esc(u.usuario)}">${u.activo ? "Desactivar" : "Activar"}</button><button data-u="borrar" data-id="${esc(u.usuario)}" class="peligro">Borrar</button>`}</div></div>`).join("");
+      <div class="accU">${String(u.usuario) === String(S2.yo.usuario) ? '<small class="tu">Tú</small>' : `<button data-u="editar" data-id="${esc(u.usuario)}">Editar</button><button data-u="activar" data-id="${esc(u.usuario)}">${u.activo ? "Desactivar" : "Activar"}</button><button data-u="borrar" data-id="${esc(u.usuario)}" class="peligro">Borrar</button>`}</div></div>`).join("");
     const filasP = publico.map(u => `<div class="filaU"><div class="infoU"><div class="lin"><b>${esc(u.nombre)}</b>${chip("Cuenta gratis", "am")}${u.activo ? "" : chip("Desactivado", "ro")}</div>
         <small><a href="https://wa.me/52${esc(u.usuario)}" target="_blank" rel="noopener" style="color:inherit">WhatsApp ${esc(u.usuario)}</a> · se registró: ${fecha(u.creado)} · último acceso: ${fecha(u.ultimo)}</small></div>
       <div class="accU"><button data-u="activar" data-id="${esc(u.usuario)}">${u.activo ? "Desactivar" : "Activar"}</button><button data-u="borrar" class="peligro" data-id="${esc(u.usuario)}">Borrar</button></div></div>`).join("") || '<p class="nota-v">Todavía no hay registros.</p>';
@@ -1428,7 +1509,7 @@ const ACC = (() => {
     v.querySelector(".ven").classList.add("ven-u");
     v.addEventListener("click", async e => {
       const t = e.target.closest("[data-tab]"); if (t) { v.querySelectorAll("[data-tab]").forEach(b => b.classList.toggle("on", b === t)); v.querySelectorAll("[data-sec]").forEach(s => s.hidden = s.dataset.sec !== t.dataset.tab); return; }
-      const b = e.target.closest("[data-u]"); if (!b) return; const u = j.usuarios.find(x => x.usuario === b.dataset.id);
+      const b = e.target.closest("[data-u]"); if (!b) return; const u = j.usuarios.find(x => String(x.usuario) === b.dataset.id);
       if (b.dataset.u === "nuevo") return formUsuario(null);
       if (b.dataset.u === "editar") return formUsuario(u);
       if (b.dataset.u === "activar") { const r = await api("activar", { usuario: u.usuario, activo: !u.activo }); if (!r.ok) return aviso("⚠️ " + r.error); aviso(u.activo ? `${u.nombre} ya no puede entrar` : `${u.nombre} puede volver a entrar`); return panelUsuarios(u.rol === "publico" ? "p" : "u"); }
@@ -1453,7 +1534,7 @@ const ACC = (() => {
       if ((nuevo || d.clave) && d.clave.length < 8) return mal("La clave debe tener al menos 8 caracteres.");
       const r = await api("guardarUsuario", d); if (!r.ok) return mal(r.error); aviso(nuevo ? `✓ ${d.nombre} agregado` : "✓ Cambios guardados"); panelUsuarios(); };
   }
-  window.pedirCuenta = pedirCuenta;
+  window.pedirCuenta = pedirCuenta; window.ventanaApoyo = ventanaApoyo; window.ventanaMaterial = ventanaMaterial;
   return { iniciar, salir, pedirCuenta };
 })();
 
@@ -1463,6 +1544,8 @@ const ACC = (() => {
 (function () {
   window.iniciarPlataforma(); ACC.iniciar();
   document.getElementById("bCuenta").onclick = document.getElementById("bCuentaMovil").onclick = () => window.pedirCuenta("boton");
+  document.getElementById("bApoyo").onclick = () => window.ventanaApoyo();
+  document.getElementById("bMaterial").onclick = () => window.ventanaMaterial();
   const av = document.getElementById("avMejoras"), z = document.getElementById("zona");
   let cerrado = false; try { cerrado = localStorage.getItem("alemaview_aviso") === "1"; } catch (e) {}
   av.hidden = cerrado; z.classList.toggle("con-aviso", !cerrado);
