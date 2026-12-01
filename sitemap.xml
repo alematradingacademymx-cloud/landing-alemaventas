@@ -12,6 +12,12 @@
     <loc>https://alematradingacademy.com.mx/lab/privacidad/</loc>
     <lastmod>2026-11-19</lastmod>
   </url>
+  <url>
+    <loc>https://alematradingacademy.com.mx/graficas/</loc>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
   <url><loc>https://alematradingacademy.com.mx/noticias/</loc><changefreq>daily</changefreq><priority>0.8</priority></url>
   <url><loc>https://alematradingacademy.com.mx/noticias/n/toma-de-utilidades-en-ia-y-semiconductores-frena-el-avance-de-wall-str/</loc><lastmod>2026-11-25</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
   <url><loc>https://alematradingacademy.com.mx/noticias/n/el-mercado-de-criptomonedas-bajo-presion-bitcoin-rompe-el-soporte-clav/</loc><lastmod>2026-11-25</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>

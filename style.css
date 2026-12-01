@@ -489,3 +489,4 @@ body.temario-abierto { overflow: hidden; }
 .barra .vidrio { gap: 20px; }
 @media (min-width: 1401px) { .menu { gap: 0; } .menu a { padding: 8px 8px; } }
 @media (min-width: 901px) and (max-width: 980px) { .marca span { display: none; } }
+@media (max-width: 960px) { .menu a { padding: 8px 3px; font-size: .74rem; } }
