@@ -463,6 +463,67 @@ async function cargarVelas(a, tf) {
   return (CACHE_VELAS[k] = velasMuestra(a, tf));
 }
 
+/* ---------- precio en vivo ----------
+   Las velas de GitHub se actualizan cada pocas horas. Cada 30 s se piden las velas de 1 minuto recientes
+   (cripto: Binance directo; lo demás: servidor de Alema View, que las toma de Yahoo) y se unen a la gráfica:
+   así la última vela, el precio y la cuenta regresiva van al momento, como en TradingView. */
+const VIVO = { ajuste: {}, fallos: 0, espera: 0, ocupado: false };
+const BINANCE = { BTCUSD: "BTCUSDT", ETHUSD: "ETHUSDT", SOLUSD: "SOLUSDT", XRPUSD: "XRPUSDT" };
+async function velasVivo(a, desde) { // desde: segundos → [{t,o,h,l,c,v}] de 1 minuto (+ v.px precio más reciente)
+  if (BINANCE[a.s]) {
+    let out = [], ini = desde * 1000;
+    for (let n = 0; n < 3; n++) {
+      const k = await fetch(`https://api.binance.com/api/v3/klines?symbol=${BINANCE[a.s]}&interval=1m&startTime=${ini}&limit=1000`).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); });
+      out = out.concat(k.map(x => ({ t: x[0], o: +x[1], h: +x[2], l: +x[3], c: +x[4], v: Math.round(+x[7]) })));
+      if (k.length < 1000) break; ini = k[k.length - 1][0] + 60000;
+    }
+    return out;
+  }
+  const api = window.GRAFICAS_ACCESO; if (!api) throw new Error("sin servidor");
+  const j = await fetch(`${api}?vivo=${encodeURIComponent(a.s)}&desde=${desde}`).then(r => r.json());
+  if (!j.ok) throw new Error(j.error || "sin datos");
+  const v = j.k.length ? decodificar(j) : [];
+  if (j.px != null && j.pt) { v.px = j.px / 10 ** j.d; v.pt = j.pt * 1000; }
+  return v;
+}
+const mediana = x => { const y = [...x].sort((p, q) => p - q); return y[y.length >> 1]; };
+// une las velas de 1 minuto (L) a las velas guardadas (v) de la temporalidad tf; siempre parte de lo guardado para no duplicar
+function fusionarVivo(v, L, tf, a) {
+  if (v.base === undefined) { v.base = v.length; v.ultBase = { ...v[v.length - 1] }; }
+  v.length = v.base; v[v.length - 1] = { ...v.ultBase };
+  if (!L.length) return;
+  const ms = tf.min * 60000, ult = v[v.length - 1], m = new Map(L.map(x => [x.t, x]));
+  // diferencia de nivel entre fuentes (p. ej. oro de futuros vs. contado): se mide donde ambas tienen la misma vela
+  const dif = []; if (m.has(ult.t)) dif.push(ult.o - m.get(ult.t).o);
+  for (let i = v.length - 2; i >= Math.max(0, v.length - 30); i--) { const x = m.get(v[i].t + ms - 60000); if (x) dif.push(v[i].c - x.c); }
+  if (dif.length) VIVO.ajuste[a.s] = mediana(dif);
+  let aj = VIVO.ajuste[a.s] || 0; if (Math.abs(aj) > ult.c * .01) aj = 0;
+  let cur = ult;
+  const poner = (t, o, h, l, c, vol) => {
+    if (t < cur.t + ms) { cur.h = Math.max(cur.h, h); cur.l = Math.min(cur.l, l); cur.c = c; if (cur !== ult || cur.vivo) cur.v += vol; return; }
+    let bt = cur.t + Math.floor((t - cur.t) / ms) * ms;
+    if (a.sesion && tf.min < 1440 && t - cur.t > 6 * 36e5) bt = t; // nueva sesión de bolsa: la vela empieza en la apertura
+    cur = { t: bt, o, h, l, c, v: vol, vivo: true }; v.push(cur);
+  };
+  L.forEach(x => { if (x.t >= ult.t) poner(x.t, x.o + aj, x.h + aj, x.l + aj, x.c + aj, x.v); });
+  if (L.px && L.pt && L.pt >= cur.t && L.pt < cur.t + ms) { const p = L.px + aj; cur.c = p; cur.h = Math.max(cur.h, p); cur.l = Math.min(cur.l, p); }
+}
+async function actualizarVivo() {
+  if (VIVO.ocupado || S.replay || !S.todo || !S.todo.real || document.hidden || Date.now() < VIVO.espera) return;
+  const a = S.a, tf = S.tf, v = S.todo; VIVO.ocupado = true;
+  try {
+    const ult = v.base === undefined ? v[v.length - 1] : v.ultBase;
+    const desde = Math.floor(Math.max(ult.t, Date.now() - 30 * 36e5) / 1000);
+    const L = await velasVivo(a, desde);
+    if (S.a !== a || S.tf !== tf || S.todo !== v || S.replay) return;
+    const alFinal = S.der >= S.b.length - 1, antes = v.length;
+    fusionarVivo(v, L, tf, a);
+    armarDatos(); if (alFinal) S.der += v.length - antes;
+    pedirDibujo(); VIVO.fallos = 0;
+  } catch (e) { VIVO.fallos++; if (VIVO.fallos >= 3) VIVO.espera = Date.now() + 5 * 60000; console.warn("Precio en vivo no disponible:", e.message); }
+  finally { VIVO.ocupado = false; }
+}
+
 /* ALEMA Gráficas · indicadores y osciladores (cálculo puro sobre las velas). */
 "use strict";
 const NaNs = n => new Array(n).fill(NaN);
@@ -1116,7 +1177,7 @@ async function cargar(a, tf, mantenerT) {
   S.dib = (leer("dib_" + a.s, []) || []).filter(d => d && d.pts); S.idSig = S.dib.reduce((m, d) => Math.max(m, d.id || 0), 0) + 1; S.sel = null; barraDib();
   S.escalas = {}; armarDatos();
   if (tDer && !S.replay) S.der = idxDeT(tDer); else S.der = S.b.length - 1 + 6;
-  armarLeyenda(); pedirDibujo();
+  armarLeyenda(); pedirDibujo(); actualizarVivo();
 }
 const cambiarTf = tf => cargar(S.a, tf, true);
 const cambiarActivo = a => cargar(a, S.tf, false);
@@ -1352,6 +1413,8 @@ async function iniciar() {
   const u = leer("ultimo", null), a = u && ACTIVOS.find(x => x.s === u.s) || ACTIVOS[0], tf = u && TFS.find(x => x.k === u.tf) || TFS[5];
   await cargar(a, tf, false);
   setInterval(() => { if (!S.replay && !S.arrastre) pedirDibujo(); }, 1000); // cuenta regresiva de la vela
+  setInterval(actualizarVivo, 30000); // precio en vivo
+  document.addEventListener("visibilitychange", () => { if (!document.hidden) actualizarVivo(); });
 }
 window.iniciarPlataforma = iniciar; // la arranca el acceso (acceso.js) cuando la sesión es válida
 
