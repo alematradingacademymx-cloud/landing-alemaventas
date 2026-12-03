@@ -315,6 +315,16 @@ body.con-cuenta .av-flot { display: none !important; }
 #bMas.on { background: var(--panel2); }
 /* en celular la barra se desliza de lado, pero el botón "⋯" se queda siempre visible a la derecha */
 #bMas { position: sticky; right: 0; z-index: 2; background: var(--panel); flex: none; }
+/* precio de venta (bid) y de compra (ask) debajo del nombre del activo, como en TradingView */
+.ley-ba { display: flex; align-items: center; margin: 2px 0 4px; pointer-events: auto; width: max-content; cursor: default; }
+.ley-ba[hidden] { display: none; }
+.ley-ba .vt, .ley-ba .cp { display: grid; padding: 3px 10px; border-radius: 6px; min-width: 86px; line-height: 1.15; }
+.ley-ba .vt { background: rgb(242 54 69 / .12); border: 1px solid rgb(242 54 69 / .55); color: #F23645; }
+.ley-ba .cp { background: rgb(41 98 255 / .12); border: 1px solid rgb(41 98 255 / .55); color: #2962FF; text-align: right; }
+.ley-ba small { font-size: 9.5px; font-weight: 700; letter-spacing: .08em; opacity: .85; }
+.ley-ba b { font-size: 14px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.ley-ba .sp { position: relative; z-index: 1; margin: 0 -3px; padding: 1px 6px; border-radius: 5px; background: var(--panel); border: 1px solid var(--linea); color: var(--tenue); font-size: 11px; font-variant-numeric: tabular-nums; }
+@media (max-width: 700px) { .ley-ba .vt, .ley-ba .cp { min-width: 70px; padding: 2px 7px; } .ley-ba b { font-size: 12.5px; } }
 </style>
 </head>
 <body>
@@ -546,7 +556,7 @@ async function actualizarVivo() {
    Lo demás: entre una actualización real y otra, el último precio se mueve de 1 a 3 pipetas, siempre dentro del máximo y el
    mínimo reales de la vela (nunca dibuja mechas falsas) y cerca del último precio real. Cuando llega el precio real, la vela
    toma su valor real (fusionarVivo la rearma desde los datos). */
-const TICK = { ws: null, sim: null, rearmar: false };
+const TICK = { ws: null, sim: null, rearmar: false, ultBA: 0 };
 function velaViva() { // la última vela, solo si es la vela en curso
   if (S.replay || !S.todo || !S.todo.real) return null; const u = S.todo[S.todo.length - 1], now = Date.now();
   return u && now >= u.t && now < u.t + tfMs() ? u : null; }
@@ -565,12 +575,16 @@ function pasoSimulado() {
 function conectarTicks() {
   if (TICK.ws) { TICK.ws.onclose = TICK.ws.onmessage = null; try { TICK.ws.close(); } catch (e) {} TICK.ws = null; }
   const a = S.a, par = BINANCE[a.s]; if (!par || !S.todo || !S.todo.real || typeof WebSocket === "undefined") return;
-  let ws; try { ws = new WebSocket(`wss://stream.binance.com:9443/ws/${par.toLowerCase()}@aggTrade`); } catch (e) { return; }
+  const sym = par.toLowerCase();
+  let ws; try { ws = new WebSocket(`wss://stream.binance.com:9443/stream?streams=${sym}@aggTrade/${sym}@bookTicker`); } catch (e) { return; }
   TICK.ws = ws;
   ws.onmessage = ev => {
-    if (S.a !== a || S.replay) return; let m; try { m = JSON.parse(ev.data); } catch (e) { return; }
-    const v = S.todo, ult = v[v.length - 1], ms = tfMs(), T = m.T; if (!ult || !T || T < ult.t) return;
-    let aj = VIVO.ajuste[a.s] || 0; if (Math.abs(aj) > ult.c * .01) aj = 0;
+    if (S.a !== a || S.replay) return; let m; try { m = JSON.parse(ev.data); m = m.data || m; } catch (e) { return; }
+    const v = S.todo, ult = v[v.length - 1], ms = tfMs(), T = m.T;
+    let aj = VIVO.ajuste[a.s] || 0; if (ult && Math.abs(aj) > ult.c * .01) aj = 0;
+    if (m.e === undefined && m.b !== undefined && m.a !== undefined) { // libro de órdenes: mejor precio de venta (bid) y de compra (ask)
+      LIBRO[a.s] = { b: +m.b + aj, a: +m.a + aj, t: Date.now() }; if (Date.now() - TICK.ultBA > 250) { TICK.ultBA = Date.now(); pedirDibujo(); } return; }
+    if (!ult || !T || T < ult.t) return;
     const p = +m.p + aj, vol = Math.round(+m.p * +m.q);
     if (T >= ult.t + ms) { const alFinal = S.der >= S.b.length - 1;
       v.push({ t: ult.t + Math.floor((T - ult.t) / ms) * ms, o: p, h: p, l: p, c: p, v: vol, vivo: true }); armarDatos(); if (alFinal) S.der += 1; pedirDibujo(); return; }
@@ -579,6 +593,25 @@ function conectarTicks() {
   ws.onclose = () => { if (TICK.ws === ws) { TICK.ws = null; setTimeout(() => { if (!TICK.ws && S.a === a) conectarTicks(); }, 5000); } };
 }
 setInterval(() => { if (TICK.rearmar) { TICK.rearmar = false; armarDatos(); pedirDibujo(); } }, 500);
+
+/* ---------- precio de venta (bid) y de compra (ask) ----------
+   Cripto: el bid/ask real del libro de órdenes de Binance. Lo demás: la fuente solo da el último precio, así que ese precio
+   es el bid y el ask le suma el spread típico de una cuenta estándar de cada activo (aproximado: cada broker tiene el suyo). */
+const SPREAD_TIPICO = { EURUSD: .00006, GBPUSD: .0001, USDJPY: .008, USDCHF: .00012, AUDUSD: .00008, USDCAD: .00012, NZDUSD: .00014,
+  EURJPY: .012, GBPJPY: .02, USDMXN: .004, US500: .5, US100: 1.5, US30: 2.5, GER40: 1.5, JP225: 8, XAUUSD: .25, XAGUSD: .025,
+  USOIL: .03, UKOIL: .04, NATGAS: .006, AAPL: .02, NVDA: .02, TSLA: .03, MSFT: .03, AMZN: .02, META: .04, GOOGL: .02 };
+const LIBRO = {};
+function bidAsk() {
+  const u = S.b[S.b.length - 1]; if (!u || S.replay) return null;
+  const L = LIBRO[S.a.s]; if (L && Date.now() - L.t < 15000) return { b: L.b, a: L.a, real: true };
+  const sp = SPREAD_TIPICO[S.a.s] != null ? SPREAD_TIPICO[S.a.s] : u.c * .0002; return { b: u.c, a: u.c + sp, real: false };
+}
+function pintarBidAsk() {
+  const el = document.getElementById("lBA"); if (!el) return; const x = bidAsk(); el.hidden = !x; if (!x) return;
+  const pts = Math.round((x.a - x.b) * 10 ** S.a.d);
+  el.innerHTML = `<span class="vt"><small>VENTA</small><b>${fmtP(x.b)}</b></span><span class="sp">${x.real ? "" : "≈"}${pts}</span><span class="cp"><small>COMPRA</small><b>${fmtP(x.a)}</b></span>`;
+  el.title = x.real ? "Precio de venta (bid) y de compra (ask) en tiempo real · spread en puntos" : "Precio de venta (bid) y compra (ask) con un spread típico estimado · cada broker tiene su propio spread";
+}
 
 /* ALEMA Gráficas · indicadores y osciladores (cálculo puro sobre las velas). */
 "use strict";
@@ -1349,7 +1382,7 @@ function barraDib() {
 
 /* ---------- leyenda ---------- */
 function armarLeyenda() {
-  const L = $("#leyenda"); L.innerHTML = `<div class="ley-top"><b id="lNom"></b><span id="lOhlc"></span></div>` + S.inds.filter(i => INDICADORES[i.tipo].panel !== "propio").map(filaLeyenda).join("");
+  const L = $("#leyenda"); L.innerHTML = `<div class="ley-top"><b id="lNom"></b><span id="lOhlc"></span></div><div class="ley-ba" id="lBA" hidden></div>` + S.inds.filter(i => INDICADORES[i.tipo].panel !== "propio").map(filaLeyenda).join("");
   document.querySelectorAll(".ley-sub").forEach(x => x.remove());
   S.inds.filter(i => INDICADORES[i.tipo].panel === "propio").forEach(i => { const d = document.createElement("div"); d.className = "ley-sub"; d.dataset.pane = i.id; d.innerHTML = filaLeyenda(i); $("#zona").appendChild(d); });
 }
@@ -1369,6 +1402,7 @@ function actualizarLeyenda() {
     if (ind.tipo === "VOL") { el.innerHTML = `<span style="color:${c}">${fmtV(b.v)}</span>`; return; }
     el.innerHTML = (SERIES[ind.id] || []).map((s, k) => { const v = s[i]; return `<span style="color:${(est[k] || {}).c}">${isFinite(v) ? (def.panel === "precio" ? fmtP(v) : fmtInd(v, ind)) : "∅"}</span>`; }).join(" "); });
   document.querySelectorAll(".ley-sub").forEach(d => { const pa = PANES.find(p => String(p.id) === d.dataset.pane); if (pa) d.style.top = (pa.top + 4) + "px"; });
+  pintarBidAsk();
   if (S.sel) barraDib();
 }
 
