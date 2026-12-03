@@ -503,3 +503,49 @@ body.temario-abierto { overflow: hidden; }
 .av-promo h2.av-nombre { font-size: clamp(1.7rem, 3.4vw, 2.4rem); }
 .av-nombre em { font-style: normal; color: var(--ambar); }
 @media (max-width: 900px) { .av-promo { grid-template-columns: 1fr; padding: 20px; } .av-promo .acciones .btn { flex: 1 1 200px; } }
+/* Guías de Análisis Técnico */
+#guias .insignia { margin-bottom: 2px; }
+.gu-foto { display: block; padding: 0; border: 0; background: #10223D; border-radius: 16px; overflow: hidden; cursor: zoom-in; width: 100%; }
+.gu-foto img { display: block; width: 100%; height: auto; transition: transform .6s cubic-bezier(.2, .8, .2, 1); }
+.gu-foto:hover img { transform: scale(1.03); }
+.gu-coleccion { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 30px; padding: 22px; align-items: center; border-color: rgb(254 166 33 / .45); }
+.gu-coleccion h3, .gu-paquete h3 { font-size: 1.32rem; margin: 12px 0 6px; letter-spacing: -.01em; }
+.gu-info { display: flex; flex-direction: column; min-width: 0; }
+.gu-lista { list-style: none; margin: 0 0 18px; padding: 0; display: grid; gap: 7px; font-size: .9rem; }
+.gu-lista li { display: flex; gap: 10px; align-items: baseline; }
+.gu-lista li span { color: var(--ambar); font-weight: 800; min-width: 12px; }
+.gu-lista-2 { grid-template-columns: 1fr 1fr; column-gap: 18px; }
+.gu-pie { margin-top: auto; }
+.gu-pie .precio { margin-bottom: 12px; }
+.gu-paquetes { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; margin-top: 22px; }
+.gu-paquete { padding: 18px; display: flex; flex-direction: column; gap: 14px; }
+.gu-paquete .gu-info { flex: 1; }
+.gu-paquete .gu-foto img { aspect-ratio: 2 / 1; object-fit: cover; object-position: center 30%; }
+.gu-sueltos { margin-top: 34px; }
+.gu-sueltos-cab { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 14px; }
+.gu-sueltos-cab h3 { margin: 0; font-size: 1.2rem; }
+.gu-sueltos-cab span { color: var(--tenue); font-size: .85rem; }
+.gu-fila { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 14px; }
+.gu-tomo { display: flex; flex-direction: column; gap: 4px; padding: 10px; border-radius: 16px; background: rgb(255 255 255 / .04); border: 1px solid var(--borde); min-width: 0; }
+.gu-portada { padding: 0; border: 0; border-radius: 10px; overflow: hidden; cursor: zoom-in; background: #10223D; margin-bottom: 6px; }
+.gu-portada img { display: block; width: 100%; height: auto; transition: transform .5s; }
+.gu-portada:hover img { transform: scale(1.04); }
+.gu-num { font-size: .68rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--ambar); }
+.gu-tomo b { font-size: .86rem; line-height: 1.25; }
+.gu-tomo small { color: var(--tenue); font-size: .74rem; margin-bottom: 8px; }
+.gu-comprar { margin-top: auto; padding: 9px 8px; font-size: .8rem; justify-content: center; }
+.gu-legal { margin: 18px 0 0; font-size: .76rem; color: var(--tenue); text-align: center; }
+.gu-visor { position: fixed; inset: 0; z-index: 9998; display: flex; align-items: center; justify-content: center; padding: 18px; background: rgb(4 7 14 / .86); }
+.gu-visor[hidden] { display: none; }
+.gu-visor-caja { position: relative; width: min(460px, 100%); max-height: 100%; display: flex; flex-direction: column; gap: 12px; }
+.gu-visor-caja img { width: 100%; height: auto; max-height: calc(100vh - 110px); object-fit: contain; border-radius: 14px; box-shadow: 0 30px 70px -20px #000; }
+.gu-visor-x { position: absolute; top: -14px; right: -14px; width: 38px; height: 38px; border-radius: 50%; border: 1px solid var(--borde); background: #141A26; color: var(--tinta); font-size: 1.4rem; cursor: pointer; z-index: 1; }
+@media (max-width: 1100px) { .gu-fila { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 900px) { .gu-coleccion { grid-template-columns: 1fr; padding: 18px; } .gu-paquetes { grid-template-columns: 1fr; } }
+@media (max-width: 640px) {
+  .gu-fila { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 8px; margin-inline: -18px; padding-inline: 18px; scrollbar-width: none; }
+  .gu-fila::-webkit-scrollbar { display: none; }
+  .gu-tomo { flex: 0 0 46%; scroll-snap-align: start; }
+  .gu-lista-2 { grid-template-columns: 1fr; }
+  .gu-visor-x { top: 6px; right: 6px; }
+}
