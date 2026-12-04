@@ -581,3 +581,7 @@ body.temario-abierto { overflow: hidden; }
   .seccion-portal .herramientas { grid-template-columns: 1fr; }
 }
 @media (max-width: 600px) { .quienes { padding: 18px; } }
+
+/* Ventana "Información general": que todas las pestañas quepan (en una fila en computadora; en celular bajan a otra fila en vez de cortarse) */
+.temario-indice { flex-wrap: wrap; gap: 5px; padding: 10px 14px; overflow-x: visible; }
+.temario-indice a { padding: 6px 9px; }
