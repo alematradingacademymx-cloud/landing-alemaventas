@@ -67,6 +67,14 @@
     @media (min-width: 761px) { .tarjeta { grid-template-columns: minmax(0, 260px) minmax(0, 1fr); gap: 20px; } }
     @media (min-width: 821px) { .lab-promo { grid-template-columns: 1fr 260px; gap: 20px; padding: 20px; } }
     @media (min-width: 901px) { .av-promo { gap: 20px; padding: 20px; } .gu-coleccion { gap: 20px; padding: 18px; } }
+    .programa-sin-foto { grid-template-columns: 1fr; gap: 14px; padding: 20px; }
+    .programa-sin-foto .info { padding: 0; }
+    .programa-sin-foto .descripcion { max-width: 80ch; }
+    .programa-sin-foto .modulos { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+    .programa-sin-foto .modulos .modulo:last-child:nth-child(odd) { grid-column: auto; }
+    @media (max-width: 1100px) { .programa-sin-foto .modulos { grid-template-columns: repeat(6, minmax(0, 1fr)); } .programa-sin-foto .modulos .modulo:nth-child(-n+3) { grid-column: span 2; } .programa-sin-foto .modulos .modulo:nth-child(n+4) { grid-column: span 3 !important; } }
+    @media (max-width: 760px) { .programa-sin-foto .modulos { grid-template-columns: repeat(2, minmax(0, 1fr)); } .programa-sin-foto .modulos .modulo { grid-column: auto !important; } .programa-sin-foto .modulos .modulo:last-child:nth-child(odd) { grid-column: 1 / -1 !important; } }
+    @media (max-width: 480px) { .programa-sin-foto .modulos { grid-template-columns: 1fr; } .programa-sin-foto .modulos .modulo { grid-column: auto !important; } .programa-sin-foto { padding: 16px; } }
     @media (max-width: 1100px) { .seccion-portal .herramientas { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
     @media (max-width: 900px) {
       .portada { padding-top: 32px; }
@@ -141,8 +149,7 @@
         <section class="contenedor seccion" id="programa">
             <div class="cabeza"><span class="eti">Formación completa</span><h2>Programa Académico Especializado</h2>
                 <p>Formación integral modular estructurada desde los fundamentos bursátiles hasta la ejecución institucional.</p></div>
-            <article class="vidrio programa">
-                <div class="foto"><img src="images/programa-academico.jpg" alt="Inscripción al Programa Académico" loading="lazy"></div>
+            <article class="vidrio programa programa-sin-foto">
                 <div class="info">
                     <h3 style="margin:0 0 8px;font-size:1.32rem">Inscripción al Programa Académico</h3>
                     <p class="descripcion">Un trayecto formativo completo diseñado para desarrollar la disciplina analítica y el criterio operativo riguroso requerido por los mercados financieros contemporáneos.</p>
