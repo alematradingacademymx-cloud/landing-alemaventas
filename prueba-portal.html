@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="es" data-modo="oscuro">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>ALEMA Trading Academy · Vista previa del Portal</title>
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png">
+<link rel="apple-touch-icon" href="/favicon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,300..500,0..1,0&display=block" rel="stylesheet">
+<style>
+/* Vista previa ESTÁTICA del login del Portal ALEMA: no se conecta a nada y nunca valida credenciales. */
+:root, [data-modo="oscuro"] {
+  --fondo:#0B1018; --ink:#E7EAF0; --muted:#8D97A9; --line:#2A3446; --input:#141B27; --brand:#FEA621; --brand-ink:#2B1C02;
+  --pista:rgb(255 255 255 / .06); --borde:rgb(255 255 255 / .12); --brillo:rgb(255 255 255 / .16); --luz:.36;
+}
+[data-modo="claro"] {
+  --fondo:#EEF1F6; --ink:#1F2531; --muted:#6B7280; --line:#E1E4EA; --input:#FFFFFF; --brand:#FEA621; --brand-ink:#2B1C02;
+  --pista:rgb(20 30 50 / .05); --borde:rgb(255 255 255 / .9); --brillo:rgb(255 255 255 / 1); --luz:.3;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; background: var(--fondo); color: var(--ink); font-family: "Lexend", "Segoe UI", system-ui, sans-serif; }
+body { min-height: 100vh; overflow-x: hidden; }
+body::before { content: ""; position: fixed; inset: -12%; z-index: 0; pointer-events: none; filter: blur(70px);
+  background:
+    radial-gradient(closest-side, rgb(254 166 33 / var(--luz)), transparent) 6% 4% / 50% 50% no-repeat,
+    radial-gradient(closest-side, rgb(59 91 219 / var(--luz)), transparent) 96% 22% / 46% 46% no-repeat,
+    radial-gradient(closest-side, rgb(18 184 134 / calc(var(--luz) * .7)), transparent) 40% 98% / 42% 42% no-repeat;
+  animation: luces 40s ease-in-out infinite alternate; }
+@keyframes luces { to { transform: translate(4%, 5%) scale(1.07); } }
+@media (prefers-reduced-motion: reduce) { body::before { animation: none; } }
+.ms { font-family: "Material Symbols Rounded"; font-weight: normal; font-style: normal; font-size: 1.15em; line-height: 1; vertical-align: -.18em;
+  display: inline-block; -webkit-font-feature-settings: "liga"; font-feature-settings: "liga"; }
+.pagina { position: relative; z-index: 1; max-width: 1120px; margin: 0 auto; padding: 18px 24px 60px; }
+
+.aviso-preview { display: flex; align-items: center; justify-content: center; gap: 8px; flex-wrap: wrap; text-align: center;
+  font-size: .82rem; color: var(--muted); padding: 9px 14px; margin: 0 auto 28px; max-width: 760px; border-radius: 12px;
+  background: var(--pista); border: 1px solid var(--borde); }
+.aviso-preview a { color: var(--brand); font-weight: 600; text-decoration: none; }
+
+.login { display: grid; grid-template-columns: 1.1fr 1fr; gap: 48px; align-items: center; }
+.marca { position: relative; overflow: hidden; background: #0F1520; color: #E7EAF0; border-radius: 18px; padding: 36px;
+  min-height: 560px; display: flex; flex-direction: column; gap: 30px; }
+.marca svg { position: absolute; left: 0; right: 0; bottom: 0; width: 100%; height: 42%; opacity: .45; }
+.marca img { width: 220px; position: relative; }
+.marca h2 { font-size: clamp(1.6rem, 3vw, 2.3rem); line-height: 1.15; color: #FFFFFF; max-width: 16ch; margin: 0; font-weight: 600; position: relative; letter-spacing: -.01em; }
+.marca p { color: #9AA3B2; max-width: 40ch; margin: 10px 0 0; position: relative; line-height: 1.6; }
+
+.form { max-width: 380px; width: 100%; margin: 0 auto; display: flex; flex-direction: column; gap: .9rem; }
+.form-titulo { display: flex; align-items: center; justify-content: space-between; }
+.form-titulo h3 { font-size: 1.45rem; font-weight: 600; margin: 0; letter-spacing: -.01em; }
+.caja { background: var(--pista); border: 1px solid var(--borde); border-radius: 14px; padding: 4px 0 0; }
+.campo { padding: 0 0 12px; }
+.campo label { display: block; font-size: .82rem; color: var(--ink); margin: 0 0 6px; }
+.entrada { position: relative; display: flex; align-items: center; height: 40px; border-radius: 8px; background: var(--input); border: 1px solid var(--line); }
+.entrada:focus-within { border-color: var(--brand); }
+.entrada input { flex: 1; min-width: 0; height: 100%; border: 0; outline: 0; background: transparent; color: var(--ink); font: inherit; font-size: .95rem; padding: 0 12px; }
+.ojo { border: 0; background: transparent; color: var(--muted); cursor: pointer; padding: 0 10px; height: 100%; }
+.btn { display: flex; align-items: center; justify-content: center; gap: 6px; width: 100%; min-height: 40px; padding: 8px 14px; border-radius: 8px;
+  font: 600 1rem/1.4 "Lexend", sans-serif; cursor: pointer; text-decoration: none; color: var(--ink);
+  background: var(--pista); border: 1px solid var(--line); box-shadow: inset 0 1px 0 var(--brillo); }
+.btn:hover { border-color: var(--brand); color: var(--brand); }
+.btn-oro { background: linear-gradient(180deg, #FFB84A, #FEA621); color: var(--brand-ink); border: 1px solid rgb(255 255 255 / .35);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / .55), 0 8px 20px -10px rgb(254 166 33 / .8); }
+.btn-oro:hover { color: var(--brand-ink); filter: brightness(1.06); }
+.error { display: none; gap: 8px; align-items: flex-start; padding: 12px 14px; border-radius: 8px; font-size: .9rem; line-height: 1.5;
+  background: rgb(239 90 111 / .12); border: 1px solid rgb(239 90 111 / .35); color: var(--ink); }
+.error.activo { display: flex; }
+.error .ms { color: #EF5A6F; }
+.error a { color: var(--brand); font-weight: 600; text-decoration: none; }
+.pie { text-align: center; font-size: .85rem; color: var(--muted); margin: 0; }
+.pie a { color: var(--brand); text-decoration: none; font-weight: 500; }
+.mas { text-align: center; font-size: .85rem; color: var(--muted); margin: 4px 0 0; padding-top: 8px; border-top: 1px solid var(--line); }
+
+/* Interruptor ☀️ / 🌙 */
+.sw { position: relative; width: 68px; height: 34px; padding: 0; border-radius: 99px; overflow: hidden; cursor: pointer; flex: none;
+  border: 1px solid #2E3D5E; background: linear-gradient(180deg, #1B2A47, #24365C); box-shadow: inset 0 1px 3px rgb(0 0 0 / .45); }
+.sw::after { content: "☀️ 🌙"; position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 15px; line-height: 1; word-spacing: 13px; opacity: .55; pointer-events: none; }
+.sw::before { content: "🌙"; position: absolute; z-index: 1; top: 3px; left: 37px; width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center;
+  font-size: 14px; line-height: 1; background: linear-gradient(180deg, #F3F6FF, #C9D6F2); box-shadow: 0 2px 6px rgb(0 0 0 / .45); transition: left .25s cubic-bezier(.2, .8, .2, 1); }
+[data-modo="claro"] .sw { border-color: #CBD3DF; background: linear-gradient(180deg, #E6ECF5, #D7DFEB); box-shadow: inset 0 1px 3px rgb(30 40 70 / .18); }
+[data-modo="claro"] .sw::before { content: "☀️"; left: 3px; background: linear-gradient(180deg, #FFD580, #FEA621); box-shadow: 0 2px 6px rgb(254 166 33 / .55); }
+.sw:focus-visible { outline: 2px solid var(--brand); outline-offset: 3px; }
+
+.boton-aviso { display: inline-flex; align-items: center; gap: 6px; margin-top: 10px; padding: 6px 10px; border-radius: 8px; border: 1px solid var(--line);
+  background: transparent; color: var(--ink); font: 600 .85rem "Lexend", sans-serif; cursor: pointer; }
+.boton-aviso:hover { border-color: var(--brand); color: var(--brand); }
+.caja-aviso { display: none; margin-top: 12px; height: 340px; overflow-y: auto; padding: 4px 18px; border-radius: 14px; background: var(--pista); border: 1px solid var(--borde);
+  font-size: .88rem; line-height: 1.6; user-select: none; -webkit-user-select: none; }
+.caja-aviso.activo { display: block; }
+.caja-aviso h1 { font-size: 1.15rem; } .caja-aviso h2 { font-size: 1rem; margin-top: 1.4em; } .caja-aviso li { margin-bottom: 4px; }
+hr.sep { border: 0; border-top: 1px solid var(--line); margin: 26px 0 18px; }
+
+details.exp { background: var(--pista); border: 1px solid var(--borde); border-radius: 14px; }
+details.exp summary { list-style: none; cursor: pointer; padding: 10px 16px; font-weight: 600; font-size: .92rem; display: flex; align-items: center; gap: 8px; border-radius: 14px; }
+details.exp summary::-webkit-details-marker { display: none; }
+details.exp summary:hover { background: var(--pista); }
+details.exp summary .flecha { transition: transform .2s; }
+details.exp[open] summary .flecha { transform: rotate(90deg); }
+.exp-cuerpo { padding: 4px 16px 18px; }
+.exp-cuerpo p { margin: 0 0 14px; font-size: .92rem; line-height: 1.6; }
+.exp-form { border: 1px solid var(--line); border-radius: 10px; padding: 16px; display: grid; gap: 4px; }
+.exp-form .btn { width: auto; justify-self: start; }
+
+@media (max-width: 760px) {
+  .login { grid-template-columns: 1fr; gap: 28px; }
+  .marca { min-height: 300px; padding: 26px; }
+  .marca img { width: 170px; }
+  .pagina { padding: 14px 16px 48px; }
+}
+</style>
+</head>
+<body>
+<div class="pagina">
+  <div class="aviso-preview"><span class="ms">visibility</span> Estás viendo una <strong>vista previa</strong> del Portal ALEMA. Para entrar a tu portal real, ve a <a href="https://alematradingacademy.com.mx/app">alematradingacademy.com.mx/app</a></div>
+
+  <section class="login">
+    <div>
+      <div class="marca">
+        <svg viewBox="0 0 700 300" preserveAspectRatio="none" aria-hidden="true"><line x1="8.8" x2="8.8" y1="216.0" y2="248.7" stroke="#EF5A6F" stroke-width="1.2"/><rect x="3.7" y="223.2" width="10.1" height="18.5" fill="#EF5A6F" rx="1"/><line x1="26.2" x2="26.2" y1="222.9" y2="260.5" stroke="#EF5A6F" stroke-width="1.2"/><rect x="21.2" y="241.8" width="10.1" height="8.0" fill="#EF5A6F" rx="1"/><line x1="43.8" x2="43.8" y1="219.9" y2="272.6" stroke="#3CCF91" stroke-width="1.2"/><rect x="38.7" y="245.9" width="10.1" height="3.9" fill="#3CCF91" rx="1"/><line x1="61.2" x2="61.2" y1="233.4" y2="286.0" stroke="#EF5A6F" stroke-width="1.2"/><rect x="56.2" y="245.9" width="10.1" height="12.9" fill="#EF5A6F" rx="1"/><line x1="78.8" x2="78.8" y1="227.2" y2="266.8" stroke="#3CCF91" stroke-width="1.2"/><rect x="73.7" y="244.3" width="10.1" height="14.4" fill="#3CCF91" rx="1"/><line x1="96.2" x2="96.2" y1="215.8" y2="248.4" stroke="#3CCF91" stroke-width="1.2"/><rect x="91.2" y="239.8" width="10.1" height="4.5" fill="#3CCF91" rx="1"/><line x1="113.8" x2="113.8" y1="192.6" y2="266.3" stroke="#3CCF91" stroke-width="1.2"/><rect x="108.7" y="209.6" width="10.1" height="30.2" fill="#3CCF91" rx="1"/><line x1="131.2" x2="131.2" y1="191.7" y2="214.6" stroke="#3CCF91" stroke-width="1.2"/><rect x="126.2" y="199.6" width="10.1" height="10.1" fill="#3CCF91" rx="1"/><line x1="148.8" x2="148.8" y1="174.9" y2="204.8" stroke="#3CCF91" stroke-width="1.2"/><rect x="143.7" y="182.6" width="10.1" height="17.0" fill="#3CCF91" rx="1"/><line x1="166.2" x2="166.2" y1="161.1" y2="194.2" stroke="#3CCF91" stroke-width="1.2"/><rect x="161.2" y="161.8" width="10.1" height="20.9" fill="#3CCF91" rx="1"/><line x1="183.8" x2="183.8" y1="136.3" y2="177.9" stroke="#EF5A6F" stroke-width="1.2"/><rect x="178.7" y="161.8" width="10.1" height="8.1" fill="#EF5A6F" rx="1"/><line x1="201.2" x2="201.2" y1="155.8" y2="175.7" stroke="#3CCF91" stroke-width="1.2"/><rect x="196.2" y="167.2" width="10.1" height="2.7" fill="#3CCF91" rx="1"/><line x1="218.8" x2="218.8" y1="119.2" y2="183.8" stroke="#3CCF91" stroke-width="1.2"/><rect x="213.7" y="143.9" width="10.1" height="23.3" fill="#3CCF91" rx="1"/><line x1="236.2" x2="236.2" y1="98.1" y2="168.1" stroke="#3CCF91" stroke-width="1.2"/><rect x="231.2" y="120.0" width="10.1" height="23.9" fill="#3CCF91" rx="1"/><line x1="253.8" x2="253.8" y1="79.7" y2="132.8" stroke="#3CCF91" stroke-width="1.2"/><rect x="248.7" y="94.3" width="10.1" height="25.8" fill="#3CCF91" rx="1"/><line x1="271.2" x2="271.2" y1="80.3" y2="116.2" stroke="#EF5A6F" stroke-width="1.2"/><rect x="266.2" y="94.3" width="10.1" height="1.5" fill="#EF5A6F" rx="1"/><line x1="288.8" x2="288.8" y1="74.7" y2="100.8" stroke="#3CCF91" stroke-width="1.2"/><rect x="283.7" y="78.9" width="10.1" height="16.4" fill="#3CCF91" rx="1"/><line x1="306.2" x2="306.2" y1="54.9" y2="87.7" stroke="#EF5A6F" stroke-width="1.2"/><rect x="301.2" y="78.9" width="10.1" height="3.5" fill="#EF5A6F" rx="1"/><line x1="323.8" x2="323.8" y1="67.5" y2="86.7" stroke="#3CCF91" stroke-width="1.2"/><rect x="318.7" y="70.2" width="10.1" height="12.2" fill="#3CCF91" rx="1"/><line x1="341.2" x2="341.2" y1="63.8" y2="101.9" stroke="#EF5A6F" stroke-width="1.2"/><rect x="336.2" y="70.2" width="10.1" height="17.9" fill="#EF5A6F" rx="1"/><line x1="358.8" x2="358.8" y1="68.9" y2="126.9" stroke="#EF5A6F" stroke-width="1.2"/><rect x="353.7" y="88.0" width="10.1" height="21.0" fill="#EF5A6F" rx="1"/><line x1="376.2" x2="376.2" y1="59.8" y2="109.7" stroke="#3CCF91" stroke-width="1.2"/><rect x="371.2" y="84.8" width="10.1" height="24.2" fill="#3CCF91" rx="1"/><line x1="393.8" x2="393.8" y1="76.8" y2="100.4" stroke="#EF5A6F" stroke-width="1.2"/><rect x="388.7" y="84.8" width="10.1" height="14.7" fill="#EF5A6F" rx="1"/><line x1="411.2" x2="411.2" y1="92.6" y2="116.0" stroke="#EF5A6F" stroke-width="1.2"/><rect x="406.2" y="99.5" width="10.1" height="13.9" fill="#EF5A6F" rx="1"/><line x1="428.8" x2="428.8" y1="107.6" y2="133.7" stroke="#EF5A6F" stroke-width="1.2"/><rect x="423.7" y="113.4" width="10.1" height="3.2" fill="#EF5A6F" rx="1"/><line x1="446.2" x2="446.2" y1="100.7" y2="130.4" stroke="#EF5A6F" stroke-width="1.2"/><rect x="441.2" y="116.6" width="10.1" height="12.6" fill="#EF5A6F" rx="1"/><line x1="463.8" x2="463.8" y1="107.8" y2="170.8" stroke="#EF5A6F" stroke-width="1.2"/><rect x="458.7" y="129.2" width="10.1" height="20.7" fill="#EF5A6F" rx="1"/><line x1="481.2" x2="481.2" y1="143.5" y2="161.6" stroke="#EF5A6F" stroke-width="1.2"/><rect x="476.2" y="149.9" width="10.1" height="6.1" fill="#EF5A6F" rx="1"/><line x1="498.8" x2="498.8" y1="145.3" y2="177.4" stroke="#3CCF91" stroke-width="1.2"/><rect x="493.7" y="154.8" width="10.1" height="1.5" fill="#3CCF91" rx="1"/><line x1="516.2" x2="516.2" y1="117.2" y2="179.7" stroke="#3CCF91" stroke-width="1.2"/><rect x="511.2" y="132.1" width="10.1" height="22.7" fill="#3CCF91" rx="1"/><line x1="533.8" x2="533.8" y1="97.3" y2="132.4" stroke="#3CCF91" stroke-width="1.2"/><rect x="528.7" y="103.8" width="10.1" height="28.4" fill="#3CCF91" rx="1"/><line x1="551.2" x2="551.2" y1="80.6" y2="129.0" stroke="#EF5A6F" stroke-width="1.2"/><rect x="546.2" y="103.8" width="10.1" height="11.6" fill="#EF5A6F" rx="1"/><line x1="568.8" x2="568.8" y1="67.4" y2="136.9" stroke="#3CCF91" stroke-width="1.2"/><rect x="563.7" y="88.9" width="10.1" height="26.6" fill="#3CCF91" rx="1"/><line x1="586.2" x2="586.2" y1="65.4" y2="97.0" stroke="#3CCF91" stroke-width="1.2"/><rect x="581.2" y="78.3" width="10.1" height="10.5" fill="#3CCF91" rx="1"/><line x1="603.8" x2="603.8" y1="56.7" y2="90.4" stroke="#3CCF91" stroke-width="1.2"/><rect x="598.7" y="65.5" width="10.1" height="12.9" fill="#3CCF91" rx="1"/><line x1="621.2" x2="621.2" y1="41.1" y2="83.0" stroke="#3CCF91" stroke-width="1.2"/><rect x="616.2" y="61.7" width="10.1" height="3.7" fill="#3CCF91" rx="1"/><line x1="638.8" x2="638.8" y1="52.3" y2="70.3" stroke="#3CCF91" stroke-width="1.2"/><rect x="633.7" y="57.3" width="10.1" height="4.4" fill="#3CCF91" rx="1"/><line x1="656.2" x2="656.2" y1="56.6" y2="96.0" stroke="#EF5A6F" stroke-width="1.2"/><rect x="651.2" y="57.3" width="10.1" height="14.9" fill="#EF5A6F" rx="1"/><line x1="673.8" x2="673.8" y1="34.8" y2="92.1" stroke="#3CCF91" stroke-width="1.2"/><rect x="668.7" y="54.0" width="10.1" height="18.3" fill="#3CCF91" rx="1"/><line x1="691.2" x2="691.2" y1="14.0" y2="62.3" stroke="#3CCF91" stroke-width="1.2"/><rect x="686.2" y="31.1" width="10.1" height="22.9" fill="#3CCF91" rx="1"/></svg>
+        <img src="images/portal/logo-oscuro.png" alt="ALEMA Trading Academy">
+        <div><h2>Tu portal de alumno, en un solo lugar.</h2>
+        <p>Clases, análisis del día, simulador, calculadoras y tu avance académico.</p></div>
+      </div>
+    </div>
+
+    <div class="form">
+      <div class="form-titulo"><h3>Inicia sesión</h3><button type="button" class="sw" id="sw" aria-label="Cambiar a modo claro" title="Modo claro / oscuro"></button></div>
+      <form class="caja" id="form-login" autocomplete="off" onsubmit="return entrar(event)">
+        <div style="padding:12px 0 0">
+          <div class="campo"><label for="usuario">Matrícula / Usuario</label><div class="entrada"><input id="usuario" type="text" autocomplete="off"></div></div>
+          <div class="campo"><label for="clave">Contraseña</label><div class="entrada"><input id="clave" type="password" autocomplete="off"><button type="button" class="ojo" id="ojo" aria-label="Mostrar contraseña"><span class="ms">visibility</span></button></div></div>
+          <button type="submit" class="btn btn-oro">Entrar al portal</button>
+        </div>
+      </form>
+      <div class="error" id="error-login" role="alert"><span class="ms">error</span><span>Esta página es solo una <strong>vista previa</strong> y no inicia sesión. Para entrar a tu portal, ve a <a href="https://alematradingacademy.com.mx/app">alematradingacademy.com.mx/app</a>.</span></div>
+      <p class="pie">¿Aún no tienes acceso? <a href="index.html#programa">Conoce la academia</a></p>
+      <p class="mas">Conoce más sobre la academia</p>
+      <a class="btn" href="index.html"><span class="ms">language</span> Visitar alematradingacademy.com.mx</a>
+    </div>
+  </section>
+
+  <button type="button" class="boton-aviso" id="boton-aviso"><span class="ms">lock</span> Aviso de privacidad</button>
+  <div class="caja-aviso" id="caja-aviso"><h1>AVISO DE PRIVACIDAD INTEGRAL</h1>
+<p><strong>Portal Institucional y Terminales de Simulación — ALEMA Trading Academy</strong></p>
+<p>Fecha de última actualización: 11 de octubre de 2026.</p>
+<h2>1. Identidad y Domicilio del Responsable</h2>
+<p>ALEMA Trading Academy (en adelante, "ALEMA"), operadora del portal educativo y de las terminales de simulación bursátil, es la responsable del tratamiento, uso y protección de sus datos personales.</p>
+<ul>
+<li>Domicilio institucional: Av. Paseo de la Reforma, Polanco, Polanco V Sección, Alcaldía Miguel Hidalgo, C.P. 08840, Ciudad de México, CDMX.</li>
+<li>Representante Legal: Erick Carrizales.</li>
+<li>Correo electrónico de contacto/administración: alematradingacademymx@gmail.com</li>
+<li>Atención directa por WhatsApp: +52 81 3646 2129</li>
+</ul>
+<h2>2. Departamento de Datos Personales (Atención de Solicitudes ARCO)</h2>
+<p>Para cualquier duda, solicitud de ejercicio de Derechos ARCO (Acceso, Rectificación, Cancelación u Oposición) o revocación del consentimiento, el titular podrá dirigirse con:</p>
+<ul>
+<li>Encargada de Atención: Daniela Lara (Coordinadora General de Alumnos y Suscripciones).</li>
+<li>Medio de contacto de atención: alematradingacademymx@gmail.com</li>
+<li>Plazo de respuesta: 24 a 72 hrs máximo</li>
+</ul>
+<h2>3. Titulares a Quienes va Dirigido</h2>
+<p>Este Aviso de Privacidad aplica a:</p>
+<ol>
+<li>Prospectos/Interesados: Personas que completan formularios de contacto en la landing page para solicitar informes o aplicar al Programa de Becas.</li>
+<li>Alumnos: Estudiantes inscritos en el Programa Académico Especializado.</li>
+<li>Suscriptores: Usuarios con membresías activas (Membresía Mensual $150 MXN, Suscripción Terminal Prop Firm $500 MXN o Adquirentes de Paquetes de Guías).</li>
+<li>Participantes de Pruebas Piloto / Operativa Simulada: Participantes de las terminales de simulación y evaluación Prop Firm.</li>
+</ol>
+<h3>Tratamiento de Datos de Menores de Edad</h3>
+<p>Los servicios de ALEMA están dirigidos prioritariamente a mayores de edad. Se permite la inscripción y uso de la Terminal a personas menores de edad a partir de los 16 años, siempre que cuenten con una Carta de Autorización firmada por sus padres o tutores legales.</p>
+<ul>
+<li>En el caso de la Terminal Prop Firm, el padre o tutor legal actuará como Titular de la cuenta.</li>
+<li>En el avance y seguimiento académico, el menor figurará como usuario bajo la supervisión directa de sus padres o tutores.</li>
+<li>Datos del padre o tutor, Nombre completo, edad, texto con el consentimiento y conocimiento de la estructura y dinámica de la academia, autorizando el ingreso del menor al método de aprendizaje, herramientas, evaluaciones, tiempo de duración de el esquema de aprendizaje, pagos mensuales y cantidad de pago de suscripción, adeudos y recopilación de datos del menor para dar de alta en la base de datos. horarios y estructura online, Zoom y Portal de alumnos, copia de identificación oficial y firma. Quedarán bajo supervisión de coordinación de alumnos, en base de datos con acceso encriptado manejado solo por la coordinadora de alumnos.</li>
+</ul>
+<h2>4. Datos Personales que se Recolectan</h2>
+<p>Para cumplir con las finalidades descritas en el presente aviso, ALEMA recaba las siguientes categorías de datos personales:</p>
+<p>| Categoría de Datos | Datos Específicos Recabados | Forma de Obtención |
+| --- | --- | --- |
+| Identificación y Contacto | Nombre y apellido, correo electrónico, número telefónico (WhatsApp). | Formulario de la landing page, captura directa por administración. |
+| Representación Legal (Menores) | Carta de autorización firmada, datos de identificación del padre/tutor. | Entrega directa del participante o tutor legal. |
+| Cuenta y Acceso | Usuario/matrícula, contraseña (cifrada), tipo de usuario, fecha de vencimiento, permisos y token de sesión. | Generación automática y código de registro asignado. |
+| Desempeño Académico | Módulo actual, porcentaje de avance, estatus de beca, notas pedagógicas de Dirección. | Registro de la administración. |
+| Evaluaciones y Exámenes | Respuestas, calificaciones, justificaciones analíticas, enlaces de evidencia en TradingView y comentarios del instructor. | Envíos directos del alumno en el portal. |
+| Archivos e Historial | Constancias emitidas y archivos de retroalimentación en PDF/formato digital. | Carga realizada por la administración. |
+| Bitácora (Journaling) | Entradas de operaciones y notas personales (pueden incluir reflexiones de psicotrading/manejo emocional). | Formulario llenado voluntariamente por el alumno. |
+| Actividad en Terminales | Posiciones operativas, historial de operaciones, resultados simulados, días operados, fase, estado de cuenta y alias. | Generación automática al operar en la plataforma. |
+| Aceptaciones y Consentimiento | Fecha de aceptación de Términos y Condiciones de cada terminal. | Confirmación en pantalla de consentimiento. |
+| Datos de Pago | Notificación y confirmación de pago emitido, vigencia contratada. (No se recolectan ni almacenan números de tarjetas). | Enlaces de pago procesados externamente vía Clip, transferencia bancaria. |
+| Navegación y Datos Técnicos | Tokens de sesión guardados en navegador/URL, datos de conexión en servidores de alojamiento. | Registro automático de sistemas. |</p>
+<h3>Gestión de Datos para Retiros (Fase 4 - Terminal Prop Firm)</h3>
+<p>El trámite de retiros de utilidades simuladas se realiza fuera del portal. Para efectuar la dispersión, el participante completa un formato con: nombre del titular, matrícula (o nombre completo si es suscriptor), cuenta bancaria de depósito y fecha del último retiro.</p>
+<ul>
+<li>ALEMA no almacena ni conserva estos datos bancarios en bases de datos permanentes; el portal únicamente registra la solicitud cuantitativa (matrícula, monto y fecha) para notificación administrativa.</li>
+<li>Los datos de transferencias bancarias se obtienen del formato que el cliente llena al solicitar el retiro vía correo electrónico, Los datos posteriormente se eliminan permanentemente.</li>
+</ul>
+<h2>5. Finalidades del Tratamiento de Datos</h2>
+<p>Los datos personales recolectados se utilizarán para las siguientes finalidades:</p>
+<h3>Finalidades Primarias (Necesarias para el servicio):</h3>
+<ul>
+<li>Crear, autenticar y administrar la cuenta del alumno o suscriptor.</li>
+<li>Impartir el programa académico, evaluar exámenes, registrar el avance técnico y emitir certificados institucionales.</li>
+<li>Operar las terminales de simulación bursátil, aplicar reglas operativas, evaluar métricas de desempeño, procesar solicitudes de retiro y coordinar rankings.</li>
+<li>Notificar vencimientos, gestionar cobranza de suscripciones y enviar comunicaciones del servicio.</li>
+<li>Mantener la seguridad del portal, detectar inconsistencias o abusos de sistema y realizar respaldos de información.</li>
+</ul>
+<h3>Finalidades Secundarias (Internas de ALEMA):</h3>
+<ul>
+<li>Envío de promociones internas, eventos, talleres o nuevos lanzamientos exclusivos de ALEMA Trading Academy.</li>
+<li>Elaboración de estadísticas y métricas operativas de uso interno.</li>
+<li>Nota: ALEMA no utiliza servicios de analítica de terceros ni comercializa perfiles publicitarios.</li>
+</ul>
+<h2>6. Transferencia de Datos y Proveedores Tecnológicos (Encargados)</h2>
+<p>ALEMA no vende, alquila ni cede datos personales a terceros. Únicamente comparte la información estrictamente necesaria con proveedores tecnológicos que actúan como encargados para la prestación del servicio:</p>
+<ul>
+<li>Google (Sheets, Drive, Apps Script, Gmail): Almacenamiento seguro de bases de datos, expedientes y envío de notificaciones por correo.</li>
+<li>Clip: Procesamiento externo e independiente de transacciones con tarjeta de crédito/débito.</li>
+<li>TradingView: Módulos e interfaces gráficas incrustadas (pueden recibir datos técnicos de navegación).</li>
+<li>Twelve Data (o proveedores de cotizaciones): Entrega de precios de mercado.</li>
+<li>WhatsApp (Meta): Canal directo de atención y soporte a ventas.</li>
+<li>Meta/Instagram: que alimenta las noticias de Inicio.</li>
+</ul>
+<h3>Uso del Ranking Público</h3>
+<p>Si el usuario decide voluntariamente activar la casilla de consentimiento para aparecer en el Ranking de la Terminal Prop Firm, únicamente se desplegará de forma pública su alias personalizado, fase activa, porcentaje de avance y días operados. En ningún momento se publicará su nombre real o datos de contacto.</p>
+<h2>7. Medidas de Seguridad y Conservación</h2>
+<p>ALEMA aplica medidas administrativas, técnicas y físicas para resguardar la confidencialidad de la información:</p>
+<ul>
+<li>Encriptación de contraseñas de acceso y tokens aleatorios de autenticación en servidor.</li>
+<li>Control restringido de accesos mediante hojas privadas no compartidas para cuentas de Terminal y Zoom.</li>
+<li>Respaldos periódicos de información en infraestructura privada.</li>
+<li>Aviso sobre vulnerabilidades/puntos en atención: El usuario reconoce que las bases de datos de avance e historial operan sobre enlaces protegidos sin índice público, los cuales están en proceso de migración y cierre estructurado durante las fases iniciales del proyecto.</li>
+</ul>
+<h3>Plazo de Conservación y Depuración</h3>
+<p>Los datos personales se conservarán únicamente durante la vigencia de la relación académica o suscripción activa. Al cancelar el servicio o dejar de ser alumno, los datos serán eliminados en el ciclo subsiguiente de depuración de la base de datos, las depuraciones se hacen cada 6 meses de manera interna, no se notifica al usuario.</p>
+<h2>8. Ejercicio de Derechos ARCO y Revocación del Consentimiento</h2>
+<p>Como titular, usted tiene derecho a Acceder, Rectificar, Cancelar u Oponerse (Derechos ARCO) al tratamiento de sus datos personales, así como a revocar el consentimiento otorgado.</p>
+<p>Para tramitar su solicitud, debe enviar un mensaje a la Coordinación General de Alumnos (Daniela Lara) a través de:</p>
+<ul>
+<li>Correo de solicitudes: alematradingacademymx@gmail.com</li>
+<li>WhatsApp de atención: +52 81 3646 2129</li>
+</ul>
+<p>Su solicitud deberá incluir:</p>
+<ol>
+<li>Nombre completo del titular (y en su caso, copia de la identificación del padre/tutor si es menor de edad, mayor de 16 años).</li>
+<li>Matrícula o correo registrado en el portal.</li>
+<li>Descripción clara de los datos sobre los que busca ejercer sus Derechos ARCO o solicitar la eliminación total de la base de datos (incluyendo copias en respaldos).</li>
+</ol>
+<p>Opciones directas en la plataforma: El usuario puede modificar su contraseña y activar/desactivar su alias del ranking directamente en su perfil del portal en cualquier momento.</p>
+<h2>9. Cambios al Aviso de Privacidad</h2>
+<p>ALEMA se reserva el derecho de efectuar en cualquier momento modificaciones o actualizaciones al presente Aviso de Privacidad para la atención de novedades legislativas, políticas internas o nuevos requerimientos para la prestación de sus servicios.</p>
+<p>Cualquier modificación será notificada a través de:</p>
+<ul>
+<li>Un aviso visible en la pantalla de inicio de sesión del Portal ALEMA.</li>
+<li>Actualización directa de este documento disponible en el menú principal del Portal Institucional.</li>
+</ul>
+<h2>10. Consentimiento del Titular</h2>
+<p>Al registrarse, iniciar sesión, llenar formularios de contacto o utilizar la Terminal de Simulación, el usuario declara haber leído, entendido y aceptado los términos del presente Aviso de Privacidad. En el caso de menores de edad, a partir de 16 años, la firma de la Carta de Autorización por el padre o tutor legal constituye la aceptación expresa para el tratamiento de los datos del menor.</p></div>
+
+  <hr class="sep">
+
+  <details class="exp">
+    <summary><span class="ms flecha">chevron_right</span><span class="ms">check_circle</span> ¿Ya pagaste tu suscripción? Crea tu cuenta aquí</summary>
+    <div class="exp-cuerpo">
+      <p>Si ya realizaste tu pago y Dirección te compartió tu <strong>código de registro</strong>, créate tu cuenta aquí mismo — eliges tu propio usuario y contraseña.</p>
+      <form class="exp-form" autocomplete="off" onsubmit="return crear(event)">
+        <div class="campo"><label for="r-usuario">Elige tu usuario</label><div class="entrada"><input id="r-usuario" type="text" autocomplete="off"></div></div>
+        <div class="campo"><label for="r-clave">Elige tu contraseña</label><div class="entrada"><input id="r-clave" type="password" autocomplete="off"></div></div>
+        <div class="campo"><label for="r-codigo">Código de registro</label><div class="entrada"><input id="r-codigo" type="text" autocomplete="off"></div></div>
+        <button type="submit" class="btn"><span class="ms">rocket_launch</span> Crear mi cuenta</button>
+        <div class="error" id="error-crear" role="alert" style="margin-top:10px"><span class="ms">error</span><span>Esta página es solo una <strong>vista previa</strong>. Crea tu cuenta en <a href="https://alematradingacademy.com.mx/app">alematradingacademy.com.mx/app</a> con tu código de registro.</span></div>
+      </form>
+    </div>
+  </details>
+</div>
+
+<script>
+  // Solo es una vista previa: nada de lo que se escribe aquí se envía ni se guarda.
+  function limpiar(ids) { ids.forEach(id => { document.getElementById(id).value = ""; }); }
+  function entrar(e) { e.preventDefault(); limpiar(["usuario", "clave"]); document.getElementById("error-login").classList.add("activo"); return false; }
+  function crear(e) { e.preventDefault(); limpiar(["r-usuario", "r-clave", "r-codigo"]); document.getElementById("error-crear").classList.add("activo"); return false; }
+  document.getElementById("ojo").addEventListener("click", () => {
+    const c = document.getElementById("clave"), ver = c.type === "password";
+    c.type = ver ? "text" : "password";
+    document.querySelector("#ojo .ms").textContent = ver ? "visibility_off" : "visibility";
+  });
+  document.getElementById("sw").addEventListener("click", () => {
+    const r = document.documentElement, claro = r.dataset.modo !== "claro";
+    r.dataset.modo = claro ? "claro" : "oscuro";
+    document.getElementById("sw").setAttribute("aria-label", claro ? "Cambiar a modo oscuro" : "Cambiar a modo claro");
+  });
+  document.getElementById("boton-aviso").addEventListener("click", () => document.getElementById("caja-aviso").classList.toggle("activo"));
+</script>
+</body>
+</html>
