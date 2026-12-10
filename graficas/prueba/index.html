@@ -254,6 +254,7 @@ body.con-cuenta #bCuenta { display: none; }
 .av-pri { background: var(--ambar); color: #1C1300; border-radius: 10px; padding: 13px; font-weight: 700; font-size: 15px; margin-top: 4px; }
 .av-pri:hover { background: #FFB84D; } .av-pri:disabled { opacity: .6; }
 .av-legal { margin: 0; font-size: 11.5px; color: var(--tenue); text-align: center; }
+.av-ayuda { font-size: 11.5px; font-weight: 500; color: var(--tenue); line-height: 1.4; }
 .av-legal a { color: inherit; text-decoration: underline; }
 .av-cambio { margin: 0; font-size: 13px; color: var(--tenue); text-align: center; }
 .av-cambio button { color: var(--azul); font-weight: 600; text-decoration: underline; }
@@ -1543,6 +1544,24 @@ const ACC = (() => {
     try { const j = await api("sesion"); if (j.ok) return abrir(Object.assign(j, { token: t })); } catch (e) {}
     borrarSes(); S2.token = "";
   }
+  // Filtro de números de WhatsApp inventados (formato de México, 10 dígitos; acepta +52 o +52 1 al inicio)
+  function telValido(t) {
+    let n = String(t).replace(/[^0-9]/g, "");
+    if (n.length === 13 && n.startsWith("521")) n = n.slice(3);
+    else if (n.length === 12 && n.startsWith("52")) n = n.slice(2);
+    if (n.length !== 10) return false;
+    if (n[0] === "0" || n[0] === "1") return false;                 // ninguna lada en México empieza con 0 o 1
+    for (let p = 1; p <= 3; p++) {                                  // 5555555555, 8181818181, 8128128128
+      if (n === n.slice(0, p).repeat(Math.ceil(10 / p)).slice(0, 10)) return false;
+    }
+    const seq = s => { let a = true, d = true;                       // 12345678 o 87654321
+      for (let i = 1; i < s.length; i++) { const x = (s.charCodeAt(i) - s.charCodeAt(i - 1) + 10) % 10; if (x !== 1) a = false; if (x !== 9) d = false; }
+      return a || d; };
+    if (seq(n) || seq(n.slice(2))) return false;                    // 2345678901, 81 1234 5678
+    if (/^(\d)\1{6}$/.test(n.slice(3))) return false;               // 811 0000000
+    if (/(\d)\1{5}/.test(n)) return false;                          // seis dígitos iguales seguidos
+    return true;
+  }
   // Se abre solo cuando el visitante intenta dibujar, agregar un indicador o guardar
   function pedirCuenta(motivo, alListo, vista) {
     pendiente = alListo || null; vista = vista || "registro";
@@ -1550,7 +1569,7 @@ const ACC = (() => {
       <div class="cuerpo av-cuenta">
         ${vista === "registro" ? `<p class="av-txt">Alema View es gratis. Solo crea tu cuenta para guardar tus análisis y usar dibujos e indicadores sin límite. Sin tarjeta, sin pagos.</p>
         <label class="av-c">Nombre<input type="text" id="avN" autocomplete="name" placeholder="Tu nombre"></label>
-        <label class="av-c">WhatsApp<input type="tel" id="avW" autocomplete="tel" inputmode="tel" placeholder="10 dígitos, ej. 81 1234 5678"></label>
+        <label class="av-c">WhatsApp<input type="tel" id="avW" autocomplete="tel" inputmode="tel" placeholder="Lada + número (10 dígitos)"><span class="av-ayuda">Escribe tu número real: con este WhatsApp entras a tu cuenta y por aquí te contactamos.</span></label>
         <label class="av-c">Contraseña<span class="av-ver"><input type="password" id="avC" autocomplete="new-password" placeholder="Mínimo 8 caracteres"><button type="button" data-ver="avC" aria-label="Mostrar u ocultar la contraseña">👁</button></span></label>
         <p class="err-v" id="avE" hidden></p>
         <button class="av-pri" id="avOk">Crear mi cuenta gratis</button>
@@ -1576,6 +1595,7 @@ const ACC = (() => {
         d = { nombre: $a("avN").value.trim(), whatsapp: $a("avW").value.trim(), clave: $a("avC").value };
         if (d.nombre.length < 2) return err("Escribe tu nombre.");
         if (d.whatsapp.replace(/[^0-9]/g, "").length < 10) return err("Escribe tu WhatsApp a 10 dígitos.");
+        if (!telValido(d.whatsapp)) return err("Ese número no parece real. Escribe tu WhatsApp a 10 dígitos, sin inventarlo.");
         if (d.clave.length < 8) return err("Tu contraseña debe tener al menos 8 caracteres.");
       } else {
         d = { usuario: $a("avU").value.trim(), clave: $a("avC").value };
