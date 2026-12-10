@@ -32,6 +32,23 @@
         .prog-pago { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 16px; align-items: center; padding: 10px 12px; border-radius: 12px; background: rgb(0 0 0 / .18); border: 1px solid rgb(254 166 33 / .18); }
         .prog-pago b { font-size: .9rem; }
         .prog-pago p { grid-column: auto; margin: 2px 0 0 !important; font-size: .82rem !important; }
+        /* Planes de pago en la tarjeta del Programa Académico */
+        .prog-planes { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.4fr); gap: 18px; align-items: stretch; padding: 18px; border-radius: 18px; border: 1px solid rgb(254 166 33 / .22); background: linear-gradient(135deg, rgb(254 166 33 / .08), rgb(255 255 255 / .02)); }
+        .prog-intro { display: flex; flex-direction: column; justify-content: center; gap: 10px; }
+        .prog-tag { font-size: 1.5rem; font-weight: 700; letter-spacing: -.02em; line-height: 1.15; color: var(--ambar); }
+        .prog-intro p { margin: 0; color: var(--tenue); line-height: 1.55; }
+        .prog-intro p b, .prog-opcion li b, .prog-opcion p b { color: var(--tinta); }
+        .prog-opciones { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+        .prog-opcion { position: relative; padding: 16px; border-radius: 14px; }
+        .prog-opcion.destacada { border-color: rgb(254 166 33 / .45); }
+        .prog-opcion h4 { margin: 0 0 6px; font-size: 1.02rem; }
+        .prog-opcion .precio { margin: 0 0 8px; }
+        .prog-opcion .precio b { font-size: 1.45rem; }
+        .prog-opcion p, .prog-opcion ul { margin: 0; color: var(--tenue); font-size: .9rem; line-height: 1.5; }
+        .prog-opcion ul { padding-left: 18px; }
+        .prog-ahorro { position: absolute; top: -10px; right: 12px; font-size: .7rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; padding: 4px 9px; border-radius: 999px; background: var(--ambar); color: #1a1206; }
+        @media (max-width: 900px) { .prog-planes { grid-template-columns: 1fr; } }
+        @media (max-width: 560px) { .prog-opciones { grid-template-columns: 1fr; } .prog-planes { padding: 14px; } .prog-tag { font-size: 1.3rem; } }
     </style>
     <style>/* Gorrito navideño sobre la A del menú (temporada). Para quitarlo: borrar este bloque y el svg con clase gorro. */
         .iso-navidad { position: relative; display: inline-block; line-height: 0; flex: none; }
@@ -134,6 +151,28 @@
                         <div class="vidrio brilla modulo"><span class="num">Módulo III</span><h4>Intermedio</h4><p>Fibonacci, métodos operativos, pivotes con patrones, mercado accionario, calculadora de lotes y Journal.</p></div>
                         <div class="vidrio brilla modulo"><span class="num">Módulo IV</span><h4>Intermedio Avanzado</h4><p>Patrones de Fibonacci, ondas de Elliott y operación en mercados accionario y de criptomonedas.</p></div>
                         <div class="vidrio brilla modulo"><span class="num">Módulo V</span><h4>Avanzado</h4><p>Desarrollo de métodos operativos, gestión de plataforma, plan de trabajo y proyección en accionario y cripto.</p></div>
+                    </div>
+                </div>
+                <div class="prog-planes">
+                    <div class="prog-intro">
+                        <span class="prog-tag">Aprende Trading desde 0</span>
+                        <p>Clases en vivo 1 a 1 desde <b>$1,890 al mes</b> — somos la academia con los mejores precios del mercado actual para clases personalizadas en vivo con un mentor.</p>
+                    </div>
+                    <div class="prog-opciones">
+                        <div class="vidrio brilla prog-opcion destacada">
+                            <span class="prog-ahorro">Ahorras $2,140</span>
+                            <h4>Pago único anual</h4>
+                            <div class="precio"><b>$9,200 MXN</b><small>un solo pago</small></div>
+                            <p>Un año completo en un solo pago. Ahorras $2,140 contra el precio total de $11,340.</p>
+                        </div>
+                        <div class="vidrio brilla prog-opcion">
+                            <h4>Pago diferido</h4>
+                            <div class="precio"><b>$11,340 MXN</b><small>en total</small></div>
+                            <ul>
+                                <li>50% de anticipo: <b>$5,670</b></li>
+                                <li><b>$945 al mes</b> del mes 7 al 12</li>
+                            </ul>
+                        </div>
                     </div>
                 </div>
                 <div class="barra-precio">
