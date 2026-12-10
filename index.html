@@ -22,6 +22,10 @@
     <link rel="apple-touch-icon" href="/favicon-192.png">
     <meta name="theme-color" content="#070B13">
     <link rel="stylesheet" href="style.css?v=19">
+    <style>/* Gorrito navideño sobre la A del menú (temporada). Para quitarlo: borrar este bloque y el svg con clase gorro. */
+        .iso-navidad { position: relative; display: inline-block; line-height: 0; flex: none; }
+        .iso-navidad .gorro { position: absolute; pointer-events: none; width: 74%; left: 19%; top: -44%; transform: rotate(12deg); transform-origin: 20% 90%; filter: drop-shadow(0 2px 2px rgb(0 0 0 / .45)); }
+    </style>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -54,7 +58,7 @@
         <div class="contenedor">
             <nav class="vidrio" aria-label="Principal">
                 <a href="#inicio" class="marca">
-                    <img src="images/alema_iso.png.png" alt="Logo ALEMA Trading Academy">
+                    <span class="iso-navidad"><img src="images/alema_iso.png.png" alt="Logo ALEMA Trading Academy"><svg class="gorro" viewBox="0 0 120 100" aria-hidden="true"><path d="M14 78 C 30 40, 58 14, 96 18 C 84 30, 80 46, 92 62 C 70 70, 44 76, 14 78 Z" fill="#D7263D"/><path d="M30 70 C 46 46, 66 30, 88 28 C 82 38, 80 48, 86 58" fill="none" stroke="#9E1A2C" stroke-width="3" opacity=".55"/><path d="M8 74 C 36 70, 66 62, 96 56 C 100 62, 101 70, 98 76 C 68 82, 38 88, 10 90 C 5 85, 5 79, 8 74 Z" fill="#F4F4F4"/><circle cx="98" cy="18" r="11" fill="#F4F4F4"/></svg></span>
                     <span><b>ALEMA</b><small>Trading Academy</small></span>
                 </a>
                 <div class="menu">
