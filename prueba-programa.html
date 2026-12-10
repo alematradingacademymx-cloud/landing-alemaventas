@@ -24,24 +24,14 @@
     <meta name="theme-color" content="#070B13">
     <link rel="stylesheet" href="style.css?v=19">
     <style>
-        /* Planes de pago del Programa Académico */
-        .prog-planes { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.4fr); gap: 18px; align-items: stretch; padding: 18px; border-radius: 18px; border: 1px solid rgb(254 166 33 / .22); background: linear-gradient(135deg, rgb(254 166 33 / .08), rgb(255 255 255 / .02)); }
-        .prog-gancho { display: flex; flex-direction: column; justify-content: center; gap: 10px; }
-        .prog-tag { font-size: 1.5rem; font-weight: 700; letter-spacing: -.02em; line-height: 1.15; color: var(--ambar); }
-        .prog-gancho p { margin: 0; color: var(--tenue); line-height: 1.55; }
-        .prog-gancho p b { color: var(--tinta); }
-        .prog-opciones { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
-        .prog-opcion { position: relative; padding: 16px; border-radius: 14px; }
-        .prog-opcion.destacada { border-color: rgb(254 166 33 / .45); }
-        .prog-opcion h4 { margin: 0 0 6px; font-size: 1.02rem; }
-        .prog-opcion .precio { margin: 0 0 8px; }
-        .prog-opcion .precio b { font-size: 1.45rem; }
-        .prog-opcion p, .prog-opcion ul { margin: 0; color: var(--tenue); font-size: .9rem; line-height: 1.5; }
-        .prog-opcion ul { padding-left: 18px; }
-        .prog-opcion li b, .prog-opcion p b { color: var(--tinta); }
-        .prog-ahorro { position: absolute; top: -10px; right: 12px; font-size: .7rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; padding: 4px 9px; border-radius: 999px; background: var(--ambar); color: #1a1206; }
-        @media (max-width: 900px) { .prog-planes { grid-template-columns: 1fr; } }
-        @media (max-width: 560px) { .prog-opciones { grid-template-columns: 1fr; } .prog-planes { padding: 14px; } .prog-tag { font-size: 1.3rem; } }
+        /* Pago anual dentro de la opción Programa Académico (temario) */
+        .temario-opcion .prog-gancho { grid-column: 1 / -1; font-size: .72rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--ambar); }
+        .temario-opcion .prog-lema { margin-top: 8px !important; }
+        .temario-opcion .prog-lema b { color: var(--tinta); }
+        .prog-pagos { grid-column: 1 / -1; display: grid; gap: 8px; margin-top: 10px; }
+        .prog-pago { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 16px; align-items: center; padding: 10px 12px; border-radius: 12px; background: rgb(0 0 0 / .18); border: 1px solid rgb(254 166 33 / .18); }
+        .prog-pago b { font-size: .9rem; }
+        .prog-pago p { grid-column: auto; margin: 2px 0 0 !important; font-size: .82rem !important; }
     </style>
     <style>/* Gorrito navideño sobre la A del menú (temporada). Para quitarlo: borrar este bloque y el svg con clase gorro. */
         .iso-navidad { position: relative; display: inline-block; line-height: 0; flex: none; }
@@ -144,28 +134,6 @@
                         <div class="vidrio brilla modulo"><span class="num">Módulo III</span><h4>Intermedio</h4><p>Fibonacci, métodos operativos, pivotes con patrones, mercado accionario, calculadora de lotes y Journal.</p></div>
                         <div class="vidrio brilla modulo"><span class="num">Módulo IV</span><h4>Intermedio Avanzado</h4><p>Patrones de Fibonacci, ondas de Elliott y operación en mercados accionario y de criptomonedas.</p></div>
                         <div class="vidrio brilla modulo"><span class="num">Módulo V</span><h4>Avanzado</h4><p>Desarrollo de métodos operativos, gestión de plataforma, plan de trabajo y proyección en accionario y cripto.</p></div>
-                    </div>
-                </div>
-                <div class="prog-planes">
-                    <div class="prog-gancho">
-                        <span class="prog-tag">Aprende Trading desde 0</span>
-                        <p>Clases en vivo 1 a 1 desde <b>$1,890 al mes</b> — somos la academia con los mejores precios del mercado actual para clases personalizadas en vivo con un mentor.</p>
-                    </div>
-                    <div class="prog-opciones">
-                        <div class="vidrio brilla prog-opcion destacada">
-                            <span class="prog-ahorro">Ahorras $2,140</span>
-                            <h4>Pago único anual</h4>
-                            <div class="precio"><b>$9,200 MXN</b><small>un solo pago</small></div>
-                            <p>Un año completo en un solo pago. Ahorras $2,140 contra el precio total de $11,340.</p>
-                        </div>
-                        <div class="vidrio brilla prog-opcion">
-                            <h4>Pago diferido</h4>
-                            <div class="precio"><b>$11,340 MXN</b><small>en total</small></div>
-                            <ul>
-                                <li>50% de anticipo: <b>$5,670</b></li>
-                                <li><b>$945 al mes</b> del mes 7 al 12</li>
-                            </ul>
-                        </div>
                     </div>
                 </div>
                 <div class="barra-precio">
@@ -599,8 +567,13 @@
                     <h4>Opciones y costos</h4>
                     <p>Puedes empezar con el Programa Académico completo, o con los materiales y las guías por separado. Todos los precios son en pesos mexicanos (MXN).</p>
                     <div class="temario-opciones">
-                        <div class="temario-opcion destacada"><b>Programa Académico <small style="color:var(--tenue);font-weight:500">(Formación Integral)</small></b><span class="costo">$1,890<small>al mes</small></span>
-                            <p>Clases en vivo, uno a uno por Zoom, con un mentor individual (de 1 a 1.5 horas); evaluaciones con retroalimentación y constancias; materiales de apoyo; calculadoras, Trading Journal y comunidad.</p></div>
+                        <div class="temario-opcion destacada"><span class="prog-gancho">Aprende Trading desde 0</span><b>Programa Académico <small style="color:var(--tenue);font-weight:500">(Formación Integral)</small></b><span class="costo">$1,890<small>al mes</small></span>
+                            <p>Clases en vivo, uno a uno por Zoom, con un mentor individual (de 1 a 1.5 horas); evaluaciones con retroalimentación y constancias; materiales de apoyo; calculadoras, Trading Journal y comunidad.</p>
+                            <p class="prog-lema">Clases en vivo 1 a 1 desde <b>$1,890 al mes</b> — somos la academia con los mejores precios del mercado actual para clases personalizadas en vivo con un mentor.</p>
+                            <div class="prog-pagos">
+                                <div class="prog-pago"><div><b>Pago único anual</b><p>Un solo pago por un año. Ahorras $2,140 contra el precio total de $11,340.</p></div><span class="costo">$9,200<small>un solo pago</small></span></div>
+                                <div class="prog-pago"><div><b>Pago diferido</b><p>50% de anticipo ($5,670) y $945 al mes del mes 7 al 12.</p></div><span class="costo">$11,340<small>en total</small></span></div>
+                            </div></div>
                         <div class="temario-opcion"><b>Materiales de apoyo</b><span class="costo gratis">Gratis</span><p>Material de apoyo sin costo.</p></div>
                         <div class="temario-opcion"><b>Guías</b><span class="costo">Precio fijo<small>compra voluntaria</small></span><p>Las siete guías de la biblioteca (ver más abajo).</p></div>
                         <div class="temario-opcion"><b>Terminal de simulación ALEMA Prop</b><span class="costo">Por avance</span><p>Práctica con dinero ficticio, con reglas de evaluación por fases.</p></div>
