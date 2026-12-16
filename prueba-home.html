@@ -24,6 +24,51 @@
     <meta name="theme-color" content="#070B13">
     <link rel="stylesheet" href="style.css?v=19">
     <style>
+/* ===== Efectos premium: botones metálicos (Liquid Metal) y contornos dorados ===== */
+/* ===== Botones metálicos (Liquid Metal de Paper Shaders + respaldo en CSS) =====
+   Uso: agrega la clase .lm a cualquier botón (o deja que metal-buttons.js lo haga).
+   Variantes: .lm (dorado) · .lm.lm-silver (plateado).
+   El relleno interior se controla con --lm-fill y el color del texto con color. */
+.lm{position:relative;isolation:isolate;border:0!important;background:transparent!important;
+  box-shadow:0 10px 26px -12px rgba(0,0,0,.45);transition:transform .15s}
+.lm>.lm-fx{position:absolute;inset:0;border-radius:inherit;z-index:-2;overflow:hidden;pointer-events:none;
+  background:linear-gradient(115deg,#7a5a1e 0%,#f7e3a3 18%,#b8892e 34%,#fff4cf 50%,#a8792a 66%,#f1d58a 82%,#6f5119 100%);
+  background-size:220% 100%;animation:lm-sheen 6s linear infinite}
+.lm.lm-silver>.lm-fx{background:linear-gradient(115deg,#5c6670 0%,#e9eef2 18%,#8e99a3 34%,#ffffff 50%,#7f8a94 66%,#dfe6eb 82%,#4f5962 100%);background-size:220% 100%}
+.lm>.lm-fx canvas{position:absolute;inset:0;width:100%!important;height:100%!important;opacity:0;transition:opacity .5s}
+.lm>.lm-fx.live{animation:none}
+.lm>.lm-fx.live canvas{opacity:1}
+/* relleno interior: deja ver 3px del metal alrededor */
+.lm::before{content:"";position:absolute;inset:3px;border-radius:inherit;z-index:-1;background:var(--lm-fill,linear-gradient(180deg,#ffe28a,#ffc63a))}
+.lm::after{content:"";position:absolute;inset:3px;border-radius:inherit;z-index:-1;pointer-events:none;
+  background:linear-gradient(180deg,rgba(255,255,255,.35),rgba(255,255,255,0) 45%);mix-blend-mode:soft-light}
+.lm:hover{transform:translateY(-1px)}
+.lm:hover>.lm-fx{animation-duration:2.5s}
+@keyframes lm-sheen{to{background-position:-220% 0}}
+@media (prefers-reduced-motion:reduce){.lm>.lm-fx{animation:none}}
+
+.btn-oro.lm{--lm-fill:linear-gradient(180deg,#FFBE4D,#FEA621 55%,#F08F0C);color:#2B1C02}
+.btn-vidrio.lm{--lm-fill:linear-gradient(180deg,#1E2638,#131A28);color:var(--tinta)}
+.btn-vidrio.lm:hover{color:#FFD08A}
+/* ===== Contornos dorados para tarjetas =====
+   .beam  → luz dorada que recorre el borde sin parar (para lo destacado: plan recomendado, producto estrella)
+   .spot  → brillo y borde dorado que siguen al cursor (para el resto de tarjetas)
+   Las tarjetas deben tener border-radius propio; los efectos lo heredan. */
+@property --ang{syntax:"<angle>";inherits:false;initial-value:0deg}
+
+.beam{position:relative;isolation:isolate;border-color:transparent!important}
+.beam::after{content:"";position:absolute;inset:-1px;border-radius:inherit;pointer-events:none;z-index:2;padding:var(--beam-width,1.5px);
+  background:conic-gradient(from var(--ang),var(--beam-dim,rgba(254,166,33,.15)) 0deg,var(--beam-dim,rgba(254,166,33,.15)) 250deg,
+    var(--beam-color,#ffe08a) 310deg,var(--beam-hot,#fff6d6) 330deg,var(--beam-dim,rgba(254,166,33,.15)) 360deg);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;
+  mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);
+  animation:beam var(--beam-speed,5s) linear infinite}
+@keyframes beam{to{--ang:360deg}}
+
+@media (prefers-reduced-motion:reduce){.beam::after{animation:none}}
+.beam{--beam-color:#FFC861;--beam-hot:#FFF1D0;--beam-dim:rgba(254,166,33,.15)}
+    </style>
+    <style>
         /* Botón secundario de asesoría gratis en el hero */
         .btn-asesoria svg { width: 16px; height: 16px; flex: none; color: #25D366; }
     </style>
@@ -1047,6 +1092,67 @@
         c.addEventListener("mouseenter", parar); nav.addEventListener("mouseenter", parar);
     }
 })();
+</script>
+<script type="module">
+// Botones metálicos con Liquid Metal de Paper Shaders (Apache-2.0).
+// Configuración: cambia CONFIG abajo.
+const CONFIG = {
+  selector: '.btn',            // qué botones se vuelven metálicos
+  exclude: '.no-metal',        // botones o contenedores que se saltan (ej. '.phone, .no-metal')
+  silverWhen: '.btn-vidrio',    // botones que llevan metal plateado en vez de dorado
+  goldTint: '#FFC861',         // tono del metal dorado
+  silverTint: '#ffffff',       // tono del metal plateado
+  maxDesktop: 12,              // máximo de efectos vivos a la vez (rendimiento)
+  maxMobile: 6,
+  shaderUrl: 'https://cdn.jsdelivr.net/npm/@paper-design/shaders@0.0.84/+esm'
+};
+
+const reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+const btns = [...document.querySelectorAll(CONFIG.selector)].filter(b => !(CONFIG.exclude && b.closest(CONFIG.exclude)));
+btns.forEach(b => {
+  b.classList.add('lm');
+  if (CONFIG.silverWhen && b.matches(CONFIG.silverWhen)) b.classList.add('lm-silver');
+  if (!b.querySelector(':scope > .lm-fx')) {
+    const fx = document.createElement('span'); fx.className = 'lm-fx'; fx.setAttribute('aria-hidden', 'true'); b.prepend(fx);
+  }
+});
+
+if (!reduce && 'IntersectionObserver' in window) {
+  try {
+    const { ShaderMount, liquidMetalFragmentShader, getShaderColorFromString, emptyPixel } = await import(CONFIG.shaderUrl);
+    if (!document.createElement('canvas').getContext('webgl2')) throw 0;
+    const MAX = matchMedia('(max-width:760px)').matches ? CONFIG.maxMobile : CONFIG.maxDesktop;
+    const live = new Map(), waiting = new Set();
+    const base = {
+      u_colorBack: getShaderColorFromString('#00000000'), u_image: emptyPixel, u_repetition: 2, u_shiftRed: .3, u_shiftBlue: .3,
+      u_contour: .4, u_softness: .1, u_distortion: .07, u_angle: 70, u_shape: 0, u_isImage: false,
+      u_fit: 0, u_scale: 1, u_rotation: 0, u_originX: .5, u_originY: .5, u_offsetX: 0, u_offsetY: 0, u_worldWidth: 0, u_worldHeight: 0
+    };
+    const mount = b => {
+      if (live.has(b) || live.size >= MAX) { waiting.add(b); return; }
+      const fx = b.querySelector(':scope > .lm-fx');
+      try {
+        const tint = b.classList.contains('lm-silver') ? CONFIG.silverTint : CONFIG.goldTint;
+        const m = new ShaderMount(fx, liquidMetalFragmentShader, { ...base, u_colorTint: getShaderColorFromString(tint) }, undefined, .6, 0, 1, 600000);
+        live.set(b, m); waiting.delete(b); requestAnimationFrame(() => fx.classList.add('live'));
+      } catch (e) { waiting.delete(b); }
+    };
+    const unmount = b => {
+      const m = live.get(b); waiting.delete(b); if (!m) return;
+      const fx = b.querySelector(':scope > .lm-fx'); fx.classList.remove('live');
+      try { m.dispose(); } catch (e) {}
+      fx.querySelectorAll('canvas').forEach(c => c.remove()); live.delete(b);
+      for (const w of waiting) { if (live.size >= MAX) break; mount(w); }
+    };
+    const io = new IntersectionObserver(es => es.forEach(e => e.isIntersecting ? mount(e.target) : unmount(e.target)), { rootMargin: '80px' });
+    btns.forEach(b => io.observe(b));
+  } catch (e) { /* sin WebGL2 o sin red: se queda el acabado metálico en CSS */ }
+}
+
+</script>
+<script>
+/* Contorno dorado que recorre el borde: solo en las tarjetas destacadas */
+document.querySelectorAll('.programa, .gu-coleccion').forEach(function(el){el.classList.add('beam')});
 </script>
 </body>
 </html>
