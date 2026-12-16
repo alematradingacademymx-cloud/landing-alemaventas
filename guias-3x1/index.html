@@ -52,6 +52,12 @@ h1 span{color:var(--oro)}
 .lista{list-style:none;margin:16px 0 0;display:grid;gap:8px}
 .lista li{display:flex;align-items:center;gap:10px;font-weight:600;font-size:15.5px;padding:11px 14px;border-radius:14px;background:rgba(255,255,255,.04);border:1px solid var(--line)}
 .lista b{flex:none;display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--oro);color:#1A1203;font-size:13px}
+.lista li{align-items:flex-start}
+.lista li b{margin-top:1px}
+.g{display:flex;flex-direction:column;gap:3px;min-width:0}
+.g small{font-weight:400;font-size:13px;line-height:1.45;color:var(--muted)}
+.g small em{font-style:normal;font-weight:700;color:var(--oro)}
+.total{margin:12px 0 0;text-align:center;font-weight:700;font-size:15px;color:var(--ink);padding:10px 14px;border-radius:12px;background:rgba(255,215,94,.08);border:1px solid rgba(255,215,94,.28)}
 .precio{display:flex;align-items:flex-end;justify-content:center;gap:14px;margin:22px 0 0}
 .tach{position:relative;color:#8E97A8;font-weight:700;font-size:28px;margin-bottom:12px}
 .tach::after{content:"";position:absolute;left:-6%;right:-6%;top:52%;height:4px;background:var(--rojo);border-radius:3px;transform:rotate(-8deg)}
@@ -90,10 +96,11 @@ h1 span{color:var(--oro)}
 
   <h1>3 guías de trading<br>por <span>$150</span></h1>
   <ul class="lista">
-    <li><b>1</b>Manual del Trader Básico</li>
-    <li><b>2</b>Guía de Acción del Precio</li>
-    <li><b>3</b>Guía Inicial del Trader Completa</li>
+    <li><b>1</b><span class="g"><span class="gt">Manual del Trader Básico</span><small><em>32 páginas</em> · Conceptos base y estrategias para mercados financieros.</small></span></li>
+    <li><b>2</b><span class="g"><span class="gt">Guía de Acción del Precio</span><small><em>35 páginas</em> · Lógica institucional y velas japonesas: identifica los patrones clave que mueven el mercado.</small></span></li>
+    <li><b>3</b><span class="g"><span class="gt">Guía Inicial del Trader Completa</span><small><em>98 páginas</em> · Fundamentos clave para dominar los mercados financieros.</small></span></li>
   </ul>
+  <p class="total">📄 165 páginas en total, en PDF</p>
 
   <div class="precio"><span class="tach">$349</span><span class="monto">$150</span><span class="mxn">MXN</span></div>
   <p class="nota">Las 3 guías en PDF · pago único</p>
