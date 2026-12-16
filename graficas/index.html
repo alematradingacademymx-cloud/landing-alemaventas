@@ -793,8 +793,18 @@ function dibujar() {
   S.inds.forEach(ind => { if (ind.visible === false) return; const def = INDICADORES[ind.tipo], pa = def.panel === "precio" ? main : PANES.find(p => p.id === ind.id); if (!pa || def.panel === "volumen") return;
     const s = SERIES[ind.id] || []; s.forEach((arr, k) => { const st = (ind.lineas || def.lineas)[k]; if (!st || st.estilo === "hist" || def.escalon) return; const v = arr[S.b.length - 1]; if (!isFinite(v)) return; const y = yDeP(v, pa);
       if (y > pa.top + 4 && y < pa.top + pa.h - 4) { ctx.font = "11px Inter, -apple-system, Roboto, sans-serif"; etiqueta(pa.id === "main" ? fmtP(v) : fmtInd(v, ind), pw + 1, y, st.c); } }); });
-  cruz(); actualizarLeyenda();
+  guardarFondo(); cruz(); actualizarLeyenda(); LEY_I = idxRaton();
 }
+/* Mover el puntero solo redibuja la cruz: la gráfica completa se guarda en un lienzo aparte (FONDO) cada vez que se dibuja
+   y, mientras nada cambia, se copia tal cual y encima se pinta la cruz. Así mover el ratón ya no recalcula todas las velas. */
+let FONDO = null, FONDO_OK = false, LEY_I = -1, pendCruz = false;
+function guardarFondo() { if (!FONDO) FONDO = document.createElement("canvas"); if (FONDO.width !== cv.width || FONDO.height !== cv.height) { FONDO.width = cv.width; FONDO.height = cv.height; }
+  const c = FONDO.getContext("2d"); c.setTransform(1, 0, 0, 1, 0, 0); c.clearRect(0, 0, FONDO.width, FONDO.height); c.drawImage(cv, 0, 0); FONDO_OK = true; }
+function idxRaton() { const r = S.raton; return r.dentro && r.x < plotW() ? Math.max(0, Math.min(S.b.length - 1, Math.round(iDeX(r.x)))) : S.b.length - 1; }
+function dibujarCruz() { if (!FONDO_OK || FONDO.width !== cv.width || FONDO.height !== cv.height) return dibujar();
+  ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.drawImage(FONDO, 0, 0); ctx.setTransform(DPR, 0, 0, DPR, 0, 0); cruz();
+  const i = idxRaton(); if (i !== LEY_I) { LEY_I = i; actualizarLeyenda(); } }
+function pedirCruz() { if (pendiente || pendCruz) return; pendCruz = true; requestAnimationFrame(() => { pendCruz = false; if (!pendiente) dibujarCruz(); }); }
 function siguienteCierre() { const ult = S.b[S.b.length - 1]; if (!ult) return ""; const resta = ult.t + tfMs() - Date.now(); if (resta <= 0 || resta > tfMs()) return "";
   const s = Math.floor(resta / 1000), h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60), sg = s % 60; return (h ? dosD(h) + ":" : "") + dosD(m) + ":" + dosD(sg); }
 function marcasTiempo(i0, i1) {
@@ -1306,7 +1316,7 @@ cv.addEventListener("pointermove", e => {
   if (!A) { // cursor según zona
     const pw = plotW(); cv.style.cursor = m.x >= pw ? "ns-resize" : m.y >= H - EJE_T ? "ew-resize" : separadorEn(m.y) ? "row-resize" : S.herr !== "cursor" ? "crosshair" : (PANES[0] && !S.ocultar && S.dib.some(d => tocar(d, m, PANES[0]) <= 6)) ? "pointer" : "crosshair";
     if (S.colocando) { const k = S.colocando.pts.length - 1; if (S.colocando.tipo !== "largo" && S.colocando.tipo !== "corto") S.colocando.pts[k] = ptDe(m); }
-    return pedirDibujo(); }
+    return S.colocando ? pedirDibujo() : pedirCruz(); }
   if (A.tipo === "pan") { S.der = A.der - (m.x - A.x0) / S.sp; limitarDer();
     const esc = A.pa && S.escalas[A.pa.id]; if (esc && !esc.auto) { const dp = (m.y - A.y0) / A.pa.h * (A.max - A.min); esc.min = A.min + dp; esc.max = A.max + dp; } }
   else if (A.tipo === "escalaP") { const f = Math.exp((m.y - A.y0) / 120), mid = (A.min + A.max) / 2, r = (A.max - A.min) * f / 2; S.escalas[A.pa.id] = { auto: false, min: mid - r, max: mid + r }; }
