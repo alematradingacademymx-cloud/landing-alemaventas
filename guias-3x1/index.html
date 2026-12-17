@@ -76,6 +76,25 @@ h1 span{color:var(--oro)}
 .paso{display:flex;gap:12px;align-items:flex-start;padding:8px 0}
 .paso b{flex:none;width:30px;height:30px;border-radius:10px;display:grid;place-items:center;background:rgba(254,166,33,.14);color:var(--oro);font-weight:800}
 .paso p{font-size:14.5px;line-height:1.45;color:var(--muted)} .paso p strong{color:var(--ink)}
+.temas{margin-top:26px;padding:18px;border-radius:20px;background:rgba(255,255,255,.035);border:1px solid var(--line)}
+.temas h2{font-size:13px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--ambar);margin-bottom:10px}
+.acc{border-top:1px solid var(--line)}
+.acc:first-of-type{border-top:0}
+.acc summary{list-style:none;display:flex;align-items:center;gap:12px;padding:13px 2px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.acc summary::-webkit-details-marker{display:none}
+.acc summary b{flex:none;display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--oro);color:#1A1203;font-size:13px;font-weight:900}
+.at{flex:1;min-width:0;font-weight:700;font-size:15px;line-height:1.3}
+.at small{display:block;font-weight:700;font-size:12.5px;color:var(--oro);margin-top:2px}
+.acc summary i{flex:none;width:10px;height:10px;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:rotate(45deg);margin:0 6px 4px 0;transition:transform .2s}
+.acc[open] summary i{transform:rotate(-135deg);margin-bottom:-4px}
+.ind{padding:0 4px 14px 38px;font-size:14px;line-height:1.5;color:var(--muted)}
+.ind ol,.ind ul{padding-left:18px;display:grid;gap:4px}
+.ind ul{list-style:disc}
+.ind ol+ul,.ind ul+h4{margin-top:8px}
+.ind ul.cap{list-style:none;padding-left:6px;margin-top:6px}
+.ind h4{font-size:13.5px;font-weight:700;color:var(--ink);margin:4px 0 4px}
+.ind li::marker{color:var(--ambar)}
+.btn-muestra{margin-top:12px}
 .pie{margin-top:26px;text-align:center;font-size:11.5px;line-height:1.6;color:var(--faint)}
 .pie a{color:var(--muted)}
 @media (max-width:420px){.libro{width:124px;height:198px}.l2{width:136px;height:218px;left:calc(50% - 68px)}.l1{left:calc(50% - 172px)}.l3{left:calc(50% + 48px)}.prod{height:250px}h1{font-size:26px}.monto{font-size:58px}}
@@ -117,6 +136,74 @@ h1 span{color:var(--oro)}
   </section>
 
   <a class="btn btn-linea" id="btnTransf" href="#" target="_blank" rel="noopener">¿Prefieres transferencia? Escríbenos</a>
+
+  <section class="temas">
+    <h2>Qué temas trae cada guía</h2>
+    <details class="acc">
+      <summary><b>1</b><span class="at">Manual del Trader Básico<small>32 págs.</small></span><i aria-hidden="true"></i></summary>
+      <div class="ind">
+<ol>
+<li>Cómo funciona el mercado de valores</li>
+<li>¿Cómo funciona el mercado Tradicional?</li>
+<li>Diferencia de un mercado de valores, Mercado Extrabursátil, Mercado Bursátil</li>
+<li>Bidireccionalidad</li>
+<li>Compra y venta</li>
+<li>Diferentes Mercados (FOREX, Acciones, Materias primas, Índices bursátiles, Criptomonedas)</li>
+<li>Movimientos en el mercado</li>
+<li>Apalancamiento</li>
+<li>Análisis Fundamental</li>
+<li>Análisis Técnico</li>
+<li>Cómo prevenir el riesgo</li>
+</ol>
+<ul><li>Conclusión: Del Papel a la Gráfica</li></ul>
+      </div>
+    </details>
+    <details class="acc">
+      <summary><b>2</b><span class="at">Guía de Acción del Precio<small>35 págs.</small></span><i aria-hidden="true"></i></summary>
+      <div class="ind">
+<h4>Velas Japonesas</h4>
+<ul><li>¿Qué son las velas japonesas?</li><li>¿Cuál es su principal función?</li><li>Elementos que las conforman</li><li>Importancia de los patrones: patrones de reversión y patrones de indecisión</li></ul>
+<h4>Soportes y Resistencias</h4>
+<ul><li>¿Qué son los soportes?</li><li>¿Cuál es su función?</li><li>Importancia de las líneas de precio</li></ul>
+<h4>Líneas de Tendencia</h4>
+<ul><li>¿Qué son las líneas de tendencia?</li><li>¿Para qué sirven?</li><li>¿Cómo se clasifican? (por dirección y por jerarquía)</li></ul>
+<h4>Figuras Chartistas</h4>
+<ul><li>¿Qué son las figuras chartistas?</li><li>Clasificación: patrones de reversión y patrones de continuidad</li></ul>
+<h4>Indicadores Técnicos</h4>
+<ul><li>¿Para qué sirven?</li><li>¿Cómo se clasifican?</li><li>Los 4 pilares técnicos: RSI, MACD, STO, BBRANDS</li></ul>
+<h4>Métodos Operativos</h4>
+<ul><li>Método de las Divergencias</li><li>Método de agotamiento de precio</li><li>Operativa con medias móviles</li><li>Conclusión</li></ul>
+      </div>
+    </details>
+    <details class="acc">
+      <summary><b>3</b><span class="at">Guía Inicial del Trader Completa<small>98 págs.</small></span><i aria-hidden="true"></i></summary>
+      <div class="ind">
+<ol>
+<li>Introducción</li>
+<li>Objetivo General</li>
+<li>Objetivos Particulares</li>
+<li>Recomendaciones para el Uso del Libro</li>
+<li>Capítulos:
+<ul class="cap">
+<li>a) Introducción al Trading Online</li>
+<li>b) Cómo Operar en el Mercado Financiero</li>
+<li>c) Convertirse en un Trader</li>
+<li>d) Tipos de Análisis: Fundamental, Técnico y Gráfico</li>
+<li>e) Velas Japonesas</li>
+<li>f) Soportes y Resistencias</li>
+<li>g) Tipos de Mercado</li>
+<li>h) Osciladores e Indicadores</li>
+<li>i) Ondas de Elliott</li>
+<li>j) Fibonacci</li>
+<li>k) Cómo usar un EMA (Media Móvil Exponencial)</li>
+</ul></li>
+<li>Conclusión</li>
+<li>Bibliografía</li>
+</ol>
+      </div>
+    </details>
+  </section>
+  <a class="btn btn-linea btn-muestra" href="/guias-3x1/Muestra-Indices-Guias-ALEMA.pdf" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>Descargar muestra en PDF</a>
 
   <footer class="pie">
     ALEMA Trading Academy · <a href="https://alematradingacademy.com.mx/">alematradingacademy.com.mx</a><br>
