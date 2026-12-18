@@ -95,6 +95,8 @@ h1 span{color:var(--oro)}
 .ind h4{font-size:13.5px;font-weight:700;color:var(--ink);margin:4px 0 4px}
 .ind li::marker{color:var(--ambar)}
 .btn-muestra{margin-top:12px}
+.rechazo{margin-top:18px;padding:14px 16px;border-radius:16px;background:rgba(255,77,87,.1);border:1px solid rgba(255,77,87,.45);font-size:14px;line-height:1.5;color:var(--muted)}
+.rechazo b{color:#FF8A90}
 .pie{margin-top:26px;text-align:center;font-size:11.5px;line-height:1.6;color:var(--faint)}
 .pie a{color:var(--muted)}
 @media (max-width:420px){.libro{width:124px;height:198px}.l2{width:136px;height:218px;left:calc(50% - 68px)}.l1{left:calc(50% - 172px)}.l3{left:calc(50% + 48px)}.prod{height:250px}h1{font-size:26px}.monto{font-size:58px}}
@@ -121,6 +123,7 @@ h1 span{color:var(--oro)}
   </ul>
   <p class="total">📄 165 páginas en total, en PDF</p>
 
+  <div class="rechazo" id="rechazo" hidden role="alert"><b>Tu pago no se completó.</b> No se hizo ningún cargo. Puedes intentarlo de nuevo con el botón de pago o escribirnos por WhatsApp y te ayudamos.</div>
   <div class="precio"><span class="tach">$349</span><span class="monto">$150</span><span class="mxn">MXN</span></div>
   <p class="nota">Las 3 guías en PDF · pago único</p>
 
@@ -221,6 +224,7 @@ h1 span{color:var(--oro)}
   else { clip.href = wa('¡Hola! Quiero las 3 guías por $150. ¿Me pasas el link de pago?'); }
   document.getElementById('btnYaPague').href = wa('¡Hola! Ya pagué mis 3 guías por $150 con Clip. Te envío mi comprobante.');
   document.getElementById('btnTransf').href = wa('¡Hola! Quiero las 3 guías por $150 y prefiero pagar por transferencia.');
+  try{ if(new URLSearchParams(location.search).get('pago')==='rechazado'){ var r=document.getElementById('rechazo'); r.hidden=false; setTimeout(function(){ r.scrollIntoView({block:'center'}); },300); } }catch(e){}
   function ev(n,d){ try{ if(typeof fbq==='function') fbq('track',n,d); }catch(e){} }
   ev('ViewContent',{content_name:'Guías 3x1',value:150,currency:'MXN'});
   clip.addEventListener('click',function(){ ev('InitiateCheckout',{content_name:'Guías 3x1',value:150,currency:'MXN'}); });
