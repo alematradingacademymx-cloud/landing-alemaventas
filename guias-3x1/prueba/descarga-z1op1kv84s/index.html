@@ -154,7 +154,6 @@ h1 span{color:var(--oro)}
     <h2 id="veloT">¡Listo! Ya tienes tus 3 guías</h2>
     <p>Gracias por confiar en ALEMA Trading Academy. Te esperamos en nuestra página para que sigas aprendiendo.</p>
     <a class="btn btn-clip" id="btnSalir" href="https://alematradingacademy.com.mx/">Ir a ALEMA Trading Academy</a>
-    <button class="volver" id="btnVolver" type="button">Aún me falta descargar una guía</button>
   </div>
 </div>
 <script>
@@ -177,7 +176,6 @@ h1 span{color:var(--oro)}
   function abrirVelo(){ velo.hidden=false; document.getElementById('btnSalir').focus(); }
   Object.keys(GUIAS).forEach(function(k){ var a=document.getElementById('dl-'+k); if(a) a.addEventListener('click',function(){ vistos[k]=1; if(Object.keys(vistos).length===3) setTimeout(abrirVelo,1500); }); });
   document.getElementById('btnListo').addEventListener('click',abrirVelo);
-  document.getElementById('btnVolver').addEventListener('click',function(){ velo.hidden=true; });
   document.getElementById('btnSalir').addEventListener('click',function(e){ e.preventDefault(); location.replace(this.href); });
   document.getElementById('btnAyuda').href = wa('¡Hola! Ya pagué las 3 guías por $150 con Clip y no pude descargarlas.');
   function ev(n,d){ try{ if(typeof fbq==='function') fbq('track',n,d); }catch(e){} }
