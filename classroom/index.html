@@ -267,7 +267,7 @@ function abrirPaso(n){
 }
 
 // ---- video ----
-let VID=null,timerG=null,timerM=null,maxVisto=0,ultimoEnvio=0;
+let VID=null,timerG=null,timerM=null,maxVisto=0,ultimoEnvio=0,BLOB=null;
 function panelVideo(z,p){
   const hecho=p.estado==='completado';
   if(hecho&&!p.reproducible&&!USR.admin){
@@ -282,14 +282,16 @@ function panelVideo(z,p){
   $('bGrande').addEventListener('click',()=>iniciarVideo(p),{once:true});
 }
 async function iniciarVideo(p){
-  const pl=$('player');pl.innerHTML='<p class="cargando" style="padding-top:22%">Preparando tu video…</p>';
+  const pl=$('player');pl.innerHTML='<p class="cargando" style="padding-top:22%">Preparando tu video… puede tardar unos segundos.</p>';
   const j=await api('video',{tema:TEMA.tema.id,paso:p.paso});
   if(!j.ok){pl.outerHTML=`<p class="aviso"><b>${esc(j.error)}</b></p>`;return}
   pl.innerHTML=`<video id="vid" playsinline preload="auto" controlslist="nodownload noplaybackrate" disablepictureinpicture></video>
    <span class="marca-agua" id="marca">${esc(j.marca)}</span>
    <div class="ctrl"><button type="button" id="bPlay" aria-label="Pausar">${IC.pausa}</button><span class="prog"><i id="pBar"></i></span><span class="tiempo" id="tTime">0:00</span><button type="button" id="bFull" aria-label="Pantalla completa">${IC.full}</button></div>`;
   VID=$('vid');maxVisto=j.segundo||0;
-  VID.src=j.url;
+  if(j.datos){const bin=atob(j.datos),arr=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)arr[i]=bin.charCodeAt(i);
+    if(BLOB)URL.revokeObjectURL(BLOB);BLOB=URL.createObjectURL(new Blob([arr],{type:j.tipo||'video/mp4'}));VID.src=BLOB}
+  else VID.src=j.url;
   VID.addEventListener('contextmenu',e=>e.preventDefault());
   VID.addEventListener('loadedmetadata',()=>{if(maxVisto>0&&maxVisto<VID.duration-2)VID.currentTime=maxVisto;VID.play().catch(()=>{})},{once:true});
   VID.addEventListener('timeupdate',()=>{
@@ -314,7 +316,7 @@ function fmt(s){s=Math.floor(s||0);return Math.floor(s/60)+':'+String(s%60).padS
 async function enviarProgreso(fin){
   if(!TEMA||!PASO)return{};try{return await api('progreso',{tema:TEMA.tema.id,paso:PASO.paso,segundo:Math.floor(maxVisto),fin})}catch(e){return{}}
 }
-function detenerVideo(){if(VID){try{if(!VID.ended&&VID.currentTime>0)enviarProgreso(false);VID.pause();VID.removeAttribute('src');VID.load()}catch(e){}}VID=null;clearInterval(timerM)}
+function detenerVideo(){if(BLOB){setTimeout(((b)=>()=>URL.revokeObjectURL(b))(BLOB),1000);BLOB=null}if(VID){try{if(!VID.ended&&VID.currentTime>0)enviarProgreso(false);VID.pause();VID.removeAttribute('src');VID.load()}catch(e){}}VID=null;clearInterval(timerM)}
 function terminoVideo(r){
   if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});
   const z=$('zona');
