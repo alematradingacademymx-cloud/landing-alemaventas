@@ -177,7 +177,7 @@ const IC={
  full:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>'
 };
 const NOMBRE_TIPO={video:'Video',ejercicio:'Ejercicio',evaluacion:'Evaluación'};
-let TOKEN=null,USR=null,RUTA=null,TEMA=null,PASO=null,WA='';
+let TOKEN=null,USR=null,RUTA=null,TEMA=null,PASO=null,WA='',REPASO=false;
 const guardar=(k,v)=>{try{v==null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch(e){}};
 const leer=k=>{try{return localStorage.getItem(k)}catch(e){return null}};
 
@@ -213,12 +213,12 @@ async function entrar(){
 async function verRuta(){
   detenerVideo();TEMA=null;$('main').innerHTML='<p class="cargando">Cargando tu ruta…</p>';
   const j=await api('ruta');if(!j.ok){$('main').innerHTML=`<p class="cargando">${esc(j.error)}</p>`;return}
-  RUTA=j;USR=j.usuario;WA=j.whatsapp||'';
+  RUTA=j;USR=j.usuario;WA=j.whatsapp||'';REPASO=!!j.repaso;
   $('uNombre').textContent=USR.nombre;$('uModulo').textContent=USR.admin?'Mentor · ve todos los módulos':'Módulo '+USR.modulo;
   $('bMentor').classList.toggle('oculto',!USR.admin);
   const mods=j.modulos.filter(m=>m.visible);
   $('main').innerHTML=`<h2>Hola, ${esc(USR.nombre.split(' ')[0])}</h2>
-   <p class="lead">Avanza paso a paso: cada video se ve una sola vez y después practicas con ejercicios y una evaluación corta. Si te queda alguna duda, pide un repaso en vivo.</p>
+   <p class="lead">Avanza paso a paso: ves cada video completo, sin adelantar, y después practicas con ejercicios y una evaluación corta. ${REPASO?'Puedes repasar los videos que ya viste. ':''}Si te queda alguna duda, pide un repaso en vivo.</p>
    ${mods.length?mods.map(m=>`<section class="modulo"><h3>${esc(m.modulo)}<small>${m.temas.filter(t=>t.completo).length} de ${m.temas.filter(t=>t.activo).length} temas completados</small></h3>
      <div class="temas">${m.temas.map(tarjetaTema).join('')}</div></section>`).join(''):'<p class="cargando">Todavía no hay clases para tu módulo.</p>'}`;
   $('main').querySelectorAll('[data-tema]').forEach(b=>b.addEventListener('click',()=>verTema(b.dataset.tema)));
@@ -276,9 +276,9 @@ function panelVideo(z,p){
      <div class="acciones"><button class="btn btn-oro" type="button" id="bRep">Solicitar repaso en vivo</button>${siguienteBtn()}</div></div>`;
     $('bRep').addEventListener('click',abrirRepaso);ligarSiguiente();return;
   }
-  z.innerHTML=`<div class="panel"><h3>${esc(p.titulo)}</h3><p class="sub">Video${p.duracion?' · '+Math.round(p.duracion/60)+' min':''} · ${p.segundo>5&&!hecho?'Continúas donde te quedaste':'Se ve una sola vez y no se puede adelantar'}</p>
+  z.innerHTML=`<div class="panel"><h3>${esc(p.titulo)}</h3><p class="sub">Video${p.duracion?' · '+Math.round(p.duracion/60)+' min':''} · ${hecho?'Repaso · no se puede adelantar':p.segundo>5?'Continúas donde te quedaste · no se puede adelantar':REPASO?'Se ve completo, sin adelantar':'Se ve una sola vez y no se puede adelantar'}</p>
    <div class="player" id="player"><button class="grande" type="button" id="bGrande" aria-label="Reproducir">${IC.play}</button></div>
-   <p class="aviso"><b>Antes de empezar:</b> busca un lugar tranquilo y con buena conexión. Puedes pausar y continuar después, pero al terminar el video se cierra.</p></div>`;
+   <p class="aviso"><b>Antes de empezar:</b> busca un lugar tranquilo y con buena conexión. Puedes pausar y continuar después${REPASO?'. Al terminar, el siguiente paso se desbloquea y podrás repasar este video cuando quieras.':', pero al terminar el video se cierra.'}</p></div>`;
   $('bGrande').addEventListener('click',()=>iniciarVideo(p),{once:true});
 }
 async function iniciarVideo(p){
