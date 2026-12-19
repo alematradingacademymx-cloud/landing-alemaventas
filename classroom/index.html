@@ -102,6 +102,81 @@ h2{font-size:30px;font-weight:700;line-height:1.15}
 .vela:nth-child(2){animation-delay:.2s}.vela:nth-child(3){animation-delay:.4s}
 @keyframes vela{0%,100%{transform:scaleY(.45)}50%{transform:scaleY(1.15)}}
 @media (prefers-reduced-motion:reduce){.vela{animation:none}}
+/* ===== Botones metálicos (Liquid Metal de Paper Shaders + respaldo en CSS) =====
+   Uso: agrega la clase .lm a cualquier botón (o deja que metal-buttons.js lo haga).
+   Variantes: .lm (dorado) · .lm.lm-silver (plateado).
+   El relleno interior se controla con --lm-fill y el color del texto con color. */
+.lm{position:relative;isolation:isolate;border:0!important;background:transparent!important;
+  box-shadow:0 10px 26px -12px rgba(0,0,0,.45);transition:transform .15s}
+.lm>.lm-fx{position:absolute;inset:0;border-radius:inherit;z-index:-2;overflow:hidden;pointer-events:none;
+  background:linear-gradient(115deg,#7a5a1e 0%,#f7e3a3 18%,#b8892e 34%,#fff4cf 50%,#a8792a 66%,#f1d58a 82%,#6f5119 100%);
+  background-size:220% 100%;animation:lm-sheen 6s linear infinite}
+.lm.lm-silver>.lm-fx{background:linear-gradient(115deg,#5c6670 0%,#e9eef2 18%,#8e99a3 34%,#ffffff 50%,#7f8a94 66%,#dfe6eb 82%,#4f5962 100%);background-size:220% 100%}
+.lm>.lm-fx canvas{position:absolute;inset:0;width:100%!important;height:100%!important;opacity:0;transition:opacity .5s}
+.lm>.lm-fx.live{animation:none}
+.lm>.lm-fx.live canvas{opacity:1}
+/* relleno interior: deja ver 3px del metal alrededor */
+.lm::before{content:"";position:absolute;inset:3px;border-radius:inherit;z-index:-1;background:var(--lm-fill,linear-gradient(180deg,#ffe28a,#ffc63a))}
+.lm::after{content:"";position:absolute;inset:3px;border-radius:inherit;z-index:-1;pointer-events:none;
+  background:linear-gradient(180deg,rgba(255,255,255,.35),rgba(255,255,255,0) 45%);mix-blend-mode:soft-light}
+.lm:hover{transform:translateY(-1px)}
+.lm:hover>.lm-fx{animation-duration:2.5s}
+@keyframes lm-sheen{to{background-position:-220% 0}}
+@media (prefers-reduced-motion:reduce){.lm>.lm-fx{animation:none}}
+
+/* ===== Contornos dorados para tarjetas =====
+   .beam  → luz dorada que recorre el borde sin parar (para lo destacado: plan recomendado, producto estrella)
+   .spot  → brillo y borde dorado que siguen al cursor (para el resto de tarjetas)
+   Las tarjetas deben tener border-radius propio; los efectos lo heredan. */
+@property --ang{syntax:"<angle>";inherits:false;initial-value:0deg}
+
+.beam{position:relative;isolation:isolate;border-color:transparent!important}
+.beam::after{content:"";position:absolute;inset:-1px;border-radius:inherit;pointer-events:none;z-index:2;padding:var(--beam-width,1.5px);
+  background:conic-gradient(from var(--ang),var(--beam-dim,rgba(255,211,92,.15)) 0deg,var(--beam-dim,rgba(255,211,92,.15)) 250deg,
+    var(--beam-color,#ffe08a) 310deg,var(--beam-hot,#fff6d6) 330deg,var(--beam-dim,rgba(255,211,92,.15)) 360deg);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;
+  mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);
+  animation:beam var(--beam-speed,5s) linear infinite}
+@keyframes beam{to{--ang:360deg}}
+
+.spot{position:relative;isolation:isolate}
+.spot::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:0;opacity:0;transition:opacity .3s;
+  background:radial-gradient(420px circle at var(--mx,50%) var(--my,50%),rgba(255,211,92,.10),transparent 45%)}
+.spot::after{content:"";position:absolute;inset:-1px;border-radius:inherit;pointer-events:none;z-index:2;opacity:0;transition:opacity .3s;padding:1px;
+  background:radial-gradient(300px circle at var(--mx,50%) var(--my,50%),rgba(255,211,92,.75),rgba(255,211,92,.2) 40%,transparent 70%);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;
+  mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
+.spot:hover::before,.spot:hover::after{opacity:1}
+.spot>*{position:relative;z-index:1}
+
+@media (prefers-reduced-motion:reduce){.beam::after{animation:none}}
+
+.btn-oro.lm{--lm-fill:linear-gradient(180deg,#FFD58A,#FEA621 60%,#F08F0C);color:#2B1C02}
+.btn-sec.lm{--lm-fill:linear-gradient(180deg,#1B2742,#121B30);color:var(--ink)}
+.nav{display:flex;gap:4px;margin-left:18px}
+.nav button{background:none;border:0;color:var(--muted);font-weight:600;font-size:14.5px;padding:0 12px;min-height:40px;border-radius:10px}
+.nav button[aria-current="page"]{color:var(--ink);background:rgba(255,255,255,.06)}
+/* biblioteca */
+.bib-sec{margin-top:34px}
+.bib-sec h3{font-size:20px;font-weight:700}
+.bib-sec>p{color:var(--muted);font-size:14.5px;margin-top:4px}
+.guias{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:16px;margin-top:14px}
+.guias.tomos{grid-template-columns:repeat(auto-fill,minmax(min(100%,190px),1fr))}
+.guia{display:flex;flex-direction:column;border-radius:18px;background:var(--card);border:1px solid var(--line);overflow:hidden}
+.guia .portada{aspect-ratio:16/9;background:#0A1222;overflow:hidden}
+.guias.tomos .portada{aspect-ratio:380/491}
+.guia .portada img{width:100%;height:100%;object-fit:cover;display:block}
+.guia .cuerpo{display:flex;flex-direction:column;gap:8px;padding:16px;flex:1}
+.guia .etq{font-size:13px;font-weight:600;color:var(--oro)}
+.guia b{font-size:16.5px;font-weight:700;line-height:1.3}
+.guia .meta{font-size:13.5px;color:var(--muted);line-height:1.45}
+.guia .precio{display:flex;align-items:baseline;gap:10px;margin-top:auto;padding-top:6px}
+.guia .precio strong{font-size:24px;font-weight:800;letter-spacing:-.02em}
+.guia .precio del{color:var(--faint);font-size:15px}
+.guia .botones{display:grid;gap:8px}
+.guia .btn{width:100%;min-height:44px;font-size:14.5px}
+.guias.tomos .guia b{font-size:15px}
+.bib-nota{margin-top:22px;font-size:13px;color:var(--faint);line-height:1.5}
 /* preguntas */
 .preg{margin-top:18px;padding:16px;border-radius:14px;background:var(--card2);border:1px solid var(--line)}
 .preg h4{font-size:16px;font-weight:600;line-height:1.4}
@@ -152,6 +227,7 @@ textarea{width:100%;min-height:110px;margin-top:12px;border-radius:12px;border:1
 <div id="vApp" class="oculto">
   <header class="barra"><div class="wrap">
     <a class="marca" href="#" id="aInicio"><img src="../images/alema_iso.png.png" alt=""><b>ALEMA <span>Classroom</span></b></a>
+    <nav class="nav" aria-label="Secciones"><button type="button" id="nTemas" aria-current="page">Mis temas</button><button type="button" id="nBib">Biblioteca</button></nav>
     <div class="quien"><span id="uNombre"></span><small id="uModulo"></small></div>
     <button class="btn btn-sec oculto" id="bMentor" type="button">Panel de mentor</button>
     <button class="btn btn-sec" id="bSalir" type="button">Salir</button>
@@ -211,6 +287,9 @@ function salir(msg){TOKEN=null;guardar('cls_token',null);detenerVideo();$('vApp'
 $('bSalir').addEventListener('click',()=>salir());
 $('aInicio').addEventListener('click',e=>{e.preventDefault();verRuta()});
 $('bMentor').addEventListener('click',()=>verMentor());
+$('nTemas').addEventListener('click',()=>verRuta());
+$('nBib').addEventListener('click',()=>verBiblioteca());
+function marcarNav(id){['nTemas','nBib'].forEach(k=>$(k).toggleAttribute('aria-current',k===id));if(id)$(id).setAttribute('aria-current','page')}
 
 async function entrar(){
   $('vLogin').classList.add('oculto');$('vApp').classList.remove('oculto');await verRuta();
@@ -218,7 +297,7 @@ async function entrar(){
 
 // ---- ruta ----
 async function verRuta(){
-  detenerVideo();TEMA=null;$('main').innerHTML='<p class="cargando">Cargando tu ruta…</p>';
+  detenerVideo();marcarNav('nTemas');TEMA=null;$('main').innerHTML='<p class="cargando">Cargando tu ruta…</p>';
   const j=await api('ruta');if(!j.ok){$('main').innerHTML=`<p class="cargando">${esc(j.error)}</p>`;return}
   RUTA=j;USR=j.usuario;WA=j.whatsapp||'';REPASO=!!j.repaso;
   $('uNombre').textContent=USR.nombre;$('uModulo').textContent=USR.admin?'Mentor · ve todos los módulos':'Módulo '+USR.modulo;
@@ -338,7 +417,7 @@ function ligarSiguiente(){const b=$('bSigP');if(b)b.addEventListener('click',()=
 function panelPreguntas(z,p){
   const esEval=p.tipo==='evaluacion';
   if(p.estado==='completado'){
-    z.innerHTML=`<div class="panel"><h3>${esc(p.titulo)}</h3><div class="resultado ok"><b>${p.calificacion!=null?p.calificacion:'✓'}</b><span>${esEval?'Evaluación aprobada':'Ejercicio completado'}</span></div><div class="acciones">${siguienteBtn()}</div></div>`;ligarSiguiente();return}
+    z.innerHTML=`<div class="panel"><h3>${esc(p.titulo)}</h3><div class="resultado ok"><b>${p.calificacion!=null?p.calificacion:'Listo'}</b><span>${esEval?'Evaluación aprobada':'Ejercicio completado'}</span></div><div class="acciones">${siguienteBtn()}</div></div>`;ligarSiguiente();return}
   if(p.estado==='agotado'){
     z.innerHTML=`<div class="panel"><h3>${esc(p.titulo)}</h3><div class="resultado no"><b>${p.calificacion??'—'}</b><span>Usaste tus ${p.intentos} intentos</span></div>
      <p class="aviso"><b>No te preocupes.</b> Pide una asesoría en vivo y tu mentor te ayuda a repasar el tema. Después te habilita un nuevo intento.</p>
@@ -382,7 +461,7 @@ $('fRepaso').addEventListener('submit',async e=>{
 
 // ---- panel del mentor ----
 async function verMentor(){
-  detenerVideo();$('main').innerHTML='<p class="cargando">Cargando el panel…</p>';
+  detenerVideo();marcarNav('');$('main').innerHTML='<p class="cargando">Cargando el panel…</p>';
   const j=await api('admin_resumen');if(!j.ok){$('main').innerHTML=`<p class="cargando">${esc(j.error)}</p>`;return}
   const T=j.titulos||{};const pend=j.repasos.filter(r=>r.estado!=='Atendido');
   $('main').innerHTML=`<div class="migas"><button type="button" id="bVolver">← Mis temas</button></div><h2>Panel de mentor</h2>
@@ -405,6 +484,39 @@ async function verMentor(){
   $('main').querySelectorAll('[data-re]').forEach(b=>b.addEventListener('click',async()=>{const [m,t,p]=b.dataset.re.split('|');b.disabled=true;b.textContent='Reabriendo…';await api('admin_reabrir',{matricula:m,tema:t,paso:+p});verMentor()}));
 }
 
+// ---- biblioteca de guías (compra) ----
+const IMG='../images/';
+const GUIAS=[
+ {sec:'dest',id:'coleccion',etq:'Mejor precio',titulo:'Colección completa · 6 tomos',meta:'157 páginas · 97 diagramas · de la Teoría de Dow a tu propio sistema',img:'guias/coleccion-portada.jpg',precio:590,antes:894,clip:'https://pago.clip.mx/v3/4789639b-2e68-427b-a0b5-89022f9b65e6',destacada:true},
+ {sec:'dest',id:'combo',etq:'Combo · 7 guías',titulo:'Colección completa + Velas Japonesas',meta:'212 páginas · todo el análisis técnico y 87 patrones de velas',img:'guias/coleccion-velas-portada.jpg',precio:690,antes:770,clip:'https://pago.clip.mx/v3/477c642d-561a-460c-a309-66df2dd0c06e'},
+ {sec:'dest',id:'velas',etq:'Nueva guía',titulo:'Velas Japonesas: Guía Completa de Patrones',meta:'55 páginas · 87 patrones con entrada y stop',img:'guias/velas-portada.jpg',precio:180,clip:'https://pago.clip.mx/v3/1381d338-9c37-4aad-aaa3-d25d5a7a550b'},
+ {sec:'paq',id:'fundamentos',etq:'Tomos 1, 2 y 3',titulo:'Paquete Fundamentos',meta:'80 páginas · la base del análisis técnico',img:'guias/paq-fundamentos-portada.jpg',precio:349,antes:447,clip:'https://pago.clip.mx/v3/e60244f2-0f0f-4f43-909f-116fce31405f'},
+ {sec:'paq',id:'avanzado',etq:'Tomos 4, 5 y 6',titulo:'Paquete Avanzado',meta:'77 páginas · del método avanzado a tu gestión del riesgo',img:'guias/paq-avanzado-portada.jpg',precio:349,antes:447,clip:'https://pago.clip.mx/v3/80a80543-9d49-4da1-8793-6e715bbebc6f'},
+ {sec:'paq',id:'3x1',etq:'Solo diciembre',titulo:'3 guías: Manual del Trader, Acción del Precio y Guía Inicial',meta:'165 páginas en total, en PDF',img:'paquete-starter.jpg',precio:150,antes:349,clip:'https://pago.clip.mx/v3/fb9c7954-6506-48a0-bae1-2639d01b038f'},
+ {sec:'paq',id:'elite',etq:'4 guías',titulo:'Paquete Guías Élite',meta:'Riesgo, psicología, bitácora y uso de IA en el análisis',img:'paquete-elite.jpg',precio:489,antes:650,clip:'https://pago.clip.mx/v3/f2496ad7-eac8-4650-a0fe-482a1799f807'},
+ ...[['Fundamentos del Análisis Técnico','28 págs · 19 diagramas','f6c3c19e-6e55-4e44-b0a8-9829418521c6'],['Patrones de Precio','24 págs · 20 diagramas','3186e230-e717-42e2-8a7e-34626499ae3c'],['Indicadores Técnicos','28 págs · 19 diagramas','e81e15d1-b88f-4872-bc2d-68042a8c39d8'],['Métodos Avanzados','34 págs · 22 diagramas','a7ecb22c-1c45-4041-96f1-196308b5b34a'],['Gestión Monetaria y Análisis entre Mercados','17 págs · 9 diagramas','22a2f884-daba-4082-a346-93f2129d6483'],['Indicadores Bursátiles y Apéndices','26 págs · 8 diagramas','76c4ecc7-f024-443f-9d0b-640953f17aec']]
+   .map(([t,m,c],i)=>({sec:'tomo',id:'tomo'+(i+1),etq:'Tomo '+(i+1),titulo:t,meta:m,img:`guias/tomo-${i+1}-portada.jpg`,precio:149,clip:'https://pago.clip.mx/v3/'+c}))
+];
+const pesos=n=>'$'+n.toLocaleString('es-MX')+' MXN';
+function tarjetaGuia(g){
+  const tel=WA||'5218136462129';
+  const msg=encodeURIComponent(`Hola, quiero comprar ${g.titulo} (${pesos(g.precio)}) por transferencia. Mi matrícula es ${USR?USR.matricula:''}.`);
+  return `<article class="guia ${g.destacada?'destacada':''}"><div class="portada"><img src="${IMG+g.img}" alt="Portada: ${esc(g.titulo)}" loading="lazy"></div>
+   <div class="cuerpo"><span class="etq">${esc(g.etq)}</span><b>${esc(g.titulo)}</b><span class="meta">${esc(g.meta)}</span>
+   <div class="precio"><strong>${pesos(g.precio)}</strong>${g.antes?`<del>${pesos(g.antes)}</del>`:''}</div>
+   <div class="botones"><a class="btn btn-oro" href="${esc(g.clip)}" target="_blank" rel="noopener">Pagar con tarjeta</a><a class="btn btn-sec" href="https://wa.me/${esc(tel)}?text=${msg}" target="_blank" rel="noopener">Pagar por transferencia</a></div></div></article>`;
+}
+function verBiblioteca(){
+  detenerVideo();marcarNav('nBib');
+  const sec=k=>GUIAS.filter(g=>g.sec===k).map(tarjetaGuia).join('');
+  $('main').innerHTML=`<h2>Biblioteca de guías</h2><p class="lead">Guías en PDF para estudiar a tu ritmo y repasar lo que ves en tus clases. Paga con tarjeta o por transferencia.</p>
+   <section class="bib-sec"><h3>Lo más completo</h3><div class="guias">${sec('dest')}</div></section>
+   <section class="bib-sec"><h3>Paquetes</h3><div class="guias">${sec('paq')}</div></section>
+   <section class="bib-sec"><h3>Tomos sueltos</h3><p>$149 MXN cada uno.</p><div class="guias tomos">${sec('tomo')}</div></section>
+   <p class="bib-nota">Al confirmar tu pago te enviamos tus guías por WhatsApp. Pronto también podrás leerlas aquí, en tu Biblioteca. Material protegido: prohibida su venta o distribución sin autorización de ALEMA Trading Academy.</p>`;
+  window.scrollTo(0,0);
+}
+
 // ---- modo demo (solo con ?demo en la dirección, para revisar el diseño sin servidor) ----
 let DST={};
 function demoApi(a,d){
@@ -425,11 +537,32 @@ function demoApi(a,d){
   },250));
 }
 
+
+// ---- contornos dorados (dinámico) ----
+function contornos(){document.querySelectorAll('.tema:not([disabled]),.guia').forEach(el=>{if(el.classList.contains('destacada'))el.classList.add('beam');else el.classList.add('spot')})}
+if(!(window.matchMedia&&matchMedia('(hover:none)').matches))document.addEventListener('pointermove',e=>{const c=e.target.closest&&e.target.closest('.spot');if(!c)return;const r=c.getBoundingClientRect();c.style.setProperty('--mx',(e.clientX-r.left)+'px');c.style.setProperty('--my',(e.clientY-r.top)+'px')},{passive:true});
+new MutationObserver(()=>{contornos();window.metalizar&&window.metalizar()}).observe(document.body,{childList:true,subtree:true});
 // ---- arranque ----
 TOKEN=leer('cls_token');
 if(TOKEN||DEMO){entrar().catch(()=>salir())}
 window.addEventListener('beforeunload',()=>{if(VID&&!VID.ended)enviarProgreso(false)});
 }
+</script>
+<script type="module">
+// Botones metálicos (Liquid Metal de Paper Shaders, Apache-2.0), con respaldo en CSS. Versión dinámica para Classroom.
+const CONFIG={selector:'.btn',exclude:'.no-metal,.barra',silverWhen:'.btn-sec',goldTint:'#ffd35c',silverTint:'#ffffff',maxDesktop:12,maxMobile:6,shaderUrl:'https://cdn.jsdelivr.net/npm/@paper-design/shaders@0.0.84/+esm'};
+const reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+let lib=null,io=null;const live=new Map(),waiting=new Set();let MAX=12;
+function preparar(b){b.classList.add('lm');if(b.matches(CONFIG.silverWhen))b.classList.add('lm-silver');if(!b.querySelector(':scope > .lm-fx')){const fx=document.createElement('span');fx.className='lm-fx';fx.setAttribute('aria-hidden','true');b.prepend(fx)}}
+function purgar(){for(const [b,m] of live){if(!b.isConnected){try{m.dispose()}catch(e){}live.delete(b)}}for(const b of waiting)if(!b.isConnected)waiting.delete(b)}
+function mount(b){purgar();if(!lib||live.has(b))return;if(live.size>=MAX){waiting.add(b);return}const fx=b.querySelector(':scope > .lm-fx');try{const {ShaderMount,liquidMetalFragmentShader,getShaderColorFromString,emptyPixel}=lib;
+ const base={u_colorBack:getShaderColorFromString('#00000000'),u_image:emptyPixel,u_repetition:2,u_shiftRed:.3,u_shiftBlue:.3,u_contour:.4,u_softness:.1,u_distortion:.07,u_angle:70,u_shape:0,u_isImage:false,u_fit:0,u_scale:1,u_rotation:0,u_originX:.5,u_originY:.5,u_offsetX:0,u_offsetY:0,u_worldWidth:0,u_worldHeight:0};
+ const m=new ShaderMount(fx,liquidMetalFragmentShader,{...base,u_colorTint:getShaderColorFromString(b.classList.contains('lm-silver')?CONFIG.silverTint:CONFIG.goldTint)},undefined,.6,0,1,600000);live.set(b,m);waiting.delete(b);requestAnimationFrame(()=>fx.classList.add('live'))}catch(e){waiting.delete(b)}}
+function unmount(b){const m=live.get(b);waiting.delete(b);if(!m)return;const fx=b.querySelector(':scope > .lm-fx');if(fx){fx.classList.remove('live');fx.querySelectorAll('canvas').forEach(c=>c.remove())}try{m.dispose()}catch(e){}live.delete(b);for(const w of waiting){if(live.size>=MAX)break;mount(w)}}
+window.metalizar=function(){document.querySelectorAll(CONFIG.selector).forEach(b=>{if(b.closest(CONFIG.exclude)||b.dataset.lm)return;b.dataset.lm='1';preparar(b);if(io)io.observe(b)})};
+window.metalizar();
+if(!reduce&&'IntersectionObserver' in window){try{lib=await import(CONFIG.shaderUrl);if(!document.createElement('canvas').getContext('webgl2'))throw 0;MAX=matchMedia('(max-width:760px)').matches?CONFIG.maxMobile:CONFIG.maxDesktop;
+ io=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting?mount(e.target):unmount(e.target)),{rootMargin:'80px'});document.querySelectorAll('.lm').forEach(b=>io.observe(b))}catch(e){lib=null}}
 </script>
 </body>
 </html>
