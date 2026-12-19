@@ -207,6 +207,27 @@ textarea{width:100%;min-height:110px;margin-top:12px;border-radius:12px;border:1
 .cargando{color:var(--faint);padding:30px 0;text-align:center}
 @media (max-width:860px){.tema-grid{grid-template-columns:1fr}.pasos{position:static}h2{font-size:25px}.quien{display:none}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* Guía recomendada (compacta) */
+.col-izq{display:grid;gap:14px;position:sticky;top:86px;align-self:start}
+.col-izq .pasos{position:static}
+.extras{display:grid;gap:14px}.extras-movil{display:none}
+.reco{display:grid;grid-template-columns:54px 1fr;gap:12px;align-items:start;padding:12px;border:1px solid var(--line,rgba(255,255,255,.1));border-radius:14px;background:rgba(255,255,255,.03)}
+.reco img{width:54px;height:72px;object-fit:cover;border-radius:6px;box-shadow:0 4px 10px rgba(0,0,0,.35)}
+.reco small{display:block;font-size:11px;letter-spacing:.02em;color:var(--faint,#8a94a6);margin-bottom:2px}
+.reco b{display:block;font-size:13.5px;line-height:1.3}
+.reco p{margin:4px 0 8px;font-size:12px;line-height:1.4;color:var(--mut,#a9b4c6)}
+.reco .fila{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.reco .fila strong{font-size:13px;color:var(--oro,#FFD75E)}
+.reco .fila a{font-size:12.5px;font-weight:600;color:var(--oro,#FFD75E);text-decoration:none;border-bottom:1px solid currentColor}
+.reco-term{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px 14px;border:1px solid var(--line,rgba(255,255,255,.1));border-radius:14px;background:rgba(255,255,255,.03);font-size:13px;color:inherit;cursor:pointer;font-family:inherit;text-align:left}
+.reco-term:hover,.reco-term:focus-visible{border-color:rgba(255,215,94,.5)}
+.reco-term span{color:var(--oro,#FFD75E);font-weight:600;white-space:nowrap}
+/* Terminal */
+.term-wrap{margin-top:16px;border:1px solid var(--line,rgba(255,255,255,.1));border-radius:16px;overflow:hidden;background:#0B1018}
+.term-wrap iframe{display:block;width:100%;height:calc(100vh - 190px);min-height:640px;border:0}
+@media (max-width:860px){.col-izq{position:static}.col-izq .extras{display:none}.extras-movil{display:grid!important}.term-wrap iframe{height:80vh;min-height:560px}}
+@media (max-width:640px){.barra .wrap{flex-wrap:wrap;row-gap:0;padding-top:8px}.barra .marca{margin-right:auto}.nav{order:5;width:100%;margin:0 0 6px;justify-content:space-between}.nav button{flex:1;white-space:nowrap;padding:0 6px;font-size:13.5px}}
 </style>
 </head>
 <body>
@@ -227,7 +248,7 @@ textarea{width:100%;min-height:110px;margin-top:12px;border-radius:12px;border:1
 <div id="vApp" class="oculto">
   <header class="barra"><div class="wrap">
     <a class="marca" href="#" id="aInicio"><img src="../images/alema_iso.png.png" alt=""><b>ALEMA <span>Classroom</span></b></a>
-    <nav class="nav" aria-label="Secciones"><button type="button" id="nTemas" aria-current="page">Mis temas</button><button type="button" id="nBib">Biblioteca</button></nav>
+    <nav class="nav" aria-label="Secciones"><button type="button" id="nTemas" aria-current="page">Mis temas</button><button type="button" id="nBib">Biblioteca</button><button type="button" id="nTerm">Terminal</button><button type="button" id="nView">ALEMA View</button></nav>
     <div class="quien"><span id="uNombre"></span><small id="uModulo"></small></div>
     <button class="btn btn-sec oculto" id="bMentor" type="button">Panel de mentor</button>
     <button class="btn btn-sec" id="bSalir" type="button">Salir</button>
@@ -289,7 +310,9 @@ $('aInicio').addEventListener('click',e=>{e.preventDefault();verRuta()});
 $('bMentor').addEventListener('click',()=>verMentor());
 $('nTemas').addEventListener('click',()=>verRuta());
 $('nBib').addEventListener('click',()=>verBiblioteca());
-function marcarNav(id){['nTemas','nBib'].forEach(k=>$(k).toggleAttribute('aria-current',k===id));if(id)$(id).setAttribute('aria-current','page')}
+$('nTerm').addEventListener('click',()=>verTerminal());
+$('nView').addEventListener('click',()=>verView());
+function marcarNav(id){['nTemas','nBib','nTerm','nView'].forEach(k=>$(k).toggleAttribute('aria-current',k===id));if(id)$(id).setAttribute('aria-current','page')}
 
 async function entrar(){
   $('vLogin').classList.add('oculto');$('vApp').classList.remove('oculto');await verRuta();
@@ -333,8 +356,8 @@ async function verTema(id,pasoAbrir){
    <h2>${esc(j.tema.titulo)}</h2><p class="lead">${esc(j.tema.descripcion)}</p>
    <div class="barrita" style="margin-top:14px;max-width:420px"><i style="width:${Math.round(j.estado.hechos/j.estado.total*100)}%"></i></div>
    <p style="color:var(--faint);font-size:13px;margin-top:6px">${j.estado.hechos} de ${j.estado.total} pasos completados${j.estado.completo?' · ¡Tema terminado!':''}</p>
-   <div class="tema-grid"><nav class="pasos" aria-label="Pasos del tema">${ps.map(p=>botonPaso(p,actual)).join('')}</nav><div id="zona"></div></div>`;
-  $('bVolver').addEventListener('click',verRuta);
+   <div class="tema-grid"><div class="col-izq"><nav class="pasos" aria-label="Pasos del tema">${ps.map(p=>botonPaso(p,actual)).join('')}</nav><div class="extras">${recoGuia(j.tema.id)}<button type="button" class="reco-term" data-term>Practica este tema en la terminal <span>Abrir →</span></button></div></div><div id="zona"></div><div class="extras extras-movil">${recoGuia(j.tema.id)}<button type="button" class="reco-term" data-term>Practica este tema en la terminal <span>Abrir →</span></button></div></div>`;
+  $('bVolver').addEventListener('click',verRuta);$('main').querySelectorAll('[data-term]').forEach(b=>b.addEventListener('click',verTerminal));
   $('main').querySelectorAll('[data-paso]').forEach(b=>b.addEventListener('click',()=>abrirPaso(+b.dataset.paso)));
   abrirPaso(actual);
 }
@@ -519,6 +542,37 @@ function verBiblioteca(){
 
 // ---- modo demo (solo con ?demo en la dirección, para revisar el diseño sin servidor) ----
 let DST={};
+
+// ---- guía recomendada por tema (cambia el id para recomendar otra guía) ----
+const GUIA_TEMA={
+ 'BAS-01':{id:'3x1',por:'Manual del Trader, Acción del Precio y Guía Inicial: la base para empezar.'},
+ 'BAS-02':{id:'tomo1',por:'Teoría de Dow, tendencias, soportes y resistencias, con diagramas.'},
+ 'BAS-03':{id:'fundamentos',por:'Tomos 1, 2 y 3: Teoría de Dow, volumen, tendencias y patrones.'},
+ 'BAS-04':{id:'velas',por:'87 patrones de velas, cada uno con su entrada y su stop.'},
+ 'BAS-05':{id:'tomo5',por:'Gestión monetaria y análisis entre mercados.'}
+};
+function recoGuia(temaId){
+  const r=GUIA_TEMA[temaId];if(!r)return '';const g=GUIAS.find(x=>x.id===r.id);if(!g)return '';
+  return `<aside class="reco" aria-label="Guía recomendada"><img src="${IMG+g.img}" alt="" loading="lazy"><div><small>Guía recomendada para este tema</small><b>${esc(g.titulo)}</b><p>${esc(r.por)}</p>
+   <div class="fila"><strong>${pesos(g.precio)}</strong><a class="no-metal" href="${esc(g.clip)}" target="_blank" rel="noopener">Comprar guía</a></div></div></aside>`;
+}
+// ---- terminal de práctica (precios simulados, dinero ficticio) ----
+async function verTerminal(){
+  detenerVideo();marcarNav('nTerm');TEMA=null;
+  $('main').innerHTML=`<h2>Terminal de práctica</h2><p class="lead">Practica lo que aprendes en las clases sin arriesgar nada: los precios son simulados y el dinero es ficticio.</p>
+   <div class="term-wrap" id="tWrap"><div class="cargador" role="status" style="min-height:420px"><div class="velas" aria-hidden="true"><span class="vela"></span><span class="vela"></span><span class="vela"></span></div><span>Abriendo la terminal…</span></div></div>`;
+  const j=DEMO?{ok:false,error:'En la vista de demostración la terminal no se abre: entra con tu matrícula.'}:await api('terminal');
+  if(!j.ok||!j.html){$('tWrap').innerHTML=`<p class="aviso" style="margin:16px"><b>${esc(j.error||'No se pudo abrir la terminal. Intenta de nuevo.')}</b></p>`;return}
+  $('tWrap').innerHTML='<iframe id="fTerm" title="Terminal de práctica ALEMA"></iframe>';$('fTerm').srcdoc=j.html;
+}
+// ---- ALEMA View (gráficas gratis; usa su propia cuenta de Alema View) ----
+function verView(){
+  detenerVideo();marcarNav('nView');TEMA=null;
+  $('main').innerHTML=`<h2>ALEMA View</h2><p class="lead">Analiza el gráfico como en clase: dibujos e indicadores sin límite. La primera vez crea tu cuenta gratis de Alema View o entra con ella.</p>
+   <div class="term-wrap"><iframe id="fView" title="ALEMA View" src="../graficas/"></iframe></div>
+   <p style="margin-top:10px;font-size:13px"><a href="../graficas/" target="_blank" rel="noopener" style="color:var(--oro,#FFD75E)">Abrir ALEMA View en otra pestaña</a></p>`;
+}
+
 function demoApi(a,d){
   const pasosBase=[['video','Qué son y por qué funcionan'],['ejercicio','Ejercicio 1 · Conceptos'],['video','Qué tan fuerte es un nivel y cómo trazarlo'],['evaluacion','Evaluación · Fuerza y trazado'],['video','Rupturas reales y falsas'],['ejercicio','Ejercicio 2 · Rupturas y lotes'],['video','Resumen del tema']];
   const pasos=()=>{let ok=true;return pasosBase.map(([tipo,titulo],i)=>{const s=DST[i+1]||'';const e={paso:i+1,tipo,titulo,duracion:tipo==='video'?171:0,estado:!ok?'bloqueado':s||'disponible',segundo:0,reproducible:!s||s==='en_curso',total:3,calificacion:s==='completado'&&tipo!=='video'?9:null,intentos_usados:0,minimo:7,intentos:2,preguntas:[{p:'¿Qué es una resistencia?',o:['Zona de demanda que frena caídas','Zona de oferta que frena subidas','Una línea exacta']},{p:'¿Qué es un soporte?',o:['Zona de demanda que frena caídas','Zona de oferta que frena subidas','El máximo del día']},{p:'¿Una resistencia rota suele volverse…?',o:['Nada','Soporte','Más resistencia']}]};ok=e.estado==='completado';return e})};
@@ -526,8 +580,8 @@ function demoApi(a,d){
   const u={matricula:'ALUMNO01',nombre:'Alex Marroquín',rol:'ADMIN',admin:true,modulo:'Básico'};
   return new Promise(r=>setTimeout(()=>{
     if(a==='login')return r({ok:true,token:'demo',usuario:u});
-    if(a==='ruta'){const e=est();return r({ok:true,usuario:u,whatsapp:'5218136462129',modulos:[{modulo:'Básico',visible:true,temas:[{id:'BAS-01',titulo:'Introducción a los mercados',descripcion:'Qué es el trading y cómo se mueve el precio.',activo:false,hechos:0,total:0},{id:'BAS-02',titulo:'Soportes y resistencias',descripcion:'Dónde se pelean compradores y vendedores.',activo:true,hechos:e.hechos,total:e.total,completo:e.completo},{id:'BAS-03',titulo:'Método Wyckoff',descripcion:'Fases del mercado.',activo:false,hechos:0,total:0}]}]})}
-    if(a==='tema')return r({ok:true,tema:{id:'BAS-02',titulo:'Soportes y resistencias',descripcion:'Dónde se pelean compradores y vendedores, cómo trazar esas zonas y cómo operarlas.',modulo:'Básico'},estado:est()});
+    if(a==='ruta'){const e=est();return r({ok:true,usuario:u,whatsapp:'5218136462129',modulos:[{modulo:'Básico',visible:true,temas:[{id:'BAS-01',titulo:'Introducción a los mercados',descripcion:'Qué es el trading y cómo se mueve el precio.',activo:true,hechos:7,total:7,completo:true},{id:'BAS-02',titulo:'Soportes y resistencias',descripcion:'Dónde se pelean compradores y vendedores.',activo:true,hechos:e.hechos,total:e.total,completo:e.completo},{id:'BAS-03',titulo:'Método Wyckoff',descripcion:'Fases del mercado.',activo:true,hechos:0,total:7}]}]})}
+    if(a==='tema'){const T={'BAS-01':['Introducción a los mercados','Qué es el trading, mercados y cómo se mueve el precio.'],'BAS-02':['Soportes y resistencias','Dónde se pelean compradores y vendedores, cómo trazar esas zonas y cómo operarlas.'],'BAS-03':['Método Wyckoff','Fases del mercado: acumulación, distribución y tendencia.']}[d.tema]||['Tema',''];return r({ok:true,tema:{id:d.tema,titulo:T[0],descripcion:T[1],modulo:'Básico'},estado:est()})}
     if(a==='video'){DST[d.paso]='en_curso';return r({ok:true,url:'../videos/alema-8-anos.mp4',segundo:0,marca:'Alex Marroquín · ALUMNO01'})}
     if(a==='progreso'){if(d.fin)DST[d.paso]='completado';return r({ok:true,completado:d.fin})}
     if(a==='responder'){DST[d.paso]='completado';const c=[1,0,1];const b=d.respuestas.filter((x,i)=>x===c[i]).length;return r({ok:true,calificacion:Math.round(b/3*100)/10,buenas:b,total:3,aprobado:true,estado:'completado',correctas:c,detalle:[],minimo:7,intentos_restantes:1})}
