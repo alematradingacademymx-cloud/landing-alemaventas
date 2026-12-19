@@ -95,6 +95,13 @@ h2{font-size:30px;font-weight:700;line-height:1.15}
 .aviso{margin-top:14px;padding:14px 16px;border-radius:14px;background:rgba(255,215,94,.07);border:1px solid rgba(255,215,94,.25);font-size:14px;color:var(--muted);line-height:1.5}
 .aviso b{color:var(--ink)}
 .acciones{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.cargador{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:18px;color:var(--muted);font-size:15px}
+.velas{display:flex;align-items:center;gap:14px;height:70px}
+.vela{position:relative;width:14px;height:44px;border-radius:3px;background:rgba(200,210,225,.28);animation:vela 1.2s ease-in-out infinite}
+.vela::before{content:"";position:absolute;left:50%;top:-14px;bottom:-14px;width:2px;margin-left:-1px;background:rgba(200,210,225,.22);border-radius:2px}
+.vela:nth-child(2){animation-delay:.2s}.vela:nth-child(3){animation-delay:.4s}
+@keyframes vela{0%,100%{transform:scaleY(.45)}50%{transform:scaleY(1.15)}}
+@media (prefers-reduced-motion:reduce){.vela{animation:none}}
 /* preguntas */
 .preg{margin-top:18px;padding:16px;border-radius:14px;background:var(--card2);border:1px solid var(--line)}
 .preg h4{font-size:16px;font-weight:600;line-height:1.4}
@@ -282,7 +289,7 @@ function panelVideo(z,p){
   $('bGrande').addEventListener('click',()=>iniciarVideo(p),{once:true});
 }
 async function iniciarVideo(p){
-  const pl=$('player');pl.innerHTML='<p class="cargando" style="padding-top:22%">Preparando tu video… puede tardar unos segundos.</p>';
+  const pl=$('player');pl.innerHTML='<div class="cargador" role="status"><div class="velas" aria-hidden="true"><span class="vela"></span><span class="vela"></span><span class="vela"></span></div><span>Cargando tu video…</span></div>';
   const j=await api('video',{tema:TEMA.tema.id,paso:p.paso});
   if(!j.ok){pl.outerHTML=`<p class="aviso"><b>${esc(j.error)}</b></p>`;return}
   pl.innerHTML=`<video id="vid" playsinline preload="auto" controlslist="nodownload noplaybackrate" disablepictureinpicture></video>
