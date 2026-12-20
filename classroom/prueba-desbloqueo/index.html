@@ -365,6 +365,20 @@ select:focus{border-color:rgba(255,215,94,.6);outline:none}
 .desb{display:grid;grid-template-columns:42px minmax(0,1fr) minmax(0,1.2fr) auto;gap:14px;align-items:center;padding:12px 16px;border-radius:14px;background:var(--card);border:1px solid var(--line)}
 .desb-n b,.desb-q{display:block;font-size:14.5px;font-weight:600}.desb-n small,.desb-q small{display:block;color:var(--faint);font-size:12.5px;font-weight:400;margin-top:2px}
 @media (max-width:860px){.desb-form{grid-template-columns:1fr}.desb{grid-template-columns:42px minmax(0,1fr) auto}.desb-q{grid-column:2/4;grid-row:2}}
+
+/* ===== Temas por alumno (verde/amarillo) y ventana de confirmación ===== */
+.tm-t{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.02);transition:border-color .15s,background .15s}
+.tm-t .tm-pt{flex:none;width:12px;height:12px;border-radius:50%}
+.tm-t.tema-ok{border-color:rgba(43,212,154,.35);background:rgba(43,212,154,.07)}.tm-t.tema-ok .tm-pt{background:var(--verde)}.tm-t.tema-ok b{color:var(--verde)}
+.tm-t.tema-pend{border-color:rgba(255,215,94,.35);background:rgba(255,215,94,.06)}.tm-t.tema-pend .tm-pt{background:var(--oro)}.tm-t.tema-pend b{color:var(--oro)}
+.tm-t:hover{border-color:currentColor}.tm-t.tema-ok:hover{border-color:var(--verde)}.tm-t.tema-pend:hover{border-color:var(--oro)}
+.tm{grid-template-columns:minmax(0,300px) minmax(0,1fr)}
+.sin-pasos{font-size:13px;color:var(--faint)}
+.conf-caja{max-width:440px;text-align:left}
+.conf-ic{display:grid;place-items:center;width:46px;height:46px;border-radius:14px;margin-bottom:14px;background:rgba(255,215,94,.12);color:var(--oro)}
+.conf-ic .ic{width:22px;height:22px}.conf-ic.peligro{background:rgba(255,90,100,.12);color:var(--rojo)}.conf-ic.listo{background:rgba(43,212,154,.14);color:var(--verde)}
+.conf-txt{color:var(--muted);font-size:14.5px;line-height:1.6;margin-top:8px}.conf-txt b{color:var(--ink)}
+.btn-chico.peligro{border-color:rgba(255,90,100,.5);background:rgba(255,90,100,.1);color:var(--rojo)}.btn-chico.peligro:hover{background:rgba(255,90,100,.18)}
 </style>
 </head>
 <body>
@@ -393,6 +407,11 @@ select:focus{border-color:rgba(255,215,94,.6);outline:none}
   <main class="wrap" id="main"><p class="cargando">Cargando…</p></main>
 </div>
 
+<div class="modal oculto" id="mConf" role="dialog" aria-modal="true" aria-labelledby="mConfT">
+  <div class="modal-caja conf-caja"><span class="conf-ic" id="mConfIc"></span><h3 id="mConfT"></h3><p class="conf-txt" id="mConfTx"></p>
+    <p class="msg" id="mConfMsg" style="text-align:left"></p>
+    <div class="acciones" id="mConfAcc"><button class="btn-chico no-metal" type="button" id="mConfSi"></button><button class="btn-chico neutro no-metal" type="button" id="mConfNo">Cancelar</button></div></div>
+</div>
 <div class="modal oculto" id="mRepaso" role="dialog" aria-modal="true" aria-labelledby="mRepT">
   <form class="modal-caja" id="fRepaso">
     <h3 id="mRepT">Solicitar repaso en vivo</h3>
@@ -665,7 +684,7 @@ function pintarMentor(){
    </section>
    ${j.temas?seccionDesbloqueos(j):''}
    <section class="modulo"><div class="m-cab"><h3>Avance de alumnos</h3>${j.alumnos.length>1?`<select class="m-buscar" id="mBusca" aria-label="Elegir alumno"><option value="">Todos los alumnos (${j.alumnos.length})</option>${[...j.alumnos].sort((x,y)=>x.nombre.localeCompare(y.nombre,'es')).map(a=>`<option value="${esc(a.matricula)}" ${a.matricula===M_BUSCA?'selected':''}>${esc(a.nombre)} · ${esc(a.matricula)}</option>`).join('')}</select>`:''}</div>
-    ${j.alumnos.length?(alus.length?`<div class="alus">${alus.map(a=>tarjetaAlumno(a,T)).join('')}</div><p class="m-nota">Toca un paso completado o sin intentos para reabrirlo.</p>`:'<p class="vacio-m">Ese alumno ya no tiene avance registrado.</p>'):'<p class="vacio-m">Todavía nadie ha empezado.</p>'}
+    ${j.alumnos.length?(alus.length?`<div class="alus">${alus.map(a=>tarjetaAlumno(a,T)).join('')}</div><p class="m-nota">Toca un tema verde para bloquearlo y reiniciarlo, o uno amarillo para desbloquearlo. Toca un paso completado o sin intentos para reabrirlo.</p>`:'<p class="vacio-m">Ese alumno ya no tiene avance registrado.</p>'):'<p class="vacio-m">Todavía nadie ha empezado.</p>'}
    </section>`;
   $('bVolver').addEventListener('click',verRuta);
   $('main').querySelectorAll('[data-f]').forEach(b=>b.addEventListener('click',()=>{M_FILTRO=b.dataset.f;pintarMentor()}));
@@ -673,6 +692,7 @@ function pintarMentor(){
   $('main').querySelectorAll('details.alu').forEach(d=>d.addEventListener('toggle',()=>{d.open?M_ABIERTOS.add(d.dataset.m):M_ABIERTOS.delete(d.dataset.m)}));
   $('main').querySelectorAll('[data-at]').forEach(b=>b.addEventListener('click',async()=>{b.disabled=true;b.textContent='Guardando…';await api('admin_atendido',{id:b.dataset.at});verMentor()}));
   $('main').querySelectorAll('[data-re]').forEach(b=>b.addEventListener('click',()=>pedirReabrir(b)));
+  $('main').querySelectorAll('[data-tt-id]').forEach(b=>b.addEventListener('click',()=>accionTema(b)));
   ligarDesbloqueos();
 }
 function seccionDesbloqueos(j){
@@ -702,27 +722,49 @@ function ligarDesbloqueos(){
 }
 function tarjetaAlumno(a,T){
   const grupos={};a.pasos.forEach(p=>{(grupos[p.tema]=grupos[p.tema]||[]).push(p)});
-  const temas=Object.keys(grupos).sort();const ok=a.pasos.filter(p=>p.estado==='completado').length;
+  const temas=a.temas||Object.keys(grupos).sort().map(id=>({id,completo:false,hechos:0,total:0}));
+  const cursados=temas.filter(t=>t.completo).length;
   const abierto=M_ABIERTOS.has(a.matricula)||(M_DATOS.alumnos.length===1)||!!M_BUSCA;
   return `<details class="alu" data-m="${esc(a.matricula)}" ${abierto?'open':''}><summary><span class="ini">${esc(iniciales(a.nombre))}</span>
    <span class="alu-n"><b>${esc(a.nombre)}</b><small>${esc(a.matricula)} · ${esc(a.modulo)}</small></span>
-   <span class="alu-r"><b>${ok}</b> pasos completados<br>${temas.length} ${temas.length===1?'tema':'temas'}</span>${IC_CHEV}</summary>
-   <div class="alu-temas">${temas.map(t=>{const ps=grupos[t].sort((x,y)=>x.paso-y.paso);const h=ps.filter(p=>p.estado==='completado').length;
-    return `<div class="tm"><div class="tm-t"><b>${esc(T[t]||t)}</b><small>${h} ${h===1?'paso completado':'pasos completados'}</small></div><div class="pps">${ps.map(p=>{
-     const cls=p.estado==='completado'?'ok':p.estado==='agotado'?'no':'curso';const puede=p.estado==='completado'||p.estado==='agotado';
+   <span class="alu-r"><b>${cursados}</b> de ${temas.length} temas cursados</span>${IC_CHEV}</summary>
+   <div class="alu-temas">${temas.map(t=>{const ps=(grupos[t.id]||[]).sort((x,y)=>x.paso-y.paso);
+    const cls=t.completo?'ok':'pend';
+    const sub=t.completo?'Cursado · tocar para bloquear':t.bloqueado?`Pendiente · bloqueado${t.hechos?` · ${t.hechos} de ${t.total} pasos`:''}`:t.manual?'Pendiente · desbloqueado por ti':`Pendiente · disponible${t.hechos?` · ${t.hechos} de ${t.total} pasos`:''}`;
+    return `<div class="tm"><button type="button" class="tm-t tema-${cls}" data-tt-id="${esc(t.id)}" data-m="${esc(a.matricula)}" data-nom="${esc(a.nombre)}" data-est="${t.completo?'ok':t.bloqueado?'bloq':t.manual?'manual':'disp'}"><span class="tm-pt"></span><span><b>${esc(T[t.id]||t.id)}</b><small>${esc(sub)}</small></span></button>
+     <div class="pps">${ps.length?ps.map(p=>{
+     const c=p.estado==='completado'?'ok':p.estado==='agotado'?'no':'curso';const puede=p.estado==='completado'||p.estado==='agotado';
      const txt=`Paso ${p.paso}${p.calificacion!=null?` <em>· ${esc(p.calificacion)}</em>`:''}`;
      const tip=p.estado==='completado'?'Completado':p.estado==='agotado'?'Sin intentos':'En curso';
-     return puede?`<button type="button" class="pp ${cls}" title="${tip} · tocar para reabrir" data-re="${esc(a.matricula)}|${esc(t)}|${p.paso}" data-nom="${esc(a.nombre)}" data-tt="${esc(T[t]||t)}">${txt}</button>`:`<span class="pp ${cls}" title="${tip}">${txt}</span>`}).join('')}</div></div>`}).join('')}</div></details>`;
+     return puede?`<button type="button" class="pp ${c}" title="${tip} · tocar para reabrir" data-re="${esc(a.matricula)}|${esc(t.id)}|${p.paso}" data-nom="${esc(a.nombre)}" data-tt="${esc(T[t.id]||t.id)}">${txt}</button>`:`<span class="pp ${c}" title="${tip}">${txt}</span>`}).join(''):'<span class="sin-pasos">Sin avance todavía</span>'}</div></div>`}).join('')}</div></details>`;
+}
+// ---- ventana de confirmación ----
+function ventana({ic='aviso',titulo,texto,boton,accion,solo=false}){
+  const m=$('mConf');$('mConfIc').className='conf-ic '+ic;$('mConfIc').innerHTML=ic==='listo'?IC.hecho:ic==='peligro'?IC.candado:'<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16.5v.01"/></svg>';
+  $('mConfT').textContent=titulo;$('mConfTx').innerHTML=texto;$('mConfMsg').textContent='';
+  const si=$('mConfSi'),no=$('mConfNo');si.textContent=boton||'Entendido';si.disabled=false;si.className='btn-chico no-metal'+(ic==='peligro'?' peligro':'');no.classList.toggle('oculto',solo);
+  const cerrar=()=>{m.classList.add('oculto');si.onclick=null;no.onclick=null};
+  no.onclick=cerrar;
+  si.onclick=async()=>{if(!accion){cerrar();return}si.disabled=true;si.textContent='Guardando…';
+    try{const r=await accion();if(r&&r.ok===false){$('mConfMsg').textContent=r.error||'No se pudo guardar.';si.disabled=false;si.textContent=boton;return}}catch(e){$('mConfMsg').textContent='No hay conexión. Intenta de nuevo.';si.disabled=false;si.textContent=boton;return}
+    cerrar();};
+  m.classList.remove('oculto');si.focus();
+}
+function confirmado(texto){const y=window.scrollY;verMentor().then(()=>{window.scrollTo(0,y);ventana({ic:'listo',titulo:'Listo',texto,boton:'Entendido',solo:true,accion:null})})}
+function accionTema(b){
+  const tt=esc(M_DATOS.titulos[b.dataset.ttId]||b.dataset.ttId),nom=esc(b.dataset.nom),m=b.dataset.m,t=b.dataset.ttId,est=b.dataset.est;
+  if(est==='ok') return ventana({ic:'peligro',titulo:'Bloquear tema',texto:`Se borrará el avance de <b>${nom}</b> en <b>${tt}</b> y lo tendrá que cursar de nuevo desde el primer paso. Los temas siguientes de su ruta se cierran hasta que lo vuelva a terminar.`,boton:'Bloquear y reiniciar',
+    accion:async()=>{const r=await api('admin_reiniciar_tema',{matricula:m,tema:t});if(r.ok)setTimeout(()=>confirmado(`<b>${tt}</b> quedó bloqueado y reiniciado para <b>${nom}</b>.`),50);return r}});
+  if(est==='bloq') return ventana({titulo:'Desbloquear tema',texto:`<b>${nom}</b> podrá entrar a <b>${tt}</b> aunque no haya terminado los temas anteriores.`,boton:'Desbloquear',
+    accion:async()=>{const r=await api('admin_desbloquear',{matricula:m,tipo:'tema',valor:t});if(r.ok)setTimeout(()=>confirmado(`<b>${tt}</b> quedó desbloqueado para <b>${nom}</b>.`),50);return r}});
+  if(est==='manual') return ventana({titulo:'Tema desbloqueado por ti',texto:`<b>${nom}</b> ya tiene abierto <b>${tt}</b> porque tú se lo desbloqueaste. ¿Quieres quitarle ese desbloqueo?`,boton:'Quitar desbloqueo',
+    accion:async()=>{const r=await api('admin_quitar_desbloqueo',{matricula:m,tipo:'tema',valor:t});if(r.ok)setTimeout(()=>confirmado(`Se quitó el desbloqueo de <b>${tt}</b> para <b>${nom}</b>.`),50);return r}});
+  ventana({titulo:'Ya está disponible',texto:`<b>${nom}</b> ya puede cursar <b>${tt}</b>: es el siguiente tema de su ruta.`,boton:'Entendido',solo:true});
 }
 function pedirReabrir(b){
-  const fila=b.closest('.tm');const prev=fila.querySelector('.confirma');$('main').querySelectorAll('.confirma').forEach(c=>c.remove());$('main').querySelectorAll('.pp.sel').forEach(x=>x.classList.remove('sel'));
-  if(prev&&prev.dataset.re===b.dataset.re)return;
-  const [m,t,p]=b.dataset.re.split('|');b.classList.add('sel');
-  const c=document.createElement('div');c.className='confirma';c.dataset.re=b.dataset.re;
-  c.innerHTML=`<span>¿Reabrir el <b>paso ${esc(p)} de ${esc(b.dataset.tt)}</b> para <b>${esc(b.dataset.nom)}</b>? Podrá verlo o presentarlo de nuevo.</span><div><button type="button" class="btn-chico no-metal" data-si>Reabrir</button><button type="button" class="btn-chico neutro no-metal" data-no>Cancelar</button></div>`;
-  fila.appendChild(c);
-  c.querySelector('[data-no]').addEventListener('click',()=>{c.remove();b.classList.remove('sel')});
-  c.querySelector('[data-si]').addEventListener('click',async e=>{const s=e.currentTarget;s.disabled=true;s.textContent='Reabriendo…';await api('admin_reabrir',{matricula:m,tema:t,paso:+p});verMentor()});
+  const [m,t,p]=b.dataset.re.split('|');const tt=esc(b.dataset.tt),nom=esc(b.dataset.nom);
+  ventana({titulo:'Reabrir paso',texto:`¿Reabrir el <b>paso ${esc(p)} de ${tt}</b> para <b>${nom}</b>? Podrá verlo o presentarlo de nuevo.`,boton:'Reabrir',
+    accion:async()=>{const r=await api('admin_reabrir',{matricula:m,tema:t,paso:+p});if(r.ok)setTimeout(()=>confirmado(`El paso ${esc(p)} de <b>${tt}</b> quedó abierto para <b>${nom}</b>.`),50);return r}});
 }
 // ---- biblioteca de guías (compra) ----
 const IMG='../../images/';
@@ -803,7 +845,7 @@ function demoApi(a,d){
     if(a==='progreso'){if(d.fin)DST[d.paso]='completado';return r({ok:true,completado:d.fin})}
     if(a==='responder'){DST[d.paso]='completado';const c=[1,0,1];const b=d.respuestas.filter((x,i)=>x===c[i]).length;return r({ok:true,calificacion:Math.round(b/3*100)/10,buenas:b,total:3,aprobado:true,estado:'completado',correctas:c,detalle:[],minimo:7,intentos_restantes:1})}
     if(a==='repaso')return r({ok:true,whatsapp:'5218136462129'});
-    if(a==='admin_resumen')return r({ok:true,titulos:{'BAS-01':'Introducción a los mercados','BAS-02':'Soportes y resistencias','BAS-03':'Método Wyckoff','BI-01':'Tendencias y estructura'},modulos:['Básico','Básico Intermedio','Intermedio','Intermedio Avanzado','Avanzado','Práctico'],temas:[{id:'BAS-01',titulo:'Introducción a los mercados',modulo:'Básico',activo:true},{id:'BAS-02',titulo:'Soportes y resistencias',modulo:'Básico',activo:true},{id:'BAS-03',titulo:'Método Wyckoff',modulo:'Básico',activo:true},{id:'BI-01',titulo:'Tendencias y estructura',modulo:'Básico Intermedio',activo:true}],desbloqueos:[{matricula:'ALUMNO02',nombre:'Alumna de prueba',tipo:'modulo',valor:'Básico Intermedio',fecha:'2026-12-19 18:30',por:'Alex'}],repasos:[{id:'R1',fecha:'2026-12-18 19:10',matricula:'ALUMNO01',nombre:'Alumno de prueba',tema:'BAS-02',paso:'3',comentario:'No entendí la parte de la fuerza de los niveles',estado:'Pendiente'},{id:'R2',fecha:'2026-12-17 10:24',matricula:'ALUMNO02',nombre:'Alumna de prueba',tema:'BAS-01',paso:'4',comentario:'',estado:'Atendido'}],alumnos:[{matricula:'ALUMNO01',nombre:'Alumno de prueba',modulo:'Básico',pasos:[1,2,3,4,5,6,7].map(n=>({tema:'BAS-01',paso:n,estado:'completado',calificacion:n==2?10:n==4?9:n==6?8:null})).concat([{tema:'BAS-02',paso:1,estado:'completado'},{tema:'BAS-02',paso:2,estado:'completado',calificacion:8},{tema:'BAS-02',paso:3,estado:'en_curso'}])},{matricula:'ALUMNO02',nombre:'Alumna de prueba',modulo:'Básico',pasos:[{tema:'BAS-01',paso:1,estado:'completado'},{tema:'BAS-01',paso:2,estado:'completado',calificacion:7.5},{tema:'BAS-01',paso:3,estado:'completado'},{tema:'BAS-01',paso:4,estado:'agotado',calificacion:5}]}]});
+    if(a==='admin_resumen')return r({ok:true,titulos:{'BAS-01':'Introducción a los mercados','BAS-02':'Soportes y resistencias','BAS-03':'Método Wyckoff','BI-01':'Tendencias y estructura'},modulos:['Básico','Básico Intermedio','Intermedio','Intermedio Avanzado','Avanzado','Práctico'],temas:[{id:'BAS-01',titulo:'Introducción a los mercados',modulo:'Básico',activo:true},{id:'BAS-02',titulo:'Soportes y resistencias',modulo:'Básico',activo:true},{id:'BAS-03',titulo:'Método Wyckoff',modulo:'Básico',activo:true},{id:'BI-01',titulo:'Tendencias y estructura',modulo:'Básico Intermedio',activo:true}],desbloqueos:[{matricula:'ALUMNO02',nombre:'Alumna de prueba',tipo:'modulo',valor:'Básico Intermedio',fecha:'2026-12-19 18:30',por:'Alex'}],repasos:[{id:'R1',fecha:'2026-12-18 19:10',matricula:'ALUMNO01',nombre:'Alumno de prueba',tema:'BAS-02',paso:'3',comentario:'No entendí la parte de la fuerza de los niveles',estado:'Pendiente'},{id:'R2',fecha:'2026-12-17 10:24',matricula:'ALUMNO02',nombre:'Alumna de prueba',tema:'BAS-01',paso:'4',comentario:'',estado:'Atendido'}],alumnos:[{matricula:'ALUMNO01',nombre:'Alumno de prueba',modulo:'Básico',temas:[{id:'BAS-01',completo:true,hechos:7,total:7},{id:'BAS-02',completo:false,hechos:2,total:7},{id:'BAS-03',completo:false,hechos:0,total:7,bloqueado:true}],pasos:[1,2,3,4,5,6,7].map(n=>({tema:'BAS-01',paso:n,estado:'completado',calificacion:n==2?10:n==4?9:n==6?8:null})).concat([{tema:'BAS-02',paso:1,estado:'completado'},{tema:'BAS-02',paso:2,estado:'completado',calificacion:8},{tema:'BAS-02',paso:3,estado:'en_curso'}])},{matricula:'ALUMNO02',nombre:'Alumna de prueba',modulo:'Básico',temas:[{id:'BAS-01',completo:false,hechos:3,total:7},{id:'BAS-02',completo:false,hechos:0,total:7,manual:true},{id:'BAS-03',completo:false,hechos:0,total:7,bloqueado:true}],pasos:[{tema:'BAS-01',paso:1,estado:'completado'},{tema:'BAS-01',paso:2,estado:'completado',calificacion:7.5},{tema:'BAS-01',paso:3,estado:'completado'},{tema:'BAS-01',paso:4,estado:'agotado',calificacion:5}]}]});
     r({ok:true});
   },250));
 }
