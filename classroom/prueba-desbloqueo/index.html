@@ -379,6 +379,8 @@ select:focus{border-color:rgba(255,215,94,.6);outline:none}
 .conf-ic .ic{width:22px;height:22px}.conf-ic.peligro{background:rgba(255,90,100,.12);color:var(--rojo)}.conf-ic.listo{background:rgba(43,212,154,.14);color:var(--verde)}
 .conf-txt{color:var(--muted);font-size:14.5px;line-height:1.6;margin-top:8px}.conf-txt b{color:var(--ink)}
 .btn-chico.peligro{border-color:rgba(255,90,100,.5);background:rgba(255,90,100,.1);color:var(--rojo)}.btn-chico.peligro:hover{background:rgba(255,90,100,.18)}
+
+.pp.bloq{background:rgba(255,215,94,.03);border-style:dashed}.pp .ic{width:13px;height:13px}
 </style>
 </head>
 <body>
@@ -684,14 +686,14 @@ function pintarMentor(){
    </section>
    ${j.temas?seccionDesbloqueos(j):''}
    <section class="modulo"><div class="m-cab"><h3>Avance de alumnos</h3>${j.alumnos.length>1?`<select class="m-buscar" id="mBusca" aria-label="Elegir alumno"><option value="">Todos los alumnos (${j.alumnos.length})</option>${[...j.alumnos].sort((x,y)=>x.nombre.localeCompare(y.nombre,'es')).map(a=>`<option value="${esc(a.matricula)}" ${a.matricula===M_BUSCA?'selected':''}>${esc(a.nombre)} · ${esc(a.matricula)}</option>`).join('')}</select>`:''}</div>
-    ${j.alumnos.length?(alus.length?`<div class="alus">${alus.map(a=>tarjetaAlumno(a,T)).join('')}</div><p class="m-nota">Toca un tema verde para bloquearlo y reiniciarlo, o uno amarillo para desbloquearlo. Toca un paso completado o sin intentos para reabrirlo.</p>`:'<p class="vacio-m">Ese alumno ya no tiene avance registrado.</p>'):'<p class="vacio-m">Todavía nadie ha empezado.</p>'}
+    ${j.alumnos.length?(alus.length?`<div class="alus">${alus.map(a=>tarjetaAlumno(a,T)).join('')}</div><p class="m-nota">Verde: cursado · amarillo: pendiente. Toca un paso amarillo con candado para desbloquearlo, o uno verde para reabrirlo. Toca un tema verde para bloquearlo y reiniciarlo, o uno amarillo para desbloquearlo completo.</p>`:'<p class="vacio-m">Ese alumno ya no tiene avance registrado.</p>'):'<p class="vacio-m">Todavía nadie ha empezado.</p>'}
    </section>`;
   $('bVolver').addEventListener('click',verRuta);
   $('main').querySelectorAll('[data-f]').forEach(b=>b.addEventListener('click',()=>{M_FILTRO=b.dataset.f;pintarMentor()}));
   const bu=$('mBusca');if(bu){bu.addEventListener('change',()=>{M_BUSCA=bu.value;pintarMentor();$('mBusca').focus()})}
   $('main').querySelectorAll('details.alu').forEach(d=>d.addEventListener('toggle',()=>{d.open?M_ABIERTOS.add(d.dataset.m):M_ABIERTOS.delete(d.dataset.m)}));
   $('main').querySelectorAll('[data-at]').forEach(b=>b.addEventListener('click',async()=>{b.disabled=true;b.textContent='Guardando…';await api('admin_atendido',{id:b.dataset.at});verMentor()}));
-  $('main').querySelectorAll('[data-re]').forEach(b=>b.addEventListener('click',()=>pedirReabrir(b)));
+  $('main').querySelectorAll('[data-pp]').forEach(b=>b.addEventListener('click',()=>accionPaso(b)));
   $('main').querySelectorAll('[data-tt-id]').forEach(b=>b.addEventListener('click',()=>accionTema(b)));
   ligarDesbloqueos();
 }
@@ -708,7 +710,7 @@ function seccionDesbloqueos(j){
     <button class="btn-chico no-metal" type="submit" id="dBtn">Desbloquear</button></form>
    <p class="msg" id="dMsg" style="text-align:left"></p>
    ${d.length?`<div class="desb-lista">${d.map(x=>`<div class="desb"><span class="ini">${esc(iniciales(x.nombre))}</span><span class="desb-n"><b>${esc(x.nombre)}</b><small>${esc(x.matricula)}</small></span>
-     <span class="desb-q">${x.tipo==='modulo'?'Módulo '+esc(x.valor):esc(T[x.valor]||x.valor)}<small>${x.tipo==='modulo'?'Módulo abierto':'Tema abierto'}${x.fecha?' · '+fmtFecha(x.fecha):''}</small></span>
+     <span class="desb-q">${x.tipo==='modulo'?'Módulo '+esc(x.valor):x.tipo==='paso'?'Paso '+esc(x.valor.split('#')[1])+' · '+esc(T[x.valor.split('#')[0]]||x.valor.split('#')[0]):esc(T[x.valor]||x.valor)}<small>${x.tipo==='modulo'?'Módulo abierto':x.tipo==='paso'?'Paso abierto':'Tema abierto'}${x.fecha?' · '+fmtFecha(x.fecha):''}</small></span>
      <button class="btn-chico neutro no-metal" type="button" data-qd="${esc(x.matricula)}|${esc(x.tipo)}|${esc(x.valor)}">Quitar</button></div>`).join('')}</div>`:'<p class="vacio-m">Nadie tiene desbloqueos manuales.</p>'}
   </section>`;
 }
@@ -732,11 +734,11 @@ function tarjetaAlumno(a,T){
     const cls=t.completo?'ok':'pend';
     const sub=t.completo?'Cursado · tocar para bloquear':t.bloqueado?`Pendiente · bloqueado${t.hechos?` · ${t.hechos} de ${t.total} pasos`:''}`:t.manual?'Pendiente · desbloqueado por ti':`Pendiente · disponible${t.hechos?` · ${t.hechos} de ${t.total} pasos`:''}`;
     return `<div class="tm"><button type="button" class="tm-t tema-${cls}" data-tt-id="${esc(t.id)}" data-m="${esc(a.matricula)}" data-nom="${esc(a.nombre)}" data-est="${t.completo?'ok':t.bloqueado?'bloq':t.manual?'manual':'disp'}"><span class="tm-pt"></span><span><b>${esc(T[t.id]||t.id)}</b><small>${esc(sub)}</small></span></button>
-     <div class="pps">${ps.length?ps.map(p=>{
-     const c=p.estado==='completado'?'ok':p.estado==='agotado'?'no':'curso';const puede=p.estado==='completado'||p.estado==='agotado';
-     const txt=`Paso ${p.paso}${p.calificacion!=null?` <em>· ${esc(p.calificacion)}</em>`:''}`;
-     const tip=p.estado==='completado'?'Completado':p.estado==='agotado'?'Sin intentos':'En curso';
-     return puede?`<button type="button" class="pp ${c}" title="${tip} · tocar para reabrir" data-re="${esc(a.matricula)}|${esc(t.id)}|${p.paso}" data-nom="${esc(a.nombre)}" data-tt="${esc(T[t.id]||t.id)}">${txt}</button>`:`<span class="pp ${c}" title="${tip}">${txt}</span>`}).join(''):'<span class="sin-pasos">Sin avance todavía</span>'}</div></div>`}).join('')}</div></details>`;
+     <div class="pps">${(t.pasos||ps).length?(t.pasos||ps).map(p=>{
+     const est=p.estado,c=est==='completado'?'ok':est==='agotado'?'no':'curso';
+     const txt=`${est==='bloqueado'?IC.candado:''}Paso ${p.paso}${p.calificacion!=null?` <em>· ${esc(p.calificacion)}</em>`:''}`;
+     const tip=(p.titulo?p.titulo+' · ':'')+(est==='completado'?'Completado · tocar para reabrir':est==='agotado'?'Sin intentos · tocar para reabrir':est==='bloqueado'?'Bloqueado · tocar para desbloquear':p.manual?'Desbloqueado por ti':est==='en_curso'?'En curso':'Disponible');
+     return `<button type="button" class="pp ${c} ${est==='bloqueado'?'bloq':''}" title="${esc(tip)}" data-pp="${esc(a.matricula)}|${esc(t.id)}|${p.paso}|${est}|${p.manual?1:0}" data-nom="${esc(a.nombre)}" data-tt="${esc(T[t.id]||t.id)}" data-pt="${esc(p.titulo||'')}">${txt}</button>`}).join(''):'<span class="sin-pasos">Este tema no tiene pasos</span>'}</div></div>`}).join('')}</div></details>`;
 }
 // ---- ventana de confirmación ----
 function ventana({ic='aviso',titulo,texto,boton,accion,solo=false}){
@@ -760,6 +762,15 @@ function accionTema(b){
   if(est==='manual') return ventana({titulo:'Tema desbloqueado por ti',texto:`<b>${nom}</b> ya tiene abierto <b>${tt}</b> porque tú se lo desbloqueaste. ¿Quieres quitarle ese desbloqueo?`,boton:'Quitar desbloqueo',
     accion:async()=>{const r=await api('admin_quitar_desbloqueo',{matricula:m,tipo:'tema',valor:t});if(r.ok)setTimeout(()=>confirmado(`Se quitó el desbloqueo de <b>${tt}</b> para <b>${nom}</b>.`),50);return r}});
   ventana({titulo:'Ya está disponible',texto:`<b>${nom}</b> ya puede cursar <b>${tt}</b>: es el siguiente tema de su ruta.`,boton:'Entendido',solo:true});
+}
+function accionPaso(b){
+  const [m,t,p,est,man]=b.dataset.pp.split('|');const tt=esc(b.dataset.tt),nom=esc(b.dataset.nom),pt=b.dataset.pt?` · ${esc(b.dataset.pt)}`:'';
+  if(est==='completado'||est==='agotado'){b.dataset.re=`${m}|${t}|${p}`;return pedirReabrir(b)}
+  if(est==='bloqueado') return ventana({titulo:'Desbloquear paso',texto:`¿Seguro que quieres desbloquear el <b>paso ${esc(p)}${pt}</b> de <b>${tt}</b> para <b>${nom}</b>?`,boton:'Sí, desbloquear',
+    accion:async()=>{const r=await api('admin_desbloquear',{matricula:m,tipo:'paso',valor:`${t}#${p}`});if(r.ok)setTimeout(()=>confirmado(`El <b>paso ${esc(p)}</b> de <b>${tt}</b> se desbloqueó con éxito para <b>${nom}</b>.`),50);return r}});
+  if(man==='1') return ventana({titulo:'Paso desbloqueado por ti',texto:`<b>${nom}</b> ya tiene abierto el <b>paso ${esc(p)}${pt}</b> de <b>${tt}</b> porque tú se lo desbloqueaste. ¿Quieres quitarle ese desbloqueo?`,boton:'Quitar desbloqueo',
+    accion:async()=>{const r=await api('admin_quitar_desbloqueo',{matricula:m,tipo:'paso',valor:`${t}#${p}`});if(r.ok)setTimeout(()=>confirmado(`Se quitó el desbloqueo del <b>paso ${esc(p)}</b> de <b>${tt}</b> para <b>${nom}</b>.`),50);return r}});
+  ventana({titulo:'Ya está disponible',texto:`<b>${nom}</b> ya puede hacer el <b>paso ${esc(p)}${pt}</b> de <b>${tt}</b>: es el siguiente paso de su ruta.`,boton:'Entendido',solo:true});
 }
 function pedirReabrir(b){
   const [m,t,p]=b.dataset.re.split('|');const tt=esc(b.dataset.tt),nom=esc(b.dataset.nom);
@@ -845,7 +856,7 @@ function demoApi(a,d){
     if(a==='progreso'){if(d.fin)DST[d.paso]='completado';return r({ok:true,completado:d.fin})}
     if(a==='responder'){DST[d.paso]='completado';const c=[1,0,1];const b=d.respuestas.filter((x,i)=>x===c[i]).length;return r({ok:true,calificacion:Math.round(b/3*100)/10,buenas:b,total:3,aprobado:true,estado:'completado',correctas:c,detalle:[],minimo:7,intentos_restantes:1})}
     if(a==='repaso')return r({ok:true,whatsapp:'5218136462129'});
-    if(a==='admin_resumen')return r({ok:true,titulos:{'BAS-01':'Introducción a los mercados','BAS-02':'Soportes y resistencias','BAS-03':'Método Wyckoff','BI-01':'Tendencias y estructura'},modulos:['Básico','Básico Intermedio','Intermedio','Intermedio Avanzado','Avanzado','Práctico'],temas:[{id:'BAS-01',titulo:'Introducción a los mercados',modulo:'Básico',activo:true},{id:'BAS-02',titulo:'Soportes y resistencias',modulo:'Básico',activo:true},{id:'BAS-03',titulo:'Método Wyckoff',modulo:'Básico',activo:true},{id:'BI-01',titulo:'Tendencias y estructura',modulo:'Básico Intermedio',activo:true}],desbloqueos:[{matricula:'ALUMNO02',nombre:'Alumna de prueba',tipo:'modulo',valor:'Básico Intermedio',fecha:'2026-12-19 18:30',por:'Alex'}],repasos:[{id:'R1',fecha:'2026-12-18 19:10',matricula:'ALUMNO01',nombre:'Alumno de prueba',tema:'BAS-02',paso:'3',comentario:'No entendí la parte de la fuerza de los niveles',estado:'Pendiente'},{id:'R2',fecha:'2026-12-17 10:24',matricula:'ALUMNO02',nombre:'Alumna de prueba',tema:'BAS-01',paso:'4',comentario:'',estado:'Atendido'}],alumnos:[{matricula:'ALUMNO01',nombre:'Alumno de prueba',modulo:'Básico',temas:[{id:'BAS-01',completo:true,hechos:7,total:7},{id:'BAS-02',completo:false,hechos:2,total:7},{id:'BAS-03',completo:false,hechos:0,total:7,bloqueado:true}],pasos:[1,2,3,4,5,6,7].map(n=>({tema:'BAS-01',paso:n,estado:'completado',calificacion:n==2?10:n==4?9:n==6?8:null})).concat([{tema:'BAS-02',paso:1,estado:'completado'},{tema:'BAS-02',paso:2,estado:'completado',calificacion:8},{tema:'BAS-02',paso:3,estado:'en_curso'}])},{matricula:'ALUMNO02',nombre:'Alumna de prueba',modulo:'Básico',temas:[{id:'BAS-01',completo:false,hechos:3,total:7},{id:'BAS-02',completo:false,hechos:0,total:7,manual:true},{id:'BAS-03',completo:false,hechos:0,total:7,bloqueado:true}],pasos:[{tema:'BAS-01',paso:1,estado:'completado'},{tema:'BAS-01',paso:2,estado:'completado',calificacion:7.5},{tema:'BAS-01',paso:3,estado:'completado'},{tema:'BAS-01',paso:4,estado:'agotado',calificacion:5}]}]});
+    if(a==='admin_resumen')return r({ok:true,titulos:{'BAS-01':'Introducción a los mercados','BAS-02':'Soportes y resistencias','BAS-03':'Método Wyckoff','BI-01':'Tendencias y estructura'},modulos:['Básico','Básico Intermedio','Intermedio','Intermedio Avanzado','Avanzado','Práctico'],temas:[{id:'BAS-01',titulo:'Introducción a los mercados',modulo:'Básico',activo:true},{id:'BAS-02',titulo:'Soportes y resistencias',modulo:'Básico',activo:true},{id:'BAS-03',titulo:'Método Wyckoff',modulo:'Básico',activo:true},{id:'BI-01',titulo:'Tendencias y estructura',modulo:'Básico Intermedio',activo:true}],desbloqueos:[{matricula:'ALUMNO02',nombre:'Alumna de prueba',tipo:'modulo',valor:'Básico Intermedio',fecha:'2026-12-19 18:30',por:'Alex'}],repasos:[{id:'R1',fecha:'2026-12-18 19:10',matricula:'ALUMNO01',nombre:'Alumno de prueba',tema:'BAS-02',paso:'3',comentario:'No entendí la parte de la fuerza de los niveles',estado:'Pendiente'},{id:'R2',fecha:'2026-12-17 10:24',matricula:'ALUMNO02',nombre:'Alumna de prueba',tema:'BAS-01',paso:'4',comentario:'',estado:'Atendido'}],alumnos:[{matricula:'ALUMNO01',nombre:'Alumno de prueba',modulo:'Básico',temas:[{id:'BAS-01',completo:true,hechos:7,total:7,pasos:[{paso:1,estado:'completado'},{paso:2,estado:'completado',calificacion:9},{paso:3,estado:'completado'},{paso:4,estado:'completado',calificacion:9},{paso:5,estado:'completado'},{paso:6,estado:'completado',calificacion:9},{paso:7,estado:'completado'}]},{id:'BAS-02',completo:false,hechos:2,total:7,pasos:[{paso:1,estado:'completado'},{paso:2,estado:'completado',calificacion:9},{paso:3,estado:'en_curso'},{paso:4,estado:'bloqueado'},{paso:5,estado:'bloqueado'},{paso:6,estado:'bloqueado'},{paso:7,estado:'bloqueado'}]},{id:'BAS-03',completo:false,hechos:0,total:7,bloqueado:true,pasos:[{paso:1,estado:'bloqueado'},{paso:2,estado:'bloqueado'},{paso:3,estado:'bloqueado'},{paso:4,estado:'bloqueado'},{paso:5,estado:'bloqueado'},{paso:6,estado:'bloqueado'},{paso:7,estado:'bloqueado'}]}],pasos:[1,2,3,4,5,6,7].map(n=>({tema:'BAS-01',paso:n,estado:'completado',calificacion:n==2?10:n==4?9:n==6?8:null})).concat([{tema:'BAS-02',paso:1,estado:'completado'},{tema:'BAS-02',paso:2,estado:'completado',calificacion:8},{tema:'BAS-02',paso:3,estado:'en_curso'}])},{matricula:'ALUMNO02',nombre:'Alumna de prueba',modulo:'Básico',temas:[{id:'BAS-01',completo:false,hechos:3,total:7,pasos:[{paso:1,estado:'completado'},{paso:2,estado:'completado',calificacion:9},{paso:3,estado:'completado'},{paso:4,estado:'agotado'},{paso:5,estado:'bloqueado'},{paso:6,estado:'bloqueado'},{paso:7,estado:'bloqueado'}]},{id:'BAS-02',completo:false,hechos:0,total:7,manual:true,pasos:[{paso:1,estado:'disponible'},{paso:2,estado:'bloqueado'},{paso:3,estado:'bloqueado'},{paso:4,estado:'bloqueado'},{paso:5,estado:'bloqueado'},{paso:6,estado:'bloqueado'},{paso:7,estado:'bloqueado'}]},{id:'BAS-03',completo:false,hechos:0,total:7,bloqueado:true,pasos:[{paso:1,estado:'bloqueado'},{paso:2,estado:'bloqueado'},{paso:3,estado:'bloqueado'},{paso:4,estado:'bloqueado'},{paso:5,estado:'bloqueado'},{paso:6,estado:'bloqueado'},{paso:7,estado:'bloqueado'}]}],pasos:[{tema:'BAS-01',paso:1,estado:'completado'},{tema:'BAS-01',paso:2,estado:'completado',calificacion:7.5},{tema:'BAS-01',paso:3,estado:'completado'},{tema:'BAS-01',paso:4,estado:'agotado',calificacion:5}]}]});
     r({ok:true});
   },250));
 }
