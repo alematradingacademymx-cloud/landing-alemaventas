@@ -310,6 +310,49 @@ button.pp:hover{border-color:currentColor}
 .t-corto{display:none}
 .barra #bMentor[aria-current]{border-color:rgba(255,215,94,.6);color:var(--oro)}
 @media (max-width:640px){.t-largo{display:none}.t-corto{display:inline}.barra .wrap{gap:8px}.barra .btn{min-height:38px;padding:0 12px;font-size:13.5px}.marca b{font-size:15px}.m-dato{padding:8px 12px;font-size:13.5px}}
+/* ===== Mis temas: ruta por módulo ===== */
+.seguir{display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap;margin-top:28px;padding:24px 26px;border-radius:20px;background:linear-gradient(135deg,rgba(255,215,94,.10),rgba(254,166,33,.03) 55%),var(--card);border:1px solid rgba(255,215,94,.3);box-shadow:0 20px 40px -28px rgba(0,0,0,.8)}
+.seguir h3{font-size:23px;font-weight:700;letter-spacing:-.01em;text-wrap:balance}
+.seguir p{color:var(--muted);font-size:14.5px;margin-top:6px}
+.seg-txt{flex:1;min-width:240px}.seguir .barrita{margin-top:14px;max-width:380px}
+.seguir .btn{min-width:170px}
+.mod-cab{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;flex-wrap:wrap;padding-bottom:14px;border-bottom:1px solid var(--line)}
+.mod-cab h3{font-size:22px}.mod-cab p{color:var(--faint);font-size:14px;margin-top:4px;font-variant-numeric:tabular-nums}
+.mod-prog{display:flex;align-items:center;gap:12px;width:min(100%,280px)}.mod-prog .barrita{flex:1}.mod-prog b{font-size:15px;font-variant-numeric:tabular-nums;color:var(--oro)}
+.ruta{list-style:none;display:grid;gap:10px;margin-top:16px;position:relative}
+.ruta::before{content:"";position:absolute;left:41px;top:30px;bottom:30px;width:2px;background:var(--line);border-radius:2px}
+.ruta li{position:relative}
+.fila-tema{width:100%;display:grid;grid-template-columns:44px minmax(0,1fr) 220px 120px;align-items:center;gap:18px;text-align:left;padding:16px 18px;border-radius:16px;background:var(--card);border:1px solid var(--line);box-shadow:inset 0 1px 0 rgba(255,255,255,.035),0 14px 28px -22px rgba(0,0,0,.75);transition:border-color .2s,background .2s,transform .2s}
+.fila-tema:not([disabled]):hover{border-color:rgba(255,215,94,.45);transform:translateX(3px)}
+.fila-tema[disabled]{cursor:default;background:rgba(14,23,41,.55);box-shadow:none}
+.fila-tema.actual{border-color:rgba(255,215,94,.55);background:var(--card2)}
+.ft-ind{position:relative;z-index:1;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:16px;background:var(--card2);border:2px solid var(--line);color:var(--muted);font-variant-numeric:tabular-nums}
+.fila-tema.ok .ft-ind{background:rgba(43,212,154,.14);border-color:rgba(43,212,154,.5);color:var(--verde)}
+.fila-tema.curso .ft-ind{border-color:rgba(255,215,94,.45);color:var(--oro)}
+.fila-tema.actual .ft-ind{background:var(--oro);border-color:var(--oro);color:#2B1C02;box-shadow:0 0 0 5px rgba(255,215,94,.12)}
+.ft-ind .ic{width:19px;height:19px}
+.ft-txt b{display:block;font-size:17px;font-weight:600;line-height:1.3;letter-spacing:-.005em}
+.ft-txt span{display:block;color:var(--muted);font-size:14px;line-height:1.5;margin-top:3px}
+.fila-tema[disabled] .ft-txt b{color:var(--muted)}.fila-tema[disabled] .ft-txt span{color:var(--faint)}
+.ft-meta{display:grid;gap:8px}.ft-meta .barrita{margin:0}
+.ft-acc{display:inline-flex;align-items:center;justify-content:flex-end;gap:4px;color:var(--oro);font-weight:600;font-size:14px}.ft-acc .ic{width:17px;height:17px}
+@media (max-width:860px){.fila-tema{grid-template-columns:44px minmax(0,1fr);gap:12px 14px}.ft-meta{grid-column:2}.ft-acc{grid-column:2;justify-content:flex-start}.ruta::before{display:none}.seguir{padding:20px}.seguir .btn{width:100%}}
+/* ===== Tema: pasos en línea de tiempo ===== */
+.tema-cab-prog{display:flex;align-items:center;gap:12px;margin-top:16px;max-width:460px}.tema-cab-prog .barrita{flex:1}.tema-cab-prog span{font-size:13.5px;color:var(--faint);white-space:nowrap;font-variant-numeric:tabular-nums}
+.pasos{gap:0;padding:10px;border-radius:18px;background:var(--card);border:1px solid var(--line)}
+.pasos-t{font-size:13.5px;font-weight:600;color:var(--faint);padding:6px 10px 10px}
+.pasos .paso{background:none;border:1px solid transparent;box-shadow:none;padding:10px 10px;border-radius:12px}
+.pasos .paso.activo{background:var(--card2);border-color:rgba(255,215,94,.55)}
+.pasos .paso:not([disabled]):not(.activo):hover{background:rgba(255,255,255,.03);border-color:transparent}
+.paso .pi{position:relative;border-radius:50%}
+.paso:not(:last-child) .pi::after{content:"";position:absolute;left:50%;top:100%;width:2px;height:22px;margin-left:-1px;background:var(--line)}
+.paso.hecho:not(:last-child) .pi::after{background:rgba(43,212,154,.45)}
+.paso.activo .pi{background:var(--oro);color:#2B1C02}
+.paso[disabled]{opacity:1}.paso[disabled] .pt{color:var(--faint)}.paso[disabled] .pi{background:rgba(255,255,255,.04);color:var(--faint)}
+
+main.wrap{padding-top:40px;padding-bottom:72px}
+.seguir .barrita{display:block}
+.fila-tema.ok .barrita i{background:var(--verde)}
 </style>
 </head>
 <body>
@@ -408,26 +451,39 @@ async function verRuta(){
   $('uNombre').textContent=USR.nombre;$('uModulo').textContent=USR.admin?'Mentor · ve todos los módulos':'Módulo '+USR.modulo;
   $('bMentor').classList.toggle('oculto',!USR.admin);
   const mods=j.modulos.filter(m=>m.visible);
+  let sig=null;for(const m of mods){for(const t of m.temas){if(t.activo&&!t.bloqueado&&!t.completo){sig={t,m};break}}if(sig)break}
   $('main').innerHTML=`<h2>Hola, ${esc(USR.nombre.split(' ')[0])}</h2>
    <p class="lead">Avanza paso a paso: ves cada video completo, sin adelantar, y después practicas con ejercicios y una evaluación corta. ${REPASO?'Puedes repasar los videos que ya viste. ':''}Si te queda alguna duda, pide un repaso en vivo.</p>
-   ${mods.length?mods.map(m=>`<section class="modulo"><h3>${esc(m.modulo)}<small>${m.temas.filter(t=>t.completo).length} de ${m.temas.filter(t=>t.activo).length} temas completados</small></h3>
-     <div class="temas">${m.temas.map(tarjetaTema).join('')}</div></section>`).join(''):'<p class="cargando">Todavía no hay clases para tu módulo.</p>'}`;
+   ${sig?bloqueSeguir(sig.t,sig.m):''}
+   ${mods.length?mods.map(m=>{const act=m.temas.filter(t=>t.activo);const ok=m.temas.filter(t=>t.completo).length;const tp=act.reduce((s,t)=>s+(t.total||0),0),hp=act.reduce((s,t)=>s+(t.hechos||0),0);const pct=tp?Math.round(hp/tp*100):0;
+     return `<section class="modulo"><div class="mod-cab"><div><h3>Módulo ${esc(m.modulo)}</h3><p>${ok} de ${act.length} ${act.length===1?'tema completado':'temas completados'}</p></div>
+      <div class="mod-prog" aria-label="Avance del módulo: ${pct}%"><span class="barrita"><i style="width:${pct}%"></i></span><b>${pct}%</b></div></div>
+      <ol class="ruta">${m.temas.map((t,i)=>filaTema(t,i,sig&&sig.t.id===t.id)).join('')}</ol></section>`}).join(''):'<p class="cargando">Todavía no hay clases para tu módulo.</p>'}`;
   $('main').querySelectorAll('[data-tema]').forEach(b=>b.addEventListener('click',()=>verTema(b.dataset.tema)));
 }
-function tarjetaTema(t){
-  const pct=t.total?Math.round(t.hechos/t.total*100):0;
-  let est,cls;
-  if(!t.activo){est='Próximamente';cls='bloq'}
-  else if(t.bloqueado){est='Termina el tema anterior';cls='bloq'}
-  else if(t.completo){est='Completado';cls='ok'}
-  else if(t.hechos>0){est=`En curso · ${t.hechos} de ${t.total} pasos`;cls='curso'}
-  else{est=`${t.total} pasos`;cls='curso'}
-  const off=!t.activo&&!USR.admin||t.bloqueado;
-  return `<button class="tema" type="button" data-tema="${esc(t.id)}" ${off?'disabled':''}>
-   <span class="est ${cls}">${off&&t.activo?IC.candado+' ':''}${esc(est)}</span><b>${esc(t.titulo)}</b><p>${esc(t.descripcion)}</p>
-   ${t.activo?`<span class="barrita"><i style="width:${pct}%"></i></span>`:''}</button>`;
+function bloqueSeguir(t,m){
+  const pct=t.total?Math.round(t.hechos/t.total*100):0;const nuevo=!t.hechos;
+  return `<section class="seguir beam"><div class="seg-txt"><h3>${nuevo?'Empieza con':'Continúa con'} ${esc(t.titulo)}</h3>
+   <p>Módulo ${esc(m.modulo)} · ${nuevo?`${t.total} pasos`:`${t.hechos} de ${t.total} pasos completados`}</p>
+   <span class="barrita"><i style="width:${pct}%"></i></span></div>
+   <button class="btn btn-oro" type="button" data-tema="${esc(t.id)}">${nuevo?'Empezar tema':'Continuar'}</button></section>`;
 }
-
+function filaTema(t,i,actual){
+  const pct=t.total?Math.round(t.hechos/t.total*100):0;
+  const off=!t.activo&&!USR.admin||t.bloqueado;
+  let est,cls,acc;
+  if(!t.activo){est='Próximamente';cls='bloq';acc=USR.admin?'Ver (mentor)':''}
+  else if(t.bloqueado){est='Termina el tema anterior';cls='bloq';acc=''}
+  else if(t.completo){est='Completado';cls='ok';acc='Ver tema'}
+  else if(t.hechos>0){est=`${t.hechos} de ${t.total} pasos`;cls='curso';acc='Continuar'}
+  else{est=`${t.total} pasos`;cls='curso';acc='Empezar'}
+  const ind=t.completo?IC.hecho:(t.bloqueado||(!t.activo&&!USR.admin))?IC.candado:String(i+1);
+  return `<li><button class="fila-tema ${cls} ${actual?'actual':''}" type="button" data-tema="${esc(t.id)}" ${off?'disabled':''}>
+   <span class="ft-ind">${ind}</span>
+   <span class="ft-txt"><b>${esc(t.titulo)}</b><span>${esc(t.descripcion)}</span></span>
+   <span class="ft-meta"><span class="est ${cls}">${esc(est)}</span>${t.activo&&!t.bloqueado?`<span class="barrita"><i style="width:${pct}%"></i></span>`:''}</span>
+   ${acc?`<span class="ft-acc">${esc(acc)}<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></span>`:'<span class="ft-acc"></span>'}</button></li>`;
+}
 // ---- tema ----
 async function verTema(id,pasoAbrir){
   detenerVideo();$('main').innerHTML='<p class="cargando">Cargando el tema…</p>';
@@ -436,9 +492,8 @@ async function verTema(id,pasoAbrir){
   const actual=pasoAbrir??(ps.find(p=>p.estado==='disponible'||p.estado==='en_curso'||p.estado==='agotado')||ps[ps.length-1]).paso;
   $('main').innerHTML=`<div class="migas"><button type="button" id="bVolver">← Mis temas</button><span>${esc(j.tema.modulo)}</span></div>
    <h2>${esc(j.tema.titulo)}</h2><p class="lead">${esc(j.tema.descripcion)}</p>
-   <div class="barrita" style="margin-top:14px;max-width:420px"><i style="width:${Math.round(j.estado.hechos/j.estado.total*100)}%"></i></div>
-   <p style="color:var(--faint);font-size:13px;margin-top:6px">${j.estado.hechos} de ${j.estado.total} pasos completados${j.estado.completo?' · ¡Tema terminado!':''}</p>
-   <div class="tema-grid"><div class="col-izq"><nav class="pasos" aria-label="Pasos del tema">${ps.map(p=>botonPaso(p,actual)).join('')}</nav><div class="extras">${recoGuia(j.tema.id)}<button type="button" class="reco-term" data-term>Practica este tema en la terminal <span>Abrir →</span></button></div></div><div id="zona"></div><div class="extras extras-movil">${recoGuia(j.tema.id)}<button type="button" class="reco-term" data-term>Practica este tema en la terminal <span>Abrir →</span></button></div></div>`;
+   <div class="tema-cab-prog"><span class="barrita"><i style="width:${Math.round(j.estado.hechos/j.estado.total*100)}%"></i></span><span>${j.estado.hechos} de ${j.estado.total} pasos${j.estado.completo?' · ¡Tema terminado!':''}</span></div>
+   <div class="tema-grid"><div class="col-izq"><nav class="pasos" aria-label="Pasos del tema"><p class="pasos-t">Pasos del tema</p>${ps.map(p=>botonPaso(p,actual)).join('')}</nav><div class="extras">${recoGuia(j.tema.id)}<button type="button" class="reco-term" data-term>Practica este tema en la terminal <span>Abrir →</span></button></div></div><div id="zona"></div><div class="extras extras-movil">${recoGuia(j.tema.id)}<button type="button" class="reco-term" data-term>Practica este tema en la terminal <span>Abrir →</span></button></div></div>`;
   $('bVolver').addEventListener('click',verRuta);$('main').querySelectorAll('[data-term]').forEach(b=>b.addEventListener('click',verTerminal));
   $('main').querySelectorAll('[data-paso]').forEach(b=>b.addEventListener('click',()=>abrirPaso(+b.dataset.paso)));
   abrirPaso(actual);
