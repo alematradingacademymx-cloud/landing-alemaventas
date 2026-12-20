@@ -381,6 +381,14 @@ select:focus{border-color:rgba(255,215,94,.6);outline:none}
 .btn-chico.peligro{border-color:rgba(255,90,100,.5);background:rgba(255,90,100,.1);color:var(--rojo)}.btn-chico.peligro:hover{background:rgba(255,90,100,.18)}
 
 .pp.bloq{background:rgba(255,215,94,.03);border-style:dashed}.pp .ic{width:13px;height:13px}
+
+/* ===== Carga fluida ===== */
+main.atenuado{opacity:.55;pointer-events:none;transition:opacity .2s}
+body.cargando-top::before{content:"";position:fixed;top:0;left:0;height:3px;width:40%;z-index:60;background:linear-gradient(90deg,transparent,var(--oro),transparent);animation:cargaTop 1s linear infinite}
+@keyframes cargaTop{from{transform:translateX(-100%)}to{transform:translateX(260%)}}
+.esqueleto{display:grid;gap:14px;padding-top:6px}.esqueleto i{display:block;height:84px;border-radius:16px;background:linear-gradient(90deg,var(--card),var(--card2),var(--card));background-size:200% 100%;animation:esq 1.2s linear infinite}.esqueleto i:first-child{height:44px;width:min(100%,360px)}
+@keyframes esq{to{background-position:-200% 0}}
+@media (prefers-reduced-motion:reduce){body.cargando-top::before,.esqueleto i{animation:none}}
 </style>
 </head>
 <body>
@@ -462,7 +470,7 @@ $('fLogin').addEventListener('submit',async e=>{
   }catch(err){$('lMsg').textContent='No hay conexión con el servidor. Intenta de nuevo.'}
   finally{$('lBtn').disabled=false;$('lBtn').textContent='Entrar'}
 });
-function salir(msg){TOKEN=null;guardar('cls_token',null);detenerVideo();$('vApp').classList.add('oculto');$('vLogin').classList.remove('oculto');$('lMsg').textContent=msg||''}
+function salir(msg){TOKEN=null;CACHE_RUTA=null;CACHE_TEMA={};M_DATOS=null;TERM_HTML=null;M_BUSCA='';guardar('cls_token',null);detenerVideo();$('vApp').classList.add('oculto');$('vLogin').classList.remove('oculto');$('lMsg').textContent=msg||''}
 $('bSalir').addEventListener('click',()=>salir());
 $('aInicio').addEventListener('click',e=>{e.preventDefault();verRuta()});
 $('bMentor').addEventListener('click',()=>verMentor());
@@ -476,10 +484,21 @@ async function entrar(){
   $('vLogin').classList.add('oculto');$('vApp').classList.remove('oculto');await verRuta();
 }
 
+// ---- carga fluida: se mantiene la pantalla y se actualiza al llegar los datos ----
+let CACHE_RUTA=null,CACHE_TEMA={},TOCADO=false,VISTA=0,TERM_HTML=null;
+function cargaIni(){const m=$('main');if(m.children.length&&!m.querySelector(':scope>.cargando,:scope>.esqueleto'))m.classList.add('atenuado');else m.innerHTML='<div class="esqueleto" aria-label="Cargando"><i></i><i></i><i></i></div>';document.body.classList.add('cargando-top')}
+function cargaFin(){$('main').classList.remove('atenuado');document.body.classList.remove('cargando-top')}
+function repintar(fn){const y=window.scrollY;fn();window.scrollTo(0,y)}
+const igual=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
 // ---- ruta ----
 async function verRuta(){
-  detenerVideo();marcarNav('nTemas');TEMA=null;$('main').innerHTML='<p class="cargando">Cargando tu ruta…</p>';
-  const j=await api('ruta');if(!j.ok){$('main').innerHTML=`<p class="cargando">${esc(j.error)}</p>`;return}
+  detenerVideo();marcarNav('nTemas');TEMA=null;const v=++VISTA;const c=CACHE_RUTA;
+  if(c){pintarRuta(c);window.scrollTo(0,0)}else cargaIni();
+  const j=await api('ruta');if(v!==VISTA)return;cargaFin();
+  if(!j.ok){if(!c)$('main').innerHTML=`<p class="cargando">${esc(j.error)}</p>`;return}
+  CACHE_RUTA=j;if(!c)pintarRuta(j);else if(!igual(j,c))repintar(()=>pintarRuta(j));
+}
+function pintarRuta(j){
   RUTA=j;USR=j.usuario;WA=j.whatsapp||'';REPASO=!!j.repaso;
   $('uNombre').textContent=USR.nombre;$('uModulo').textContent=USR.admin?'Mentor · ve todos los módulos':'Módulo '+USR.modulo;
   $('bMentor').classList.toggle('oculto',!USR.admin);
@@ -523,8 +542,13 @@ function filaTema(t,i,actual,modCerrado){
 }
 // ---- tema ----
 async function verTema(id,pasoAbrir){
-  detenerVideo();$('main').innerHTML='<p class="cargando">Cargando el tema…</p>';
-  const j=await api('tema',{tema:id});if(!j.ok){$('main').innerHTML=`<p class="cargando">${esc(j.error)}</p>`;return}
+  detenerVideo();const v=++VISTA;const c=CACHE_TEMA[id];TOCADO=false;
+  if(c){pintarTema(c,pasoAbrir);window.scrollTo(0,0)}else cargaIni();
+  const j=await api('tema',{tema:id});if(v!==VISTA)return;cargaFin();
+  if(!j.ok){if(!c)$('main').innerHTML=`<p class="cargando">${esc(j.error)}</p>`;return}
+  CACHE_TEMA[id]=j;if(!c)pintarTema(j,pasoAbrir);else if(!igual(j,c)&&!TOCADO)repintar(()=>pintarTema(j,pasoAbrir));
+}
+function pintarTema(j,pasoAbrir){
   TEMA=j;const ps=j.estado.pasos;
   const actual=pasoAbrir??(ps.find(p=>p.estado==='disponible'||p.estado==='en_curso'||p.estado==='agotado')||ps[ps.length-1]).paso;
   $('main').innerHTML=`<div class="migas"><button type="button" id="bVolver">← Mis temas</button><span>${esc(j.tema.modulo)}</span></div>
@@ -532,7 +556,7 @@ async function verTema(id,pasoAbrir){
    <div class="tema-cab-prog"><span class="barrita"><i style="width:${Math.round(j.estado.hechos/j.estado.total*100)}%"></i></span><span>${j.estado.hechos} de ${j.estado.total} pasos${j.estado.completo?' · ¡Tema terminado!':''}</span></div>
    <div class="tema-grid"><div class="col-izq"><nav class="pasos" aria-label="Pasos del tema"><p class="pasos-t">Pasos del tema</p>${ps.map(p=>botonPaso(p,actual)).join('')}</nav><div class="extras">${recoGuia(j.tema.id)}<button type="button" class="reco-term" data-term>Practica este tema en la terminal <span>Abrir →</span></button></div></div><div id="zona"></div><div class="extras extras-movil">${recoGuia(j.tema.id)}<button type="button" class="reco-term" data-term>Practica este tema en la terminal <span>Abrir →</span></button></div></div>`;
   $('bVolver').addEventListener('click',verRuta);$('main').querySelectorAll('[data-term]').forEach(b=>b.addEventListener('click',verTerminal));
-  $('main').querySelectorAll('[data-paso]').forEach(b=>b.addEventListener('click',()=>abrirPaso(+b.dataset.paso)));
+  $('main').querySelectorAll('[data-paso]').forEach(b=>b.addEventListener('click',()=>{TOCADO=true;abrirPaso(+b.dataset.paso)}));
   abrirPaso(actual);
 }
 function botonPaso(p,actual){
@@ -564,7 +588,7 @@ function panelVideo(z,p){
    <p class="aviso"><b>Antes de empezar:</b> busca un lugar tranquilo y con buena conexión. Puedes pausar y continuar después${REPASO?'. Al terminar, el siguiente paso se desbloquea y podrás repasar este video cuando quieras.':', pero al terminar el video se cierra.'}</p></div>`;
   $('bGrande').addEventListener('click',()=>iniciarVideo(p),{once:true});
 }
-async function iniciarVideo(p){
+async function iniciarVideo(p){TOCADO=true;
   const pl=$('player');pl.innerHTML='<div class="cargador" role="status"><div class="velas" aria-hidden="true"><span class="vela"></span><span class="vela"></span><span class="vela"></span></div><span>Cargando tu video…</span></div>';
   const j=await api('video',{tema:TEMA.tema.id,paso:p.paso});
   if(!j.ok){pl.outerHTML=`<p class="aviso"><b>${esc(j.error)}</b></p>`;return}
@@ -588,7 +612,7 @@ async function iniciarVideo(p){
   VID.addEventListener('seeking',()=>{if(VID&&VID.currentTime>maxVisto+1.5)VID.currentTime=maxVisto});
   VID.addEventListener('play',()=>{if($('bPlay'))$('bPlay').innerHTML=IC.pausa});
   VID.addEventListener('pause',()=>{if(!VID)return;if($('bPlay'))$('bPlay').innerHTML=IC.play;if(!VID.ended)enviarProgreso(false)});
-  VID.addEventListener('ended',async()=>{if(!VID)return;maxVisto=VID.duration||maxVisto;const v=VID;VID=null;clearInterval(timerM);const r=await enviarProgreso(true);try{v.removeAttribute('src');v.load()}catch(e){}terminoVideo(r)});
+  VID.addEventListener('ended',async()=>{if(!VID)return;maxVisto=VID.duration||maxVisto;const v=VID;VID=null;clearInterval(timerM);const r=await enviarProgreso(true);delete CACHE_TEMA[TEMA.tema.id];CACHE_RUTA=null;try{v.removeAttribute('src');v.load()}catch(e){}terminoVideo(r)});
   VID.addEventListener('error',()=>{if(!VID||!VID.getAttribute('src'))return;pl.innerHTML='<p class="cargando" style="padding-top:22%">No se pudo cargar el video. Recarga la página para intentarlo de nuevo.</p>'});
   $('bPlay').addEventListener('click',()=>VID.paused?VID.play():VID.pause());
   $('bFull').addEventListener('click',()=>{const el=$('player');document.fullscreenElement?document.exitFullscreen():(el.requestFullscreen?el.requestFullscreen():null)?.catch?.(()=>{})});
@@ -624,11 +648,11 @@ function panelPreguntas(z,p){
    <p class="sub">${esEval?`Evaluación · ${qs.length} preguntas · apruebas con ${p.minimo} · intento ${p.intentos_usados+1} de ${p.intentos}`:`Ejercicio de práctica · ${qs.length} preguntas · al enviarlo verás tus respuestas`}</p>
    <form id="fPreg">${qs.map((q,i)=>`<fieldset class="preg" style="border:1px solid var(--line)"><h4>${i+1}. ${esc(q.p)}</h4><div class="ops">${q.o.map((o,k)=>`<button type="button" class="op" data-q="${i}" data-k="${k}"><i></i><span>${esc(o)}</span></button>`).join('')}</div></fieldset>`).join('')}
    <p class="msg" id="pMsg"></p><div class="acciones"><button class="btn btn-oro" type="submit" id="bEnviar">${esEval?'Enviar evaluación':'Revisar mis respuestas'}</button></div></form></div>`;
-  z.querySelectorAll('.op').forEach(b=>b.addEventListener('click',()=>{const q=+b.dataset.q;sel[q]=+b.dataset.k;z.querySelectorAll(`.op[data-q="${q}"]`).forEach(x=>x.classList.toggle('sel',x===b))}));
+  z.querySelectorAll('.op').forEach(b=>b.addEventListener('click',()=>{TOCADO=true;const q=+b.dataset.q;sel[q]=+b.dataset.k;z.querySelectorAll(`.op[data-q="${q}"]`).forEach(x=>x.classList.toggle('sel',x===b))}));
   $('fPreg').addEventListener('submit',async e=>{
     e.preventDefault();if(sel.some(v=>v==null)){$('pMsg').textContent='Responde todas las preguntas antes de enviar.';return}
     $('bEnviar').disabled=true;$('bEnviar').textContent='Revisando…';
-    const r=await api('responder',{tema:TEMA.tema.id,paso:p.paso,respuestas:sel});
+    const r=await api('responder',{tema:TEMA.tema.id,paso:p.paso,respuestas:sel});delete CACHE_TEMA[TEMA.tema.id];CACHE_RUTA=null;
     if(!r.ok){$('pMsg').textContent=r.error||'No se pudo enviar.';$('bEnviar').disabled=false;return}
     mostrarResultado(z,p,r,sel);
   });
@@ -663,9 +687,16 @@ function fmtFecha(s){const d=new Date(String(s).replace(' ','T'));if(isNaN(d)){c
 function fmtFecha2(d){return d.toLocaleDateString('es-MX',{day:'numeric',month:'short'})+' · '+d.toLocaleTimeString('es-MX',{hour:'numeric',minute:'2-digit'})}
 const iniciales=n=>{const w=String(n||'?').trim().split(/\s+/);return ((w[0]||'?')[0]+(w.length>1?w[w.length-1][0]:'')).toUpperCase()};
 async function verMentor(){
-  detenerVideo();marcarNav('');$('main').innerHTML='<p class="cargando">Cargando el panel…</p>';
-  const j=await api('admin_resumen');if(!j.ok){$('main').innerHTML=`<p class="cargando">${esc(j.error)}</p>`;return}
-  M_DATOS=j;pintarMentor();
+  detenerVideo();marcarNav('');const v=++VISTA;
+  if(M_DATOS){pintarMentor();window.scrollTo(0,0)}else cargaIni();
+  await refrescarMentor(v);
+}
+async function refrescarMentor(v=VISTA){
+  let j;try{j=await api('admin_resumen')}catch(e){return}
+  if(v!==VISTA)return;cargaFin();
+  if(!j.ok){if(!M_DATOS)$('main').innerHTML=`<p class="cargando">${esc(j.error)}</p>`;return}
+  const habia=!!M_DATOS&&!!$('main').querySelector('.m-resumen');const cambio=!igual(j,M_DATOS);M_DATOS=j;
+  if(!habia)pintarMentor();else if(cambio)repintar(pintarMentor);
 }
 function pintarMentor(){
   const j=M_DATOS,T=j.titulos||{};const pend=j.repasos.filter(r=>r.estado!=='Atendido');
@@ -692,7 +723,7 @@ function pintarMentor(){
   $('main').querySelectorAll('[data-f]').forEach(b=>b.addEventListener('click',()=>{M_FILTRO=b.dataset.f;pintarMentor()}));
   const bu=$('mBusca');if(bu){bu.addEventListener('change',()=>{M_BUSCA=bu.value;pintarMentor();$('mBusca').focus()})}
   $('main').querySelectorAll('details.alu').forEach(d=>d.addEventListener('toggle',()=>{d.open?M_ABIERTOS.add(d.dataset.m):M_ABIERTOS.delete(d.dataset.m)}));
-  $('main').querySelectorAll('[data-at]').forEach(b=>b.addEventListener('click',async()=>{b.disabled=true;b.textContent='Guardando…';await api('admin_atendido',{id:b.dataset.at});verMentor()}));
+  $('main').querySelectorAll('[data-at]').forEach(b=>b.addEventListener('click',async()=>{b.disabled=true;b.textContent='Guardando…';const r=await api('admin_atendido',{id:b.dataset.at});if(r.ok){const x=M_DATOS.repasos.find(q=>q.id===b.dataset.at);if(x)x.estado='Atendido';repintar(pintarMentor)}refrescarMentor()}));
   $('main').querySelectorAll('[data-pp]').forEach(b=>b.addEventListener('click',()=>accionPaso(b)));
   $('main').querySelectorAll('[data-tt-id]').forEach(b=>b.addEventListener('click',()=>accionTema(b)));
   ligarDesbloqueos();
@@ -719,8 +750,8 @@ function ligarDesbloqueos(){
   f.addEventListener('submit',async e=>{e.preventDefault();const [tipo,valor]=$('dQue').value.split('|');const b=$('dBtn');b.disabled=true;b.textContent='Guardando…';$('dMsg').textContent='';
     const r=await api('admin_desbloquear',{matricula:$('dMat').value.trim(),tipo,valor});
     if(!r.ok){$('dMsg').textContent=r.error||'No se pudo guardar.';b.disabled=false;b.textContent='Desbloquear';return}
-    verMentor()});
-  $('main').querySelectorAll('[data-qd]').forEach(b=>b.addEventListener('click',async()=>{const [matricula,tipo,valor]=b.dataset.qd.split('|');b.disabled=true;b.textContent='Quitando…';await api('admin_quitar_desbloqueo',{matricula,tipo,valor});verMentor()}));
+    await refrescarMentor();if($('dMsg'))$('dMsg').textContent=''});
+  $('main').querySelectorAll('[data-qd]').forEach(b=>b.addEventListener('click',async()=>{const [matricula,tipo,valor]=b.dataset.qd.split('|');b.disabled=true;b.textContent='Quitando…';await api('admin_quitar_desbloqueo',{matricula,tipo,valor});M_DATOS.desbloqueos=(M_DATOS.desbloqueos||[]).filter(x=>!(x.matricula===matricula&&x.tipo===tipo&&x.valor===valor));repintar(pintarMentor);refrescarMentor()}));
 }
 function tarjetaAlumno(a,T){
   const grupos={};a.pasos.forEach(p=>{(grupos[p.tema]=grupos[p.tema]||[]).push(p)});
@@ -752,13 +783,14 @@ function ventana({ic='aviso',titulo,texto,boton,accion,solo=false}){
     cerrar();};
   m.classList.remove('oculto');si.focus();
 }
-function confirmado(texto){const y=window.scrollY;verMentor().then(()=>{window.scrollTo(0,y);ventana({ic:'listo',titulo:'Listo',texto,boton:'Entendido',solo:true,accion:null})})}
+function confirmado(texto,parche){if(parche){parche();repintar(pintarMentor)}ventana({ic:'listo',titulo:'Listo',texto,boton:'Entendido',solo:true,accion:null});refrescarMentor()}
+const buscarTema=(m,t)=>{const a=M_DATOS.alumnos.find(x=>x.matricula===m);return a&&a.temas&&a.temas.find(x=>x.id===t)};
 function accionTema(b){
   const tt=esc(M_DATOS.titulos[b.dataset.ttId]||b.dataset.ttId),nom=esc(b.dataset.nom),m=b.dataset.m,t=b.dataset.ttId,est=b.dataset.est;
   if(est==='ok') return ventana({ic:'peligro',titulo:'Bloquear tema',texto:`Se borrará el avance de <b>${nom}</b> en <b>${tt}</b> y lo tendrá que cursar de nuevo desde el primer paso. Los temas siguientes de su ruta se cierran hasta que lo vuelva a terminar.`,boton:'Bloquear y reiniciar',
-    accion:async()=>{const r=await api('admin_reiniciar_tema',{matricula:m,tema:t});if(r.ok)setTimeout(()=>confirmado(`<b>${tt}</b> quedó bloqueado y reiniciado para <b>${nom}</b>.`),50);return r}});
+    accion:async()=>{const r=await api('admin_reiniciar_tema',{matricula:m,tema:t});if(r.ok)setTimeout(()=>confirmado(`<b>${tt}</b> quedó bloqueado y reiniciado para <b>${nom}</b>.`,()=>{const x=buscarTema(m,t);if(x){x.completo=false;x.hechos=0;x.manual=false;(x.pasos||[]).forEach((y,i)=>{y.estado=i?'bloqueado':'disponible';y.calificacion=null;y.manual=false})}}),50);return r}});
   if(est==='bloq') return ventana({titulo:'Desbloquear tema',texto:`<b>${nom}</b> podrá entrar a <b>${tt}</b> aunque no haya terminado los temas anteriores.`,boton:'Desbloquear',
-    accion:async()=>{const r=await api('admin_desbloquear',{matricula:m,tipo:'tema',valor:t});if(r.ok)setTimeout(()=>confirmado(`<b>${tt}</b> quedó desbloqueado para <b>${nom}</b>.`),50);return r}});
+    accion:async()=>{const r=await api('admin_desbloquear',{matricula:m,tipo:'tema',valor:t});if(r.ok)setTimeout(()=>confirmado(`<b>${tt}</b> quedó desbloqueado para <b>${nom}</b>.`,()=>{const x=buscarTema(m,t);if(x){x.bloqueado=false;x.manual=true}}),50);return r}});
   if(est==='manual') return ventana({titulo:'Tema desbloqueado por ti',texto:`<b>${nom}</b> ya tiene abierto <b>${tt}</b> porque tú se lo desbloqueaste. ¿Quieres quitarle ese desbloqueo?`,boton:'Quitar desbloqueo',
     accion:async()=>{const r=await api('admin_quitar_desbloqueo',{matricula:m,tipo:'tema',valor:t});if(r.ok)setTimeout(()=>confirmado(`Se quitó el desbloqueo de <b>${tt}</b> para <b>${nom}</b>.`),50);return r}});
   ventana({titulo:'Ya está disponible',texto:`<b>${nom}</b> ya puede cursar <b>${tt}</b>: es el siguiente tema de su ruta.`,boton:'Entendido',solo:true});
@@ -767,7 +799,7 @@ function accionPaso(b){
   const [m,t,p,est,man]=b.dataset.pp.split('|');const tt=esc(b.dataset.tt),nom=esc(b.dataset.nom),pt=b.dataset.pt?` · ${esc(b.dataset.pt)}`:'';
   if(est==='completado'||est==='agotado'){b.dataset.re=`${m}|${t}|${p}`;return pedirReabrir(b)}
   if(est==='bloqueado') return ventana({titulo:'Desbloquear paso',texto:`¿Seguro que quieres desbloquear el <b>paso ${esc(p)}${pt}</b> de <b>${tt}</b> para <b>${nom}</b>?`,boton:'Sí, desbloquear',
-    accion:async()=>{const r=await api('admin_desbloquear',{matricula:m,tipo:'paso',valor:`${t}#${p}`});if(r.ok)setTimeout(()=>confirmado(`El <b>paso ${esc(p)}</b> de <b>${tt}</b> se desbloqueó con éxito para <b>${nom}</b>.`),50);return r}});
+    accion:async()=>{const r=await api('admin_desbloquear',{matricula:m,tipo:'paso',valor:`${t}#${p}`});if(r.ok)setTimeout(()=>confirmado(`El <b>paso ${esc(p)}</b> de <b>${tt}</b> se desbloqueó con éxito para <b>${nom}</b>.`,()=>{const x=buscarTema(m,t);const q=x&&x.pasos&&x.pasos.find(y=>String(y.paso)===String(p));if(q){q.estado='disponible';q.manual=true}}),50);return r}});
   if(man==='1') return ventana({titulo:'Paso desbloqueado por ti',texto:`<b>${nom}</b> ya tiene abierto el <b>paso ${esc(p)}${pt}</b> de <b>${tt}</b> porque tú se lo desbloqueaste. ¿Quieres quitarle ese desbloqueo?`,boton:'Quitar desbloqueo',
     accion:async()=>{const r=await api('admin_quitar_desbloqueo',{matricula:m,tipo:'paso',valor:`${t}#${p}`});if(r.ok)setTimeout(()=>confirmado(`Se quitó el desbloqueo del <b>paso ${esc(p)}</b> de <b>${tt}</b> para <b>${nom}</b>.`),50);return r}});
   ventana({titulo:'Ya está disponible',texto:`<b>${nom}</b> ya puede hacer el <b>paso ${esc(p)}${pt}</b> de <b>${tt}</b>: es el siguiente paso de su ruta.`,boton:'Entendido',solo:true});
@@ -831,13 +863,13 @@ async function verTerminal(){
   detenerVideo();marcarNav('nTerm');TEMA=null;
   $('main').innerHTML=`<h2>Terminal de práctica</h2><p class="lead">Practica lo que aprendes en las clases sin arriesgar nada: los precios son simulados y el dinero es ficticio.</p>
    <div class="term-wrap" id="tWrap"><div class="cargador" role="status" style="min-height:420px"><div class="velas" aria-hidden="true"><span class="vela"></span><span class="vela"></span><span class="vela"></span></div><span>Abriendo la terminal…</span></div></div>`;
-  const j=DEMO?{ok:false,error:'En la vista de demostración la terminal no se abre: entra con tu matrícula.'}:await api('terminal');
+  const v=++VISTA;const j=TERM_HTML?{ok:true,html:TERM_HTML}:DEMO?{ok:false,error:'En la vista de demostración la terminal no se abre: entra con tu matrícula.'}:await api('terminal');if(v!==VISTA)return;if(j.ok&&j.html)TERM_HTML=j.html;
   if(!j.ok||!j.html){$('tWrap').innerHTML=`<p class="aviso" style="margin:16px"><b>${esc(j.error||'No se pudo abrir la terminal. Intenta de nuevo.')}</b></p>`;return}
   $('tWrap').innerHTML='<iframe id="fTerm" title="Terminal de práctica ALEMA"></iframe>';$('fTerm').srcdoc=j.html;
 }
 // ---- ALEMA View (gráficas gratis; usa su propia cuenta de Alema View) ----
 function verView(){
-  detenerVideo();marcarNav('nView');TEMA=null;
+  detenerVideo();marcarNav('nView');TEMA=null;++VISTA;
   $('main').innerHTML=`<h2>ALEMA View</h2><p class="lead">Analiza el gráfico como en clase: dibujos e indicadores sin límite. La primera vez crea tu cuenta gratis de Alema View o entra con ella.</p>
    <div class="term-wrap"><iframe id="fView" title="ALEMA View" src="../../graficas/"></iframe></div>
    <p style="margin-top:10px;font-size:13px"><a href="../../graficas/" target="_blank" rel="noopener" style="color:var(--oro,#FFD75E)">Abrir ALEMA View en otra pestaña</a></p>`;
