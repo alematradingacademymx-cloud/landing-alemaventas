@@ -228,6 +228,131 @@ textarea{width:100%;min-height:110px;margin-top:12px;border-radius:12px;border:1
 .term-wrap iframe{display:block;width:100%;height:calc(100vh - 190px);min-height:640px;border:0}
 @media (max-width:860px){.col-izq{position:static}.col-izq .extras{display:none}.extras-movil{display:grid!important}.term-wrap iframe{height:80vh;min-height:560px}}
 @media (max-width:640px){.barra .wrap{flex-wrap:wrap;row-gap:0;padding-top:8px}.barra .marca{margin-right:auto}.nav{order:5;width:100%;margin:0 0 6px;justify-content:space-between}.nav button{flex:1;white-space:nowrap;padding:0 6px;font-size:13.5px}}
+/* ===== Pulido (Impeccable + Taste) ===== */
+html{scrollbar-color:rgba(255,215,94,.28) transparent}
+::-webkit-scrollbar{width:10px;height:10px}::-webkit-scrollbar-thumb{background:rgba(255,215,94,.22);border-radius:99px;border:2px solid var(--bg)}::-webkit-scrollbar-track{background:transparent}
+h2{font-size:32px;letter-spacing:-.015em;text-wrap:balance}
+.lead{line-height:1.6;max-width:65ch;font-size:15.5px}
+main{padding:36px 0 72px}
+.migas button{text-underline-offset:4px}.migas button:hover{text-decoration:underline}
+.modulo{margin-top:44px}
+.modulo h3{font-size:21px;align-items:baseline;gap:12px}
+.modulo h3 small{font-variant-numeric:tabular-nums}
+.tema,.paso,.panel,.guia,.login-caja,.reco,.reco-term{box-shadow:inset 0 1px 0 rgba(255,255,255,.035),0 14px 28px -22px rgba(0,0,0,.75)}
+.temas{gap:16px;margin-top:16px}
+.tema{padding:20px 20px 18px;gap:12px;border-radius:18px}
+.tema b{font-size:18px;letter-spacing:-.005em}
+.tema p{line-height:1.5}
+.est{display:inline-flex;align-items:center;gap:6px}.est .ic{width:15px;height:15px}
+.tema[disabled]{opacity:1;background:rgba(14,23,41,.55)}.tema[disabled] b{color:var(--muted)}.tema[disabled] p{color:var(--faint)}
+.barrita{margin-top:auto}
+.paso{transition:border-color .2s,background .2s}
+.paso:not([disabled]):not(.activo):hover{border-color:rgba(255,215,94,.35)}
+.panel{padding:26px;border-radius:20px}
+.panel h3{letter-spacing:-.01em}
+.op{transition:border-color .15s,background .15s}.op:not([disabled]):hover{border-color:rgba(255,215,94,.4)}
+.preg{padding:18px}
+.aviso{line-height:1.6}
+.nav button{transition:color .15s,background .15s}.nav button:hover{color:var(--ink)}
+.bib-sec{margin-top:44px}
+/* ===== Panel de mentor ===== */
+.m-resumen{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.m-dato{display:inline-flex;align-items:baseline;gap:6px;padding:10px 14px;border-radius:12px;background:var(--card);border:1px solid var(--line);font-size:14px;color:var(--muted)}
+.m-dato b{color:var(--ink);font-size:17px;font-weight:700;font-variant-numeric:tabular-nums}
+.m-dato.alerta b{color:var(--oro)}
+.m-cab{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.m-cab h3{margin:0}
+.seg{display:inline-flex;gap:2px;padding:3px;border-radius:11px;background:rgba(255,255,255,.04);border:1px solid var(--line)}
+.seg button{border:0;background:none;padding:0 12px;min-height:34px;border-radius:8px;color:var(--muted);font-weight:600;font-size:13.5px}
+.seg button[aria-pressed="true"]{background:rgba(255,215,94,.12);color:var(--oro)}
+.sols{display:grid;gap:10px;margin-top:16px}
+.sol{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1.3fr) minmax(0,2fr) auto;gap:18px;align-items:center;padding:16px 18px;border-radius:16px;background:var(--card);border:1px solid var(--line)}
+.sol.pend{border-color:rgba(255,215,94,.28)}
+.sol .k{display:block;font-size:12.5px;color:var(--faint);margin-bottom:3px}
+.sol .v{font-size:14.5px;line-height:1.4}
+.sol .quien-s{display:flex;align-items:center;gap:10px}
+.sol .com{color:var(--muted);font-size:14px;line-height:1.5}
+.sol .com.vacio{color:var(--faint)}
+.btn-chico{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:38px;padding:0 14px;border-radius:10px;font-weight:600;font-size:13.5px;border:1px solid rgba(255,215,94,.45);background:rgba(255,215,94,.08);color:var(--oro);white-space:nowrap}
+.btn-chico:hover{background:rgba(255,215,94,.15)}
+.btn-chico.neutro{border-color:var(--line);background:rgba(255,255,255,.04);color:var(--ink)}
+.btn-chico[disabled]{opacity:.55;cursor:default}
+.estado-ok{display:inline-flex;align-items:center;gap:6px;color:var(--verde);font-size:13.5px;font-weight:600}.estado-ok .ic{width:16px;height:16px}
+.vacio-m{margin-top:14px;padding:22px;border-radius:16px;border:1px dashed var(--line);color:var(--faint);text-align:center;font-size:14.5px}
+.m-buscar{min-height:42px;width:min(100%,300px);font-size:14.5px}
+.alus{display:grid;gap:12px;margin-top:16px}
+.alu{border-radius:18px;background:var(--card);border:1px solid var(--line);overflow:hidden}
+.alu[open]{border-color:rgba(255,255,255,.14)}
+.alu>summary{display:flex;align-items:center;gap:14px;padding:16px 18px;cursor:pointer;list-style:none}
+.alu>summary::-webkit-details-marker{display:none}
+.alu>summary:hover{background:rgba(255,255,255,.02)}
+.ini{flex:none;width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:rgba(255,215,94,.12);color:var(--oro);font-weight:700;font-size:15px}
+.alu-n{flex:1;min-width:0}.alu-n b{display:block;font-weight:600;font-size:16px}.alu-n small{display:block;color:var(--faint);font-size:13px;margin-top:2px}
+.alu-r{text-align:right;font-size:13.5px;color:var(--muted);font-variant-numeric:tabular-nums}.alu-r b{color:var(--ink);font-weight:700}
+.chev{flex:none;width:20px;height:20px;color:var(--faint);transition:transform .2s}.alu[open] .chev{transform:rotate(180deg)}
+.alu-temas{padding:0 18px 8px}
+.tm{display:grid;grid-template-columns:minmax(0,250px) minmax(0,1fr);gap:16px;align-items:center;padding:14px 0;border-top:1px solid var(--line)}
+.tm-t b{display:block;font-size:14.5px;font-weight:600;line-height:1.35}.tm-t small{display:block;color:var(--faint);font-size:12.5px;margin-top:3px}
+.pps{display:flex;flex-wrap:wrap;gap:6px}
+.pp{display:inline-flex;align-items:center;gap:6px;min-height:34px;padding:0 11px;border-radius:9px;border:1px solid var(--line);background:rgba(255,255,255,.03);font-size:13px;font-weight:600;color:var(--muted);font-variant-numeric:tabular-nums}
+.pp em{font-style:normal;font-weight:500;color:var(--faint)}
+.pp.ok{color:var(--verde);border-color:rgba(43,212,154,.28);background:rgba(43,212,154,.06)}
+.pp.curso{color:var(--oro);border-color:rgba(255,215,94,.28);background:rgba(255,215,94,.05)}
+.pp.no{color:var(--rojo);border-color:rgba(255,90,100,.32);background:rgba(255,90,100,.06)}
+button.pp:hover{border-color:currentColor}
+.pp.sel{outline:2px solid currentColor;outline-offset:1px}
+.confirma{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:12px 14px;border-radius:12px;background:rgba(255,215,94,.06);border:1px solid rgba(255,215,94,.25);font-size:14px;color:var(--muted);line-height:1.5}
+.confirma b{color:var(--ink)}.confirma div{display:flex;gap:8px}
+.m-nota{margin-top:12px;font-size:13px;color:var(--faint)}
+@media (max-width:860px){.sol{grid-template-columns:1fr 1fr;gap:12px}.sol .c-com{grid-column:1/-1}.sol .c-acc{grid-column:1/-1}.tm{grid-template-columns:1fr;gap:10px}.alu-r{display:none}h2{font-size:26px}}
+@media (max-width:520px){.sol{grid-template-columns:1fr}}
+
+.t-corto{display:none}
+.barra #bMentor[aria-current]{border-color:rgba(255,215,94,.6);color:var(--oro)}
+@media (max-width:640px){.t-largo{display:none}.t-corto{display:inline}.barra .wrap{gap:8px}.barra .btn{min-height:38px;padding:0 12px;font-size:13.5px}.marca b{font-size:15px}.m-dato{padding:8px 12px;font-size:13.5px}}
+/* ===== Mis temas: ruta por módulo ===== */
+.seguir{display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap;margin-top:28px;padding:24px 26px;border-radius:20px;background:linear-gradient(135deg,rgba(255,215,94,.10),rgba(254,166,33,.03) 55%),var(--card);border:1px solid rgba(255,215,94,.3);box-shadow:0 20px 40px -28px rgba(0,0,0,.8)}
+.seguir h3{font-size:23px;font-weight:700;letter-spacing:-.01em;text-wrap:balance}
+.seguir p{color:var(--muted);font-size:14.5px;margin-top:6px}
+.seg-txt{flex:1;min-width:240px}.seguir .barrita{margin-top:14px;max-width:380px}
+.seguir .btn{min-width:170px}
+.mod-cab{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;flex-wrap:wrap;padding-bottom:14px;border-bottom:1px solid var(--line)}
+.mod-cab h3{font-size:22px}.mod-cab p{color:var(--faint);font-size:14px;margin-top:4px;font-variant-numeric:tabular-nums}
+.mod-prog{display:flex;align-items:center;gap:12px;width:min(100%,280px)}.mod-prog .barrita{flex:1}.mod-prog b{font-size:15px;font-variant-numeric:tabular-nums;color:var(--oro)}
+.ruta{list-style:none;display:grid;gap:10px;margin-top:16px;position:relative}
+.ruta::before{content:"";position:absolute;left:41px;top:30px;bottom:30px;width:2px;background:var(--line);border-radius:2px}
+.ruta li{position:relative}
+.fila-tema{width:100%;display:grid;grid-template-columns:44px minmax(0,1fr) 220px 120px;align-items:center;gap:18px;text-align:left;padding:16px 18px;border-radius:16px;background:var(--card);border:1px solid var(--line);box-shadow:inset 0 1px 0 rgba(255,255,255,.035),0 14px 28px -22px rgba(0,0,0,.75);transition:border-color .2s,background .2s,transform .2s}
+.fila-tema:not([disabled]):hover{border-color:rgba(255,215,94,.45);transform:translateX(3px)}
+.fila-tema[disabled]{cursor:default;background:rgba(14,23,41,.55);box-shadow:none}
+.fila-tema.actual{border-color:rgba(255,215,94,.55);background:var(--card2)}
+.ft-ind{position:relative;z-index:1;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:16px;background:var(--card2);border:2px solid var(--line);color:var(--muted);font-variant-numeric:tabular-nums}
+.fila-tema.ok .ft-ind{background:rgba(43,212,154,.14);border-color:rgba(43,212,154,.5);color:var(--verde)}
+.fila-tema.curso .ft-ind{border-color:rgba(255,215,94,.45);color:var(--oro)}
+.fila-tema.actual .ft-ind{background:var(--oro);border-color:var(--oro);color:#2B1C02;box-shadow:0 0 0 5px rgba(255,215,94,.12)}
+.ft-ind .ic{width:19px;height:19px}
+.ft-txt b{display:block;font-size:17px;font-weight:600;line-height:1.3;letter-spacing:-.005em}
+.ft-txt span{display:block;color:var(--muted);font-size:14px;line-height:1.5;margin-top:3px}
+.fila-tema[disabled] .ft-txt b{color:var(--muted)}.fila-tema[disabled] .ft-txt span{color:var(--faint)}
+.ft-meta{display:grid;gap:8px}.ft-meta .barrita{margin:0}
+.ft-acc{display:inline-flex;align-items:center;justify-content:flex-end;gap:4px;color:var(--oro);font-weight:600;font-size:14px}.ft-acc .ic{width:17px;height:17px}
+@media (max-width:860px){.fila-tema{grid-template-columns:44px minmax(0,1fr);gap:12px 14px}.ft-meta{grid-column:2}.ft-acc{grid-column:2;justify-content:flex-start}.ruta::before{display:none}.seguir{padding:20px}.seguir .btn{width:100%}}
+/* ===== Tema: pasos en línea de tiempo ===== */
+.tema-cab-prog{display:flex;align-items:center;gap:12px;margin-top:16px;max-width:460px}.tema-cab-prog .barrita{flex:1}.tema-cab-prog span{font-size:13.5px;color:var(--faint);white-space:nowrap;font-variant-numeric:tabular-nums}
+.pasos{gap:0;padding:10px;border-radius:18px;background:var(--card);border:1px solid var(--line)}
+.pasos-t{font-size:13.5px;font-weight:600;color:var(--faint);padding:6px 10px 10px}
+.pasos .paso{background:none;border:1px solid transparent;box-shadow:none;padding:10px 10px;border-radius:12px}
+.pasos .paso.activo{background:var(--card2);border-color:rgba(255,215,94,.55)}
+.pasos .paso:not([disabled]):not(.activo):hover{background:rgba(255,255,255,.03);border-color:transparent}
+.paso .pi{position:relative;border-radius:50%}
+.paso:not(:last-child) .pi::after{content:"";position:absolute;left:50%;top:100%;width:2px;height:22px;margin-left:-1px;background:var(--line)}
+.paso.hecho:not(:last-child) .pi::after{background:rgba(43,212,154,.45)}
+.paso.activo .pi{background:var(--oro);color:#2B1C02}
+.paso[disabled]{opacity:1}.paso[disabled] .pt{color:var(--faint)}.paso[disabled] .pi{background:rgba(255,255,255,.04);color:var(--faint)}
+
+main.wrap{padding-top:40px;padding-bottom:72px}
+.seguir .barrita{display:block}
+.fila-tema.ok .barrita i{background:var(--verde)}
 </style>
 </head>
 <body>
@@ -250,7 +375,7 @@ textarea{width:100%;min-height:110px;margin-top:12px;border-radius:12px;border:1
     <a class="marca" href="#" id="aInicio"><img src="../images/alema_iso.png.png" alt=""><b>ALEMA <span>Classroom</span></b></a>
     <nav class="nav" aria-label="Secciones"><button type="button" id="nTemas" aria-current="page">Mis temas</button><button type="button" id="nBib">Biblioteca</button><button type="button" id="nTerm">Terminal</button><button type="button" id="nView">ALEMA View</button></nav>
     <div class="quien"><span id="uNombre"></span><small id="uModulo"></small></div>
-    <button class="btn btn-sec oculto" id="bMentor" type="button">Panel de mentor</button>
+    <button class="btn btn-sec oculto" id="bMentor" type="button"><span class="t-largo">Panel de mentor</span><span class="t-corto">Mentor</span></button>
     <button class="btn btn-sec" id="bSalir" type="button">Salir</button>
   </div></header>
   <main class="wrap" id="main"><p class="cargando">Cargando…</p></main>
@@ -312,7 +437,7 @@ $('nTemas').addEventListener('click',()=>verRuta());
 $('nBib').addEventListener('click',()=>verBiblioteca());
 $('nTerm').addEventListener('click',()=>verTerminal());
 $('nView').addEventListener('click',()=>verView());
-function marcarNav(id){['nTemas','nBib','nTerm','nView'].forEach(k=>$(k).toggleAttribute('aria-current',k===id));if(id)$(id).setAttribute('aria-current','page')}
+function marcarNav(id){$('bMentor').toggleAttribute('aria-current',id==='');['nTemas','nBib','nTerm','nView'].forEach(k=>$(k).toggleAttribute('aria-current',k===id));if(id)$(id).setAttribute('aria-current','page')}
 
 async function entrar(){
   $('vLogin').classList.add('oculto');$('vApp').classList.remove('oculto');await verRuta();
@@ -326,26 +451,39 @@ async function verRuta(){
   $('uNombre').textContent=USR.nombre;$('uModulo').textContent=USR.admin?'Mentor · ve todos los módulos':'Módulo '+USR.modulo;
   $('bMentor').classList.toggle('oculto',!USR.admin);
   const mods=j.modulos.filter(m=>m.visible);
+  let sig=null;for(const m of mods){for(const t of m.temas){if(t.activo&&!t.bloqueado&&!t.completo){sig={t,m};break}}if(sig)break}
   $('main').innerHTML=`<h2>Hola, ${esc(USR.nombre.split(' ')[0])}</h2>
    <p class="lead">Avanza paso a paso: ves cada video completo, sin adelantar, y después practicas con ejercicios y una evaluación corta. ${REPASO?'Puedes repasar los videos que ya viste. ':''}Si te queda alguna duda, pide un repaso en vivo.</p>
-   ${mods.length?mods.map(m=>`<section class="modulo"><h3>${esc(m.modulo)}<small>${m.temas.filter(t=>t.completo).length} de ${m.temas.filter(t=>t.activo).length} temas completados</small></h3>
-     <div class="temas">${m.temas.map(tarjetaTema).join('')}</div></section>`).join(''):'<p class="cargando">Todavía no hay clases para tu módulo.</p>'}`;
+   ${sig?bloqueSeguir(sig.t,sig.m):''}
+   ${mods.length?mods.map(m=>{const act=m.temas.filter(t=>t.activo);const ok=m.temas.filter(t=>t.completo).length;const tp=act.reduce((s,t)=>s+(t.total||0),0),hp=act.reduce((s,t)=>s+(t.hechos||0),0);const pct=tp?Math.round(hp/tp*100):0;
+     return `<section class="modulo"><div class="mod-cab"><div><h3>Módulo ${esc(m.modulo)}</h3><p>${ok} de ${act.length} ${act.length===1?'tema completado':'temas completados'}</p></div>
+      <div class="mod-prog" aria-label="Avance del módulo: ${pct}%"><span class="barrita"><i style="width:${pct}%"></i></span><b>${pct}%</b></div></div>
+      <ol class="ruta">${m.temas.map((t,i)=>filaTema(t,i,sig&&sig.t.id===t.id)).join('')}</ol></section>`}).join(''):'<p class="cargando">Todavía no hay clases para tu módulo.</p>'}`;
   $('main').querySelectorAll('[data-tema]').forEach(b=>b.addEventListener('click',()=>verTema(b.dataset.tema)));
 }
-function tarjetaTema(t){
-  const pct=t.total?Math.round(t.hechos/t.total*100):0;
-  let est,cls;
-  if(!t.activo){est='Próximamente';cls='bloq'}
-  else if(t.bloqueado){est='Termina el tema anterior';cls='bloq'}
-  else if(t.completo){est='Completado';cls='ok'}
-  else if(t.hechos>0){est=`En curso · ${t.hechos} de ${t.total} pasos`;cls='curso'}
-  else{est=`${t.total} pasos`;cls='curso'}
-  const off=!t.activo&&!USR.admin||t.bloqueado;
-  return `<button class="tema" type="button" data-tema="${esc(t.id)}" ${off?'disabled':''}>
-   <span class="est ${cls}">${off&&t.activo?IC.candado+' ':''}${esc(est)}</span><b>${esc(t.titulo)}</b><p>${esc(t.descripcion)}</p>
-   ${t.activo?`<span class="barrita"><i style="width:${pct}%"></i></span>`:''}</button>`;
+function bloqueSeguir(t,m){
+  const pct=t.total?Math.round(t.hechos/t.total*100):0;const nuevo=!t.hechos;
+  return `<section class="seguir beam"><div class="seg-txt"><h3>${nuevo?'Empieza con':'Continúa con'} ${esc(t.titulo)}</h3>
+   <p>Módulo ${esc(m.modulo)} · ${nuevo?`${t.total} pasos`:`${t.hechos} de ${t.total} pasos completados`}</p>
+   <span class="barrita"><i style="width:${pct}%"></i></span></div>
+   <button class="btn btn-oro" type="button" data-tema="${esc(t.id)}">${nuevo?'Empezar tema':'Continuar'}</button></section>`;
 }
-
+function filaTema(t,i,actual){
+  const pct=t.total?Math.round(t.hechos/t.total*100):0;
+  const off=!t.activo&&!USR.admin||t.bloqueado;
+  let est,cls,acc;
+  if(!t.activo){est='Próximamente';cls='bloq';acc=USR.admin?'Ver (mentor)':''}
+  else if(t.bloqueado){est='Termina el tema anterior';cls='bloq';acc=''}
+  else if(t.completo){est='Completado';cls='ok';acc='Ver tema'}
+  else if(t.hechos>0){est=`${t.hechos} de ${t.total} pasos`;cls='curso';acc='Continuar'}
+  else{est=`${t.total} pasos`;cls='curso';acc='Empezar'}
+  const ind=t.completo?IC.hecho:(t.bloqueado||(!t.activo&&!USR.admin))?IC.candado:String(i+1);
+  return `<li><button class="fila-tema ${cls} ${actual?'actual':''}" type="button" data-tema="${esc(t.id)}" ${off?'disabled':''}>
+   <span class="ft-ind">${ind}</span>
+   <span class="ft-txt"><b>${esc(t.titulo)}</b><span>${esc(t.descripcion)}</span></span>
+   <span class="ft-meta"><span class="est ${cls}">${esc(est)}</span>${t.activo&&!t.bloqueado?`<span class="barrita"><i style="width:${pct}%"></i></span>`:''}</span>
+   ${acc?`<span class="ft-acc">${esc(acc)}<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></span>`:'<span class="ft-acc"></span>'}</button></li>`;
+}
 // ---- tema ----
 async function verTema(id,pasoAbrir){
   detenerVideo();$('main').innerHTML='<p class="cargando">Cargando el tema…</p>';
@@ -354,9 +492,8 @@ async function verTema(id,pasoAbrir){
   const actual=pasoAbrir??(ps.find(p=>p.estado==='disponible'||p.estado==='en_curso'||p.estado==='agotado')||ps[ps.length-1]).paso;
   $('main').innerHTML=`<div class="migas"><button type="button" id="bVolver">← Mis temas</button><span>${esc(j.tema.modulo)}</span></div>
    <h2>${esc(j.tema.titulo)}</h2><p class="lead">${esc(j.tema.descripcion)}</p>
-   <div class="barrita" style="margin-top:14px;max-width:420px"><i style="width:${Math.round(j.estado.hechos/j.estado.total*100)}%"></i></div>
-   <p style="color:var(--faint);font-size:13px;margin-top:6px">${j.estado.hechos} de ${j.estado.total} pasos completados${j.estado.completo?' · ¡Tema terminado!':''}</p>
-   <div class="tema-grid"><div class="col-izq"><nav class="pasos" aria-label="Pasos del tema">${ps.map(p=>botonPaso(p,actual)).join('')}</nav><div class="extras">${recoGuia(j.tema.id)}<button type="button" class="reco-term" data-term>Practica este tema en la terminal <span>Abrir →</span></button></div></div><div id="zona"></div><div class="extras extras-movil">${recoGuia(j.tema.id)}<button type="button" class="reco-term" data-term>Practica este tema en la terminal <span>Abrir →</span></button></div></div>`;
+   <div class="tema-cab-prog"><span class="barrita"><i style="width:${Math.round(j.estado.hechos/j.estado.total*100)}%"></i></span><span>${j.estado.hechos} de ${j.estado.total} pasos${j.estado.completo?' · ¡Tema terminado!':''}</span></div>
+   <div class="tema-grid"><div class="col-izq"><nav class="pasos" aria-label="Pasos del tema"><p class="pasos-t">Pasos del tema</p>${ps.map(p=>botonPaso(p,actual)).join('')}</nav><div class="extras">${recoGuia(j.tema.id)}<button type="button" class="reco-term" data-term>Practica este tema en la terminal <span>Abrir →</span></button></div></div><div id="zona"></div><div class="extras extras-movil">${recoGuia(j.tema.id)}<button type="button" class="reco-term" data-term>Practica este tema en la terminal <span>Abrir →</span></button></div></div>`;
   $('bVolver').addEventListener('click',verRuta);$('main').querySelectorAll('[data-term]').forEach(b=>b.addEventListener('click',verTerminal));
   $('main').querySelectorAll('[data-paso]').forEach(b=>b.addEventListener('click',()=>abrirPaso(+b.dataset.paso)));
   abrirPaso(actual);
@@ -483,30 +620,67 @@ $('fRepaso').addEventListener('submit',async e=>{
 });
 
 // ---- panel del mentor ----
+const IC_CHEV='<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>';
+let M_FILTRO='pend',M_DATOS=null,M_BUSCA='',M_ABIERTOS=new Set();
+function fmtFecha(s){const d=new Date(String(s).replace(' ','T'));if(isNaN(d)){const d2=new Date(s);if(isNaN(d2))return esc(s);return fmtFecha2(d2)}return fmtFecha2(d)}
+function fmtFecha2(d){return d.toLocaleDateString('es-MX',{day:'numeric',month:'short'})+' · '+d.toLocaleTimeString('es-MX',{hour:'numeric',minute:'2-digit'})}
+const iniciales=n=>{const w=String(n||'?').trim().split(/\s+/);return ((w[0]||'?')[0]+(w.length>1?w[w.length-1][0]:'')).toUpperCase()};
 async function verMentor(){
   detenerVideo();marcarNav('');$('main').innerHTML='<p class="cargando">Cargando el panel…</p>';
   const j=await api('admin_resumen');if(!j.ok){$('main').innerHTML=`<p class="cargando">${esc(j.error)}</p>`;return}
-  const T=j.titulos||{};const pend=j.repasos.filter(r=>r.estado!=='Atendido');
+  M_DATOS=j;pintarMentor();
+}
+function pintarMentor(){
+  const j=M_DATOS,T=j.titulos||{};const pend=j.repasos.filter(r=>r.estado!=='Atendido');
+  const totalOk=j.alumnos.reduce((s,a)=>s+a.pasos.filter(p=>p.estado==='completado').length,0);
+  const lista=M_FILTRO==='pend'?pend:j.repasos;
+  const q=M_BUSCA.toLowerCase();const alus=j.alumnos.filter(a=>!q||(a.nombre+' '+a.matricula).toLowerCase().includes(q));
   $('main').innerHTML=`<div class="migas"><button type="button" id="bVolver">← Mis temas</button></div><h2>Panel de mentor</h2>
    <p class="lead">Solicitudes de repaso y avance de cada alumno en Classroom.</p>
-   <section class="modulo"><h3>Solicitudes de repaso<small>${pend.length} pendiente(s)</small></h3>
-    ${j.repasos.length?`<div class="scroll"><table class="tabla"><thead><tr><th>Fecha</th><th>Alumno</th><th>Tema · paso</th><th>Comentario</th><th>Estado</th></tr></thead><tbody>
-    ${j.repasos.map(r=>`<tr><td>${esc(r.fecha)}</td><td>${esc(r.nombre)}<br><small style="color:var(--faint)">${esc(r.matricula)}</small></td><td>${esc(T[r.tema]||r.tema)} · ${esc(r.paso)}</td><td>${esc(r.comentario)||'—'}</td>
-     <td>${r.estado==='Atendido'?`<span class="chip ok">Atendido</span>`:`<button class="link" type="button" data-at="${esc(r.id)}">Marcar atendido</button>`}</td></tr>`).join('')}</tbody></table></div>`:'<p class="cargando">Sin solicitudes.</p>'}
+   <div class="m-resumen"><span class="m-dato ${pend.length?'alerta':''}"><b>${pend.length}</b>${pend.length===1?'solicitud pendiente':'solicitudes pendientes'}</span><span class="m-dato"><b>${j.alumnos.length}</b>${j.alumnos.length===1?'alumno con avance':'alumnos con avance'}</span><span class="m-dato"><b>${totalOk}</b>pasos completados</span></div>
+   <section class="modulo"><div class="m-cab"><h3>Solicitudes de repaso</h3>
+     <div class="seg" role="group" aria-label="Filtrar solicitudes"><button type="button" data-f="pend" aria-pressed="${M_FILTRO==='pend'}">Pendientes</button><button type="button" data-f="todas" aria-pressed="${M_FILTRO==='todas'}">Todas</button></div></div>
+    ${lista.length?`<div class="sols">${lista.map(r=>{const at=r.estado==='Atendido';return `<article class="sol ${at?'':'pend'}">
+      <div class="quien-s"><span class="ini">${esc(iniciales(r.nombre))}</span><div><span class="v">${esc(r.nombre)}</span><span class="k" style="margin:2px 0 0">${esc(r.matricula)}</span></div></div>
+      <div><span class="k">${fmtFecha(r.fecha)}</span><span class="v">${esc(T[r.tema]||r.tema)} · paso ${esc(r.paso)}</span></div>
+      <div class="c-com"><span class="k">Comentario</span><span class="com ${r.comentario?'':'vacio'}">${r.comentario?esc(r.comentario):'Sin comentario'}</span></div>
+      <div class="c-acc">${at?`<span class="estado-ok">${IC.hecho}Atendido</span>`:`<button class="btn-chico no-metal" type="button" data-at="${esc(r.id)}">Marcar atendido</button>`}</div></article>`}).join('')}</div>`
+     :`<p class="vacio-m">${M_FILTRO==='pend'?'No hay solicitudes pendientes.':'Todavía no hay solicitudes.'}</p>`}
    </section>
-   <section class="modulo"><h3>Avance de alumnos</h3>
-    ${j.alumnos.length?`<div class="scroll"><table class="tabla"><thead><tr><th>Alumno</th><th>Pasos</th></tr></thead><tbody>
-    ${j.alumnos.map(a=>`<tr><td>${esc(a.nombre)}<br><small style="color:var(--faint)">${esc(a.matricula)} · ${esc(a.modulo)}</small></td><td>${a.pasos.sort((x,y)=>x.tema.localeCompare(y.tema)||x.paso-y.paso).map(p=>{
-      const cls=p.estado==='completado'?'ok':p.estado==='agotado'?'no':'curso';
-      const etiqueta=`${esc(T[p.tema]||p.tema)} · ${p.paso}${p.calificacion!=null?' · '+p.calificacion:''}`;
-      const puede=p.estado==='completado'||p.estado==='agotado';
-      return `<span class="chip ${cls}">${etiqueta}</span>${puede?`<button class="link" type="button" data-re="${esc(a.matricula)}|${esc(p.tema)}|${p.paso}">Reabrir</button>`:''}`}).join(' ')}</td></tr>`).join('')}</tbody></table></div>`:'<p class="cargando">Todavía nadie ha empezado.</p>'}
+   <section class="modulo"><div class="m-cab"><h3>Avance de alumnos</h3>${j.alumnos.length>1?`<input class="m-buscar" id="mBusca" type="search" placeholder="Buscar por nombre o matrícula" value="${esc(M_BUSCA)}" aria-label="Buscar alumno">`:''}</div>
+    ${j.alumnos.length?(alus.length?`<div class="alus">${alus.map(a=>tarjetaAlumno(a,T)).join('')}</div><p class="m-nota">Toca un paso completado o sin intentos para reabrirlo.</p>`:'<p class="vacio-m">Ningún alumno coincide con la búsqueda.</p>'):'<p class="vacio-m">Todavía nadie ha empezado.</p>'}
    </section>`;
   $('bVolver').addEventListener('click',verRuta);
-  $('main').querySelectorAll('[data-at]').forEach(b=>b.addEventListener('click',async()=>{b.disabled=true;await api('admin_atendido',{id:b.dataset.at});verMentor()}));
-  $('main').querySelectorAll('[data-re]').forEach(b=>b.addEventListener('click',async()=>{const [m,t,p]=b.dataset.re.split('|');b.disabled=true;b.textContent='Reabriendo…';await api('admin_reabrir',{matricula:m,tema:t,paso:+p});verMentor()}));
+  $('main').querySelectorAll('[data-f]').forEach(b=>b.addEventListener('click',()=>{M_FILTRO=b.dataset.f;pintarMentor()}));
+  const bu=$('mBusca');if(bu){bu.addEventListener('input',()=>{M_BUSCA=bu.value;const pos=bu.selectionStart;pintarMentor();const n=$('mBusca');n.focus();n.setSelectionRange(pos,pos)})}
+  $('main').querySelectorAll('details.alu').forEach(d=>d.addEventListener('toggle',()=>{d.open?M_ABIERTOS.add(d.dataset.m):M_ABIERTOS.delete(d.dataset.m)}));
+  $('main').querySelectorAll('[data-at]').forEach(b=>b.addEventListener('click',async()=>{b.disabled=true;b.textContent='Guardando…';await api('admin_atendido',{id:b.dataset.at});verMentor()}));
+  $('main').querySelectorAll('[data-re]').forEach(b=>b.addEventListener('click',()=>pedirReabrir(b)));
 }
-
+function tarjetaAlumno(a,T){
+  const grupos={};a.pasos.forEach(p=>{(grupos[p.tema]=grupos[p.tema]||[]).push(p)});
+  const temas=Object.keys(grupos).sort();const ok=a.pasos.filter(p=>p.estado==='completado').length;
+  const abierto=M_ABIERTOS.has(a.matricula)||(M_DATOS.alumnos.length===1)||!!M_BUSCA;
+  return `<details class="alu" data-m="${esc(a.matricula)}" ${abierto?'open':''}><summary><span class="ini">${esc(iniciales(a.nombre))}</span>
+   <span class="alu-n"><b>${esc(a.nombre)}</b><small>${esc(a.matricula)} · ${esc(a.modulo)}</small></span>
+   <span class="alu-r"><b>${ok}</b> pasos completados<br>${temas.length} ${temas.length===1?'tema':'temas'}</span>${IC_CHEV}</summary>
+   <div class="alu-temas">${temas.map(t=>{const ps=grupos[t].sort((x,y)=>x.paso-y.paso);const h=ps.filter(p=>p.estado==='completado').length;
+    return `<div class="tm"><div class="tm-t"><b>${esc(T[t]||t)}</b><small>${h} ${h===1?'paso completado':'pasos completados'}</small></div><div class="pps">${ps.map(p=>{
+     const cls=p.estado==='completado'?'ok':p.estado==='agotado'?'no':'curso';const puede=p.estado==='completado'||p.estado==='agotado';
+     const txt=`Paso ${p.paso}${p.calificacion!=null?` <em>· ${esc(p.calificacion)}</em>`:''}`;
+     const tip=p.estado==='completado'?'Completado':p.estado==='agotado'?'Sin intentos':'En curso';
+     return puede?`<button type="button" class="pp ${cls}" title="${tip} · tocar para reabrir" data-re="${esc(a.matricula)}|${esc(t)}|${p.paso}" data-nom="${esc(a.nombre)}" data-tt="${esc(T[t]||t)}">${txt}</button>`:`<span class="pp ${cls}" title="${tip}">${txt}</span>`}).join('')}</div></div>`}).join('')}</div></details>`;
+}
+function pedirReabrir(b){
+  const fila=b.closest('.tm');const prev=fila.querySelector('.confirma');$('main').querySelectorAll('.confirma').forEach(c=>c.remove());$('main').querySelectorAll('.pp.sel').forEach(x=>x.classList.remove('sel'));
+  if(prev&&prev.dataset.re===b.dataset.re)return;
+  const [m,t,p]=b.dataset.re.split('|');b.classList.add('sel');
+  const c=document.createElement('div');c.className='confirma';c.dataset.re=b.dataset.re;
+  c.innerHTML=`<span>¿Reabrir el <b>paso ${esc(p)} de ${esc(b.dataset.tt)}</b> para <b>${esc(b.dataset.nom)}</b>? Podrá verlo o presentarlo de nuevo.</span><div><button type="button" class="btn-chico no-metal" data-si>Reabrir</button><button type="button" class="btn-chico neutro no-metal" data-no>Cancelar</button></div>`;
+  fila.appendChild(c);
+  c.querySelector('[data-no]').addEventListener('click',()=>{c.remove();b.classList.remove('sel')});
+  c.querySelector('[data-si]').addEventListener('click',async e=>{const s=e.currentTarget;s.disabled=true;s.textContent='Reabriendo…';await api('admin_reabrir',{matricula:m,tema:t,paso:+p});verMentor()});
+}
 // ---- biblioteca de guías (compra) ----
 const IMG='../images/';
 const GUIAS=[
@@ -586,7 +760,7 @@ function demoApi(a,d){
     if(a==='progreso'){if(d.fin)DST[d.paso]='completado';return r({ok:true,completado:d.fin})}
     if(a==='responder'){DST[d.paso]='completado';const c=[1,0,1];const b=d.respuestas.filter((x,i)=>x===c[i]).length;return r({ok:true,calificacion:Math.round(b/3*100)/10,buenas:b,total:3,aprobado:true,estado:'completado',correctas:c,detalle:[],minimo:7,intentos_restantes:1})}
     if(a==='repaso')return r({ok:true,whatsapp:'5218136462129'});
-    if(a==='admin_resumen')return r({ok:true,titulos:{'BAS-02':'Soportes y resistencias'},repasos:[{id:'R1',fecha:'2026-12-18 19:10',matricula:'ALUMNO01',nombre:'Alumno de prueba',tema:'BAS-02',paso:'3',comentario:'No entendí la parte de la fuerza de los niveles',estado:'Pendiente'}],alumnos:[{matricula:'ALUMNO01',nombre:'Alumno de prueba',modulo:'Básico',pasos:[{tema:'BAS-02',paso:1,estado:'completado'},{tema:'BAS-02',paso:2,estado:'completado',calificacion:8},{tema:'BAS-02',paso:3,estado:'en_curso'}]}]});
+    if(a==='admin_resumen')return r({ok:true,titulos:{'BAS-01':'Introducción a los mercados','BAS-02':'Soportes y resistencias','BAS-03':'Método Wyckoff'},repasos:[{id:'R1',fecha:'2026-12-18 19:10',matricula:'ALUMNO01',nombre:'Alumno de prueba',tema:'BAS-02',paso:'3',comentario:'No entendí la parte de la fuerza de los niveles',estado:'Pendiente'},{id:'R2',fecha:'2026-12-17 10:24',matricula:'ALUMNO02',nombre:'Alumna de prueba',tema:'BAS-01',paso:'4',comentario:'',estado:'Atendido'}],alumnos:[{matricula:'ALUMNO01',nombre:'Alumno de prueba',modulo:'Básico',pasos:[1,2,3,4,5,6,7].map(n=>({tema:'BAS-01',paso:n,estado:'completado',calificacion:n==2?10:n==4?9:n==6?8:null})).concat([{tema:'BAS-02',paso:1,estado:'completado'},{tema:'BAS-02',paso:2,estado:'completado',calificacion:8},{tema:'BAS-02',paso:3,estado:'en_curso'}])},{matricula:'ALUMNO02',nombre:'Alumna de prueba',modulo:'Básico',pasos:[{tema:'BAS-01',paso:1,estado:'completado'},{tema:'BAS-01',paso:2,estado:'completado',calificacion:7.5},{tema:'BAS-01',paso:3,estado:'completado'},{tema:'BAS-01',paso:4,estado:'agotado',calificacion:5}]}]});
     r({ok:true});
   },250));
 }
