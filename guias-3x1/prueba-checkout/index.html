@@ -272,7 +272,7 @@ h1 span{color:var(--oro)}
     var p=document.getElementById('pago'); p.hidden=false; clip.setAttribute('aria-expanded','true');
     p.scrollIntoView({behavior:'smooth',block:'start'}); setTimeout(function(){ document.getElementById('pNom').focus({preventScroll:true}); },450); });
   // ---- Pago con tarjeta dentro de la página (Checkout Transparente de Clip) ----
-  var API_PAGOS = ''; // URL de la aplicación web de "ALEMA Pagos" (Apps Script)
+  var API_PAGOS = 'https://script.google.com/macros/s/AKfycbxEuJj0uT8av0Kzv0OUS2HIqgUv1pZS2GFkqv4rBgNkStFilyiFSfSovdybKzTkXfHF/exec'; // URL de la aplicación web de "ALEMA Pagos" (Apps Script)
   var CLIP_KEY = 'test_54be7557-a119-4c6f-ab10-4386ccb07445'; // API Key pública de Clip (pruebas)
   var PRODUCTO = 'guias3x1';
   var $=function(i){return document.getElementById(i)};
