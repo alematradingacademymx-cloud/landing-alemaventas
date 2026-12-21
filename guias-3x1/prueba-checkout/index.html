@@ -120,8 +120,9 @@ h1 span{color:var(--oro)}
 .mal-ic{background:rgba(255,77,87,.14);color:var(--rojo)}
 @media (prefers-reduced-motion:reduce){.pago{animation:none}.giro{animation-duration:2.5s}}
 
+.tarjeta #checkout{min-height:150px;background:#fff;border-radius:12px;overflow:hidden;box-shadow:inset 0 0 0 1px rgba(0,0,0,.06)}
 .m3ds{position:fixed;inset:0;z-index:80;display:grid;place-items:center;background:rgba(3,6,12,.85);padding:10px}
-.m3ds-caja{width:min(100%,520px);height:min(92vh,760px);background:#fff;border-radius:16px;overflow:hidden;position:relative;display:flex;flex-direction:column}
+.m3ds-caja{width:min(100%,900px);height:min(94vh,900px);background:#fff;border-radius:16px;overflow:hidden;position:relative;display:flex;flex-direction:column}
 .m3ds-cab{display:flex;justify-content:space-between;align-items:center;padding:10px 14px;background:#0D1422;color:#F3F5F9;font-size:14px;font-weight:700}
 .m3ds-cab button{background:none;border:1px solid rgba(255,255,255,.2);color:#F3F5F9;border-radius:10px;padding:6px 10px;font:600 13px Lexend,sans-serif;cursor:pointer}
 .m3ds iframe{flex:1;width:100%;border:0}
@@ -164,7 +165,7 @@ h1 span{color:var(--oro)}
       <label>WhatsApp<input id="pTel" inputmode="tel" autocomplete="tel" placeholder="10 dígitos"></label>
       <div class="tarjeta">
         <div class="t-cab"><span>Datos de la tarjeta</span></div>
-        <div id="checkout" style="min-height:150px"></div>
+        <div id="checkout"></div>
         <p class="t-nota"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Este recuadro lo pone Clip de forma segura: ALEMA nunca ve ni guarda los datos de tu tarjeta.</p>
       </div>
       <p class="pmsg" id="pMsg" role="alert"></p>
@@ -292,12 +293,18 @@ h1 span{color:var(--oro)}
     estado('<div class="paso-pago"><div class="ok-ic mal-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M7 7l10 10M17 7 7 17"/></svg></div><h3>Tu pago no se completó</h3><p>'+limpio(msg)+'</p><button class="btn btn-clip" type="button" id="pOtra">Intentar de nuevo</button></div>');
     $('pOtra').addEventListener('click',volver);
   }
-  function resultado(r,correo){
-    if(!r||!r.ok) return rechazado((r&&r.error)||'No pudimos procesar el pago. Intenta de nuevo o escríbenos por WhatsApp.');
+  function resultado(r,correo,yaVerificado){
+    if(!r||!r.ok) return rechazado(((r&&r.error)||'No pudimos procesar el pago. Intenta de nuevo o escríbenos por WhatsApp.')+(r&&r.detalle?' ['+r.detalle+']':''));
     if(r.estado==='aprobado') return aprobado(r,correo);
+    if(r.estado==='3ds'&&yaVerificado) return sigueVerificando(r,correo);
     if(r.estado==='3ds') return abrir3ds(r,correo);
     if(r.estado==='pendiente') return estado('<div class="paso-pago"><h3>Pago en revisión</h3><p>'+limpio(r.mensaje)+'</p></div>');
     rechazado(r.mensaje);
+  }
+  function sigueVerificando(r,correo){
+    estado('<div class="paso-pago"><h3>Falta la confirmación de tu banco</h3><p>Todavía no recibimos la respuesta de tu banco. Si ya confirmaste, revisa de nuevo en unos segundos.</p><button class="btn btn-clip" type="button" id="pRev">Revisar de nuevo</button><button class="btn btn-linea" type="button" id="pAbr">Abrir la verificación otra vez</button></div>');
+    $('pRev').addEventListener('click',async function(){ estado(GIRO('Confirmando tu pago','Estamos revisando la respuesta de tu banco…')); try{ resultado(await llamar({accion:'consultar',orden:r.orden,pago_id:r.pago_id}),correo,true); }catch(e){ sigueVerificando(r,correo); } });
+    $('pAbr').addEventListener('click',function(){ abrir3ds(r,correo); });
   }
   async function llamar(datos){ var res=await fetch(API_PAGOS,{method:'POST',body:JSON.stringify(datos)}); return res.json(); }
   function abrir3ds(r,correo){
@@ -309,8 +316,10 @@ h1 span{color:var(--oro)}
     var listo=false;
     async function terminar(){ if(listo) return; listo=true; window.removeEventListener('message',oir); m.remove();
       estado(GIRO('Confirmando tu pago','Estamos revisando la respuesta de tu banco…'));
-      try{ resultado(await llamar({accion:'consultar',orden:r.orden,pago_id:r.pago_id}),correo); }catch(e){ rechazado('No pudimos confirmar tu pago. Revisa tu correo en unos minutos o escríbenos por WhatsApp.'); } }
-    function oir(ev){ if(origen && ev.origin!==origen) return; terminar(); }
+      try{ resultado(await llamar({accion:'consultar',orden:r.orden,pago_id:r.pago_id}),correo,true); }catch(e){ sigueVerificando(r,correo); } }
+    // Solo cuenta el aviso del banco que trae el ID del pago (la página del banco manda otros mensajes al cargar).
+    function oir(ev){ if(origen && ev.origin!==origen) return; var d=ev.data; if(typeof d==='string'){ try{ d=JSON.parse(d) }catch(_){ } }
+      var id=d&&typeof d==='object'?(d.paymentId||d.payment_id||d.id):(typeof d==='string'?d:''); if(!id||String(id).indexOf(r.pago_id)<0&&String(id).length<20) return; terminar(); }
     window.addEventListener('message',oir);
     m.querySelector('button').addEventListener('click',terminar);
   }
