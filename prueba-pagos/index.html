@@ -185,11 +185,21 @@ h1 em,.contador b{background:none;-webkit-background-clip:initial;background-cli
 .pg-3ds iframe{flex:1;width:100%;border:0}
 @media (prefers-reduced-motion:reduce){.pg-giro{animation-duration:2.5s}.pg-btn{transition:none}}
 </style>
-
+<style>
+/* Programa: regalo y botones por modalidad */
+.prog-regalo{display:flex;gap:9px;align-items:flex-start;margin:0;padding:10px 12px;border-radius:12px;background:rgb(43 212 154 / .08);border:1px solid rgb(43 212 154 / .28);font-size:.88rem;line-height:1.45;color:var(--tinta)}
+.prog-regalo .ic{flex:none;width:18px;height:18px;color:var(--verde,#2BD49A);margin-top:1px}
+.prog-regalo b{color:var(--verde,#2BD49A)}
+.temario-opcion .prog-regalo{grid-column:1/-1;margin-top:8px!important}
+.prog-opcion{display:flex;flex-direction:column}
+.prog-pagar{margin-top:auto;padding-top:12px;padding-bottom:12px}
+.prog-opcion ul,.prog-opcion>p{margin-bottom:14px}
+.prog-pagar-mini{grid-column:1/-1;justify-self:start;margin-top:6px;padding:8px 14px;font-size:.84rem}
+</style>
 <script src="https://sdk.clip.mx/js/clip-sdk.js"></script>
 </head>
 <body>
-<div style="position:sticky;top:0;z-index:9998;background:#FEA621;color:#1A1203;text-align:center;font:600 13px Lexend,sans-serif;padding:7px 10px">Página de prueba · pago con tarjeta en guías, Starter Kit, Suscripción, Programa y Prop Firm · cobros reales (agrega ?prueba1 para cobrar $1)</div>
+<div style="position:sticky;top:0;z-index:9998;background:#FEA621;color:#1A1203;text-align:center;font:600 13px Lexend,sans-serif;padding:7px 10px">Página de prueba · pago con tarjeta en guías, Starter Kit, Suscripción, Programa (mensual y anual) y Prop Firm · cobros reales (agrega ?prueba1 para cobrar $1)</div>
 
     <div class="fondo-luces" aria-hidden="true"></div>
     <div class="fondo-rejilla" aria-hidden="true"></div>
@@ -273,6 +283,7 @@ h1 em,.contador b{background:none;-webkit-background-clip:initial;background-cli
                     <div class="prog-intro">
                         <span class="prog-tag">Aprende Trading desde 0</span>
                         <p>Clases en vivo 1 a 1 desde <b>$1,890 al mes</b> — somos la academia con los mejores precios del mercado actual para clases personalizadas en vivo con un mentor.</p>
+                        <p class="prog-regalo"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13"/><path d="M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7"/><path d="M7.5 8a2.5 2.5 0 0 1 0-5C11 3 12 8 12 8s1-5 4.5-5a2.5 2.5 0 0 1 0 5"/></svg><span><b>De regalo:</b> la Guía Tomo 1 · Fundamentos del Análisis Técnico, en cualquier modalidad de pago.</span></p>
                     </div>
                     <div class="prog-opciones">
                         <div class="vidrio brilla prog-opcion destacada">
@@ -280,6 +291,7 @@ h1 em,.contador b{background:none;-webkit-background-clip:initial;background-cli
                             <h4>Pago único anual</h4>
                             <div class="precio"><b>$9,200 MXN</b><small>un solo pago</small></div>
                             <p>Un año completo en un solo pago. Ahorras $2,140 contra el precio total de $11,340.</p>
+                            <a href="#" class="btn btn-oro btn-ancho prog-pagar" onclick="abrirModalLead('Interes_Programa_Anual', 'Programa Académico · Pago único anual'); return false;">Pagar anualidad · $9,200</a>
                         </div>
                         <div class="vidrio brilla prog-opcion">
                             <h4>Pago diferido</h4>
@@ -288,6 +300,7 @@ h1 em,.contador b{background:none;-webkit-background-clip:initial;background-cli
                                 <li>50% de anticipo: <b>$5,670</b></li>
                                 <li><b>$945 al mes</b> del mes 7 al 12</li>
                             </ul>
+                            <a href="#" class="btn btn-vidrio btn-ancho prog-pagar" onclick="abrirModalLead('Interes_Programa_Anticipo', 'Programa Académico · Pago diferido (anticipo 50%)'); return false;">Pagar anticipo · $5,670</a>
                         </div>
                     </div>
                 </div>
@@ -725,9 +738,10 @@ h1 em,.contador b{background:none;-webkit-background-clip:initial;background-cli
                         <div class="temario-opcion destacada"><span class="prog-gancho">Aprende Trading desde 0</span><b>Programa Académico <small style="color:var(--tenue);font-weight:500">(Formación Integral)</small></b><span class="costo">$1,890<small>al mes</small></span>
                             <p>Clases en vivo, uno a uno por Zoom, con un mentor individual (de 1 a 1.5 horas); evaluaciones con retroalimentación y constancias; materiales de apoyo; calculadoras, Trading Journal y comunidad.</p>
                             <p class="prog-lema">Clases en vivo 1 a 1 desde <b>$1,890 al mes</b> — somos la academia con los mejores precios del mercado actual para clases personalizadas en vivo con un mentor.</p>
+                            <p class="prog-regalo"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13"/><path d="M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7"/><path d="M7.5 8a2.5 2.5 0 0 1 0-5C11 3 12 8 12 8s1-5 4.5-5a2.5 2.5 0 0 1 0 5"/></svg><span><b>De regalo:</b> la Guía Tomo 1 · Fundamentos del Análisis Técnico, en cualquier modalidad de pago.</span></p>
                             <div class="prog-pagos">
-                                <div class="prog-pago"><div><b>Pago único anual</b><p>Un solo pago por un año. Ahorras $2,140 contra el precio total de $11,340.</p></div><span class="costo">$9,200<small>un solo pago</small></span></div>
-                                <div class="prog-pago"><div><b>Pago diferido</b><p>50% de anticipo ($5,670) y $945 al mes del mes 7 al 12.</p></div><span class="costo">$11,340<small>en total</small></span></div>
+                                <div class="prog-pago"><div><b>Pago único anual</b><p>Un solo pago por un año. Ahorras $2,140 contra el precio total de $11,340.</p></div><span class="costo">$9,200<small>un solo pago</small></span><a href="#" class="btn btn-oro prog-pagar-mini" onclick="cerrarTemario(); abrirModalLead('Interes_Programa_Anual', 'Programa Académico · Pago único anual'); return false;">Pagar anualidad</a></div>
+                                <div class="prog-pago"><div><b>Pago diferido</b><p>50% de anticipo ($5,670) y $945 al mes del mes 7 al 12.</p></div><span class="costo">$11,340<small>en total</small></span><a href="#" class="btn btn-vidrio prog-pagar-mini" onclick="cerrarTemario(); abrirModalLead('Interes_Programa_Anticipo', 'Programa Académico · Pago diferido (anticipo 50%)'); return false;">Pagar anticipo $5,670</a></div>
                             </div></div>
                         <div class="temario-opcion"><b>Materiales de apoyo</b><span class="costo gratis">Gratis</span><p>Material de apoyo sin costo.</p></div>
                         <div class="temario-opcion"><b>Guías</b><span class="costo">Precio fijo<small>compra voluntaria</small></span><p>Las siete guías de la biblioteca (ver más abajo).</p></div>
@@ -1141,9 +1155,19 @@ h1 em,.contador b{background:none;-webkit-background-clip:initial;background-cli
             "Interes_Guia_Tomo1": "tomo1", "Interes_Guia_Tomo2": "tomo2", "Interes_Guia_Tomo3": "tomo3",
             "Interes_Guia_Tomo4": "tomo4", "Interes_Guia_Tomo5": "tomo5", "Interes_Guia_Tomo6": "tomo6",
             "Interes_Guia_Elite": "elite", "Interes_Guia_Starter": "starter",
-            "Interes_Suscripcion": "suscripcion", "Interes_Programa": "programa", "Interes_PropFirm": "propfirm"
+            "Interes_Suscripcion": "suscripcion", "Interes_Programa": "programa", "Interes_PropFirm": "propfirm",
+            "Interes_Programa_Anual": "programa_anual", "Interes_Programa_Anticipo": "programa_anticipo"
         };
-        var MENSUAL = { "Interes_Suscripcion": 1, "Interes_Programa": 1, "Interes_PropFirm": 1 };
+        // Servicios (se dan de alta a mano) y lo que se agrega junto al precio.
+        var SERVICIO = { "Interes_Suscripcion": " · 1 mes", "Interes_PropFirm": " · 1 mes", "Interes_Programa": " · 1 mes",
+            "Interes_Programa_Anual": " · 12 meses", "Interes_Programa_Anticipo": " · anticipo 50%" };
+        // Servicios que incluyen guía de regalo (piden Gmail para poder abrirla).
+        var CON_REGALO = { "Interes_Programa": 1, "Interes_Programa_Anual": 1, "Interes_Programa_Anticipo": 1 };
+        // Modalidades anuales del Programa: precio, título y mensaje de transferencia.
+        PRECIOS_MXN["Interes_Programa_Anual"] = 9200; PRECIOS_MXN["Interes_Programa_Anticipo"] = 5670;
+        MENSAJES_WHATSAPP["Interes_Programa_Anual"] = "¡Hola! 👋 Quiero inscribirme al Programa Académico de ALEMA con el pago único anual ($9,200 MXN) por transferencia.";
+        MENSAJES_WHATSAPP["Interes_Programa_Anticipo"] = "¡Hola! 👋 Quiero inscribirme al Programa Académico de ALEMA con pago diferido: anticipo de $5,670 MXN por transferencia.";
+        var AYUDA_REGALO = 'Usa un correo de Gmail (cuenta de Google): ahí te llega tu confirmación y te compartimos tu guía de regalo.';
         var AYUDA_GMAIL = 'Usa un correo de Gmail (cuenta de Google): ahí te compartimos tus guías para que las abras al instante.';
         var PRUEBA1 = new URLSearchParams(location.search).has('prueba1'); // ?prueba1: cobra $1 (para probar)
         var $ = function (i) { return document.getElementById(i); };
@@ -1166,12 +1190,13 @@ h1 em,.contador b{background:none;-webkit-background-clip:initial;background-cli
         function abrir(tipo, nombre) {
             actual = { tipo: tipo, nombre: nombre, producto: PRUEBA1 ? 'prueba1' : EN_PAGINA[tipo] };
             $('pg-prod').textContent = PRUEBA1 ? 'Cobro de prueba · ' + nombre : nombre;
-            $('pg-precio').textContent = '$' + fmt(precio()) + ' MXN' + (MENSUAL[tipo] && !PRUEBA1 ? ' · 1 mes' : '');
-            actual.servicio = !!MENSUAL[tipo];
-            $('pg-mail-lbl').firstChild.nodeValue = actual.servicio ? 'Correo' : 'Correo de Gmail';
-            $('pg-mail').placeholder = actual.servicio ? 'tucorreo@ejemplo.com' : 'tucorreo@gmail.com';
+            $('pg-precio').textContent = '$' + fmt(precio()) + ' MXN' + (SERVICIO[tipo] && !PRUEBA1 ? SERVICIO[tipo] : '');
+            actual.servicio = !!SERVICIO[tipo];
+            actual.gmail = !actual.servicio || !!CON_REGALO[tipo];
+            $('pg-mail-lbl').firstChild.nodeValue = actual.gmail ? 'Correo de Gmail' : 'Correo';
+            $('pg-mail').placeholder = actual.gmail ? 'tucorreo@gmail.com' : 'tucorreo@ejemplo.com';
             var ay = $('pg-mail-ayuda'); ay.classList.remove('aviso');
-            ay.textContent = actual.servicio ? 'Ahí te llega la confirmación de tu pago.' : AYUDA_GMAIL;
+            ay.textContent = !actual.gmail ? 'Ahí te llega la confirmación de tu pago.' : (actual.servicio ? AYUDA_REGALO : AYUDA_GMAIL);
             $('pg-transf').href = urlWhatsApp(MENSAJES_WHATSAPP[tipo]);
             $('pg-msg').textContent = '';
             formulario();
@@ -1196,18 +1221,20 @@ h1 em,.contador b{background:none;-webkit-background-clip:initial;background-cli
 
         // Aviso suave si el correo no es de Gmail
         $('pg-mail').addEventListener('input', function () {
-            if (actual && actual.servicio) return;
+            if (actual && !actual.gmail) return;
             var v = this.value.trim().toLowerCase(), a = $('pg-mail-ayuda'), dom = v.split('@')[1] || '';
             var otro = dom.indexOf('.') > 0 && !/^(gmail|googlemail)\.com$/.test(dom);
             a.classList.toggle('aviso', otro);
             a.textContent = otro ? 'Este correo no es de Gmail. Las guías se abren con una cuenta de Google: si este correo no tiene una, mejor usa tu Gmail.'
-                                 : AYUDA_GMAIL;
+                                 : (actual && actual.servicio ? AYUDA_REGALO : AYUDA_GMAIL);
         });
 
         function aprobado(r, correo) {
             if (r.servicio) {
+                var reg = ((r.entrega && r.entrega.guias) || []).map(function (g) { return '<a href="' + limpio(g.url) + '" target="_blank" rel="noopener">' + LIBRO + '<span>Tu regalo · ' + limpio(g.titulo) + '</span></a>'; }).join('');
                 if (!PRUEBA1) rastrear('track', 'Purchase', { content_name: actual.nombre, value: Number(r.monto) || precio(), currency: 'MXN' });
-                estado('<div class="pg-est">' + OK + '<h3>¡Pago aprobado!</h3><p>Te enviamos la confirmación a <b>' + limpio(correo) + '</b>. En breve te contactamos por WhatsApp para darte tu acceso.</p>'
+                estado('<div class="pg-est">' + OK + '<h3>¡Pago aprobado!</h3><p>Te enviamos la confirmación a <b>' + limpio(correo) + '</b>. En breve te contactamos por WhatsApp para darte tu acceso.' + (reg ? ' Mientras, ya puedes abrir tu guía de regalo con esa cuenta de Google:' : '') + '</p>'
+                    + (reg ? '<div class="pg-guias">' + reg + '</div>' : '')
                     + '<div class="pg-rec"><div><span>Producto</span><b>' + limpio(r.producto) + '</b></div><div><span>Total</span><b>$' + fmt(r.monto) + ' MXN</b></div>' + (r.tarjeta ? '<div><span>Tarjeta</span><b>•••• ' + limpio(r.tarjeta) + '</b></div>' : '') + '<div><span>Folio</span><b>' + limpio(r.orden) + '</b></div></div>'
                     + '<a class="pg-btn" href="' + urlWhatsApp('¡Hola! Ya pagué ' + actual.nombre + ' (folio ' + limpio(r.orden) + '). Quiero mi acceso.') + '" target="_blank" rel="noopener">Escribir por WhatsApp para mi acceso</a></div>');
                 return;
