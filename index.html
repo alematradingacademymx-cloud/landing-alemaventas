@@ -155,6 +155,64 @@ h1 em,.contador b{background:none;-webkit-background-clip:initial;background-cli
 @media (max-width:900px){.portada-hero{grid-template-columns:1fr;gap:28px}.hero-vista{transform:none}}
 @media (prefers-reduced-motion:reduce){.hero-vista{transition:none;transform:none}}
 </style>
+<style>
+/* ===== ALEMA Pagos: pago con tarjeta dentro de la página (Clip) ===== */
+.pg-ov{position:fixed;inset:0;z-index:10000;display:none;align-items:flex-start;justify-content:center;padding:24px 14px;overflow-y:auto;background:rgb(4 7 14 / .84)}
+.pg-ov.activo{display:flex}
+.pg-caja{width:100%;max-width:440px;margin:auto;padding:26px 22px 22px;border-radius:22px;position:relative;background:#0D1422;border:1px solid var(--borde,rgba(255,255,255,.1));box-shadow:0 24px 60px -20px rgb(0 0 0 / .7);color:var(--tinta,#E9EDF4);font-family:Lexend,sans-serif}
+.pg-x{position:absolute;top:12px;right:12px;width:34px;height:34px;border-radius:50%;border:1px solid var(--borde,rgba(255,255,255,.12));background:rgb(255 255 255 / .05);color:var(--tenue,#98A2B3);font-size:20px;line-height:1;cursor:pointer}
+.pg-x:hover{color:var(--tinta,#fff)}
+.pg-cab{font-size:1.15rem;font-weight:700;margin:0 0 2px;padding-right:36px}
+.pg-sub{font-size:.85rem;color:var(--tenue,#98A2B3);margin:0 0 14px}
+.pg-res{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 14px;border-radius:14px;background:rgb(254 166 33 / .08);border:1px solid rgb(254 166 33 / .25);margin-bottom:16px}
+.pg-res span{font-size:.9rem;font-weight:600;line-height:1.35}.pg-res b{font-size:1.05rem;color:var(--ambar,#FEA621);white-space:nowrap}
+.pg-caja label{display:block;font-size:.82rem;font-weight:600;color:var(--tenue,#98A2B3);margin-bottom:10px}
+.pg-caja input{display:block;width:100%;margin-top:5px;padding:12px 13px;border-radius:12px;border:1px solid var(--borde,rgba(255,255,255,.14));background:rgb(255 255 255 / .04);color:var(--tinta,#fff);font:500 15px Lexend,sans-serif;outline:none}
+.pg-caja input:focus{border-color:var(--ambar,#FEA621);box-shadow:0 0 0 3px rgb(254 166 33 / .18)}
+.pg-caja input.err{border-color:#FF5A64}
+.pg-ayuda{display:block;font-size:.74rem;font-weight:400;line-height:1.4;color:var(--tenue,#98A2B3);margin-top:5px}
+.pg-ayuda.aviso{color:#FFC15E}
+.pg-tarj{margin-top:4px}
+.pg-tarj>span{display:block;font-size:.82rem;font-weight:600;color:var(--tenue,#98A2B3);margin-bottom:6px}
+#pg-checkout{min-height:150px;background:#fff;border-radius:12px;overflow:hidden}
+.pg-nota{display:flex;gap:7px;align-items:flex-start;margin:10px 0 0;font-size:.74rem;line-height:1.45;color:var(--tenue,#98A2B3)}
+.pg-nota svg{flex:none;width:14px;height:14px;margin-top:1px;color:#25D366}
+.pg-msg{min-height:20px;font-size:.84rem;color:#FF8A90;margin:8px 0 0}
+.pg-btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;margin-top:10px;padding:14px 18px;border:0;border-radius:14px;background:linear-gradient(180deg,#FFBE4D,var(--ambar,#FEA621));color:#2B1C02;font:700 1rem Lexend,sans-serif;cursor:pointer;text-decoration:none;transition:transform .15s}
+.pg-btn:hover{transform:translateY(-2px)}.pg-btn:disabled{opacity:.6;cursor:wait;transform:none}
+.pg-lin{display:block;text-align:center;margin-top:12px;font-size:.85rem;color:var(--tenue,#98A2B3);text-decoration:underline;text-underline-offset:3px;background:none;border:0;width:100%;font-family:Lexend,sans-serif;cursor:pointer}
+.pg-lin:hover{color:var(--tinta,#fff)}
+.pg-est{text-align:center;padding:14px 4px 4px}
+.pg-est h3{font-size:1.2rem;font-weight:700;margin:0}.pg-est p{font-size:.9rem;color:var(--tenue,#98A2B3);margin:6px 0 0;line-height:1.5}
+.pg-giro{width:50px;height:50px;margin:6px auto 14px;border-radius:50%;border:4px solid rgb(254 166 33 / .2);border-top-color:var(--ambar,#FEA621);animation:pggira .9s linear infinite}
+@keyframes pggira{to{transform:rotate(360deg)}}
+.pg-ok{width:60px;height:60px;margin:0 auto 12px;border-radius:50%;display:grid;place-items:center;background:rgb(37 211 102 / .15);color:#25D366}
+.pg-ok svg{width:32px;height:32px}.pg-ok.mal{background:rgb(255 77 87 / .14);color:#FF5A64}
+.pg-rec{margin:14px 0 4px;padding:11px 13px;border-radius:13px;background:rgb(255 255 255 / .04);border:1px solid var(--borde,rgba(255,255,255,.1));font-size:.84rem;text-align:left;display:grid;gap:5px}
+.pg-rec div{display:flex;justify-content:space-between;gap:10px}.pg-rec span{color:var(--tenue,#98A2B3)}
+.pg-guias{display:grid;gap:8px;margin-top:12px}
+.pg-guias a{display:flex;align-items:center;gap:10px;padding:11px 13px;border-radius:12px;background:rgb(254 166 33 / .1);border:1px solid rgb(254 166 33 / .3);color:var(--tinta,#fff);text-decoration:none;font-size:.86rem;font-weight:600;text-align:left}
+.pg-guias a:hover{background:rgb(254 166 33 / .18)}
+.pg-guias svg{flex:none;width:18px;height:18px;color:var(--ambar,#FEA621)}
+.pg-3ds{position:fixed;inset:0;z-index:10001;display:grid;place-items:center;background:rgba(3,6,12,.88);padding:10px}
+.pg-3ds-caja{width:min(100%,900px);height:min(94vh,900px);background:#fff;border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
+.pg-3ds-cab{display:flex;justify-content:space-between;align-items:center;padding:10px 14px;background:#0D1422;color:#F3F5F9;font:700 14px Lexend,sans-serif}
+.pg-3ds-cab button{background:none;border:1px solid rgba(255,255,255,.2);color:#F3F5F9;border-radius:10px;padding:6px 10px;font:600 13px Lexend,sans-serif;cursor:pointer}
+.pg-3ds iframe{flex:1;width:100%;border:0}
+@media (prefers-reduced-motion:reduce){.pg-giro{animation-duration:2.5s}.pg-btn{transition:none}}
+</style>
+<style>
+/* Programa: regalo y botones por modalidad */
+.prog-regalo{display:flex;gap:9px;align-items:flex-start;margin:0;padding:10px 12px;border-radius:12px;background:rgb(43 212 154 / .08);border:1px solid rgb(43 212 154 / .28);font-size:.88rem;line-height:1.45;color:var(--tinta)}
+.prog-regalo .ic{flex:none;width:18px;height:18px;color:var(--verde,#2BD49A);margin-top:1px}
+.prog-regalo b{color:var(--verde,#2BD49A)}
+.temario-opcion .prog-regalo{grid-column:1/-1;margin-top:8px!important}
+.prog-opcion{display:flex;flex-direction:column}
+.prog-pagar{margin-top:auto;padding-top:12px;padding-bottom:12px}
+.prog-opcion ul,.prog-opcion>p{margin-bottom:14px}
+.prog-pagar-mini{grid-column:1/-1;justify-self:start;margin-top:6px;padding:8px 14px;font-size:.84rem}
+</style>
+<script src="https://sdk.clip.mx/js/clip-sdk.js"></script>
 </head>
 <body>
 
@@ -240,6 +298,7 @@ h1 em,.contador b{background:none;-webkit-background-clip:initial;background-cli
                     <div class="prog-intro">
                         <span class="prog-tag">Aprende Trading desde 0</span>
                         <p>Clases en vivo 1 a 1 desde <b>$1,890 al mes</b> — somos la academia con los mejores precios del mercado actual para clases personalizadas en vivo con un mentor.</p>
+                        <p class="prog-regalo"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13"/><path d="M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7"/><path d="M7.5 8a2.5 2.5 0 0 1 0-5C11 3 12 8 12 8s1-5 4.5-5a2.5 2.5 0 0 1 0 5"/></svg><span><b>De regalo:</b> la Guía Tomo 1 · Fundamentos del Análisis Técnico, en cualquier modalidad de pago.</span></p>
                     </div>
                     <div class="prog-opciones">
                         <div class="vidrio brilla prog-opcion destacada">
@@ -247,6 +306,7 @@ h1 em,.contador b{background:none;-webkit-background-clip:initial;background-cli
                             <h4>Pago único anual</h4>
                             <div class="precio"><b>$9,200 MXN</b><small>un solo pago</small></div>
                             <p>Un año completo en un solo pago. Ahorras $2,140 contra el precio total de $11,340.</p>
+                            <a href="#" class="btn btn-oro btn-ancho prog-pagar" onclick="abrirModalLead('Interes_Programa_Anual', 'Programa Académico · Pago único anual'); return false;">Pagar anualidad · $9,200</a>
                         </div>
                         <div class="vidrio brilla prog-opcion">
                             <h4>Pago diferido</h4>
@@ -255,13 +315,14 @@ h1 em,.contador b{background:none;-webkit-background-clip:initial;background-cli
                                 <li>50% de anticipo: <b>$5,670</b></li>
                                 <li><b>$945 al mes</b> del mes 7 al 12</li>
                             </ul>
+                            <a href="#" class="btn btn-vidrio btn-ancho prog-pagar" onclick="abrirModalLead('Interes_Programa_Anticipo', 'Programa Académico · Pago diferido (anticipo 50%)'); return false;">Pagar anticipo · $5,670</a>
                         </div>
                     </div>
                 </div>
                 <div class="barra-precio">
                     <div><span class="eti">Inversión del programa</span><div class="precio"><b>$1,890 MXN</b><small>/ mes</small></div></div>
                     <div class="acciones">
-                        <a href="#" class="btn btn-oro" onclick="abrirModalLead('Interes_Programa', 'Programa Académico Especializado'); return false;"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18"/><path d="M5 21V10"/><path d="M19 21V10"/><path d="M9 21V10"/><path d="M15 21V10"/><path d="m2 10 10-6 10 6"/></svg>Información de Pago</a>
+                        <a href="#" class="btn btn-oro" onclick="abrirModalLead('Interes_Programa', 'Programa Académico Especializado'); return false;"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18"/><path d="M5 21V10"/><path d="M19 21V10"/><path d="M9 21V10"/><path d="M15 21V10"/><path d="m2 10 10-6 10 6"/></svg>Pagar suscripción</a>
                         <button type="button" class="btn btn-vidrio" onclick="abrirTemario()"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6"/><path d="M9 17h6"/></svg>Ver temario y costos</button>
                         <button type="button" class="btn btn-vidrio" onclick="abrirWhatsAppConsulta('Informes')"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>Más Información</button>
                     </div>
@@ -692,9 +753,10 @@ h1 em,.contador b{background:none;-webkit-background-clip:initial;background-cli
                         <div class="temario-opcion destacada"><span class="prog-gancho">Aprende Trading desde 0</span><b>Programa Académico <small style="color:var(--tenue);font-weight:500">(Formación Integral)</small></b><span class="costo">$1,890<small>al mes</small></span>
                             <p>Clases en vivo, uno a uno por Zoom, con un mentor individual (de 1 a 1.5 horas); evaluaciones con retroalimentación y constancias; materiales de apoyo; calculadoras, Trading Journal y comunidad.</p>
                             <p class="prog-lema">Clases en vivo 1 a 1 desde <b>$1,890 al mes</b> — somos la academia con los mejores precios del mercado actual para clases personalizadas en vivo con un mentor.</p>
+                            <p class="prog-regalo"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13"/><path d="M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7"/><path d="M7.5 8a2.5 2.5 0 0 1 0-5C11 3 12 8 12 8s1-5 4.5-5a2.5 2.5 0 0 1 0 5"/></svg><span><b>De regalo:</b> la Guía Tomo 1 · Fundamentos del Análisis Técnico, en cualquier modalidad de pago.</span></p>
                             <div class="prog-pagos">
-                                <div class="prog-pago"><div><b>Pago único anual</b><p>Un solo pago por un año. Ahorras $2,140 contra el precio total de $11,340.</p></div><span class="costo">$9,200<small>un solo pago</small></span></div>
-                                <div class="prog-pago"><div><b>Pago diferido</b><p>50% de anticipo ($5,670) y $945 al mes del mes 7 al 12.</p></div><span class="costo">$11,340<small>en total</small></span></div>
+                                <div class="prog-pago"><div><b>Pago único anual</b><p>Un solo pago por un año. Ahorras $2,140 contra el precio total de $11,340.</p></div><span class="costo">$9,200<small>un solo pago</small></span><a href="#" class="btn btn-oro prog-pagar-mini" onclick="cerrarTemario(); abrirModalLead('Interes_Programa_Anual', 'Programa Académico · Pago único anual'); return false;">Pagar anualidad</a></div>
+                                <div class="prog-pago"><div><b>Pago diferido</b><p>50% de anticipo ($5,670) y $945 al mes del mes 7 al 12.</p></div><span class="costo">$11,340<small>en total</small></span><a href="#" class="btn btn-vidrio prog-pagar-mini" onclick="cerrarTemario(); abrirModalLead('Interes_Programa_Anticipo', 'Programa Académico · Pago diferido (anticipo 50%)'); return false;">Pagar anticipo $5,670</a></div>
                             </div></div>
                         <div class="temario-opcion"><b>Materiales de apoyo</b><span class="costo gratis">Gratis</span><p>Material de apoyo sin costo.</p></div>
                         <div class="temario-opcion"><b>Guías</b><span class="costo">Precio fijo<small>compra voluntaria</small></span><p>Las siete guías de la biblioteca (ver más abajo).</p></div>
@@ -771,7 +833,7 @@ h1 em,.contador b{background:none;-webkit-background-clip:initial;background-cli
                 </section>
             </div>
             <div class="temario-pie">
-                <a href="#" class="btn btn-oro" onclick="cerrarTemario(); abrirModalLead('Interes_Programa', 'Programa Académico Especializado'); return false;"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18"/><path d="M5 21V10"/><path d="M19 21V10"/><path d="M9 21V10"/><path d="M15 21V10"/><path d="m2 10 10-6 10 6"/></svg>Información de Pago</a>
+                <a href="#" class="btn btn-oro" onclick="cerrarTemario(); abrirModalLead('Interes_Programa', 'Programa Académico Especializado'); return false;"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18"/><path d="M5 21V10"/><path d="M19 21V10"/><path d="M9 21V10"/><path d="M15 21V10"/><path d="m2 10 10-6 10 6"/></svg>Pagar suscripción</a>
                 <button type="button" class="btn btn-vidrio" onclick="abrirWhatsAppConsulta('Informes')"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg>Preguntar por WhatsApp</button>
             </div>
         </div>
@@ -1072,6 +1134,197 @@ h1 em,.contador b{background:none;-webkit-background-clip:initial;background-cli
     v.addEventListener("ended", () => { v.controls = false; v.load(); b.hidden = false; });
 })();
 </script>
+    <!-- PAGO CON TARJETA DENTRO DE LA PÁGINA (Clip) -->
+    <div class="pg-ov" id="pg-ov">
+        <div class="pg-caja" role="dialog" aria-modal="true" aria-labelledby="pg-cab">
+            <button type="button" class="pg-x" id="pg-x" aria-label="Cerrar">&times;</button>
+            <p class="pg-cab" id="pg-cab">Pago con tarjeta</p>
+            <p class="pg-sub">Débito o crédito · procesado por Clip · sin salir de esta página</p>
+            <div class="pg-res"><span id="pg-prod"></span><b id="pg-precio"></b></div>
+            <form id="pg-form" novalidate>
+                <label>Nombre completo<input id="pg-nom" autocomplete="name" placeholder="Como aparece en tu tarjeta"></label>
+                <label id="pg-mail-lbl">Correo de Gmail<input id="pg-mail" type="email" autocomplete="email" placeholder="tucorreo@gmail.com">
+                    <small class="pg-ayuda" id="pg-mail-ayuda">Usa un correo de Gmail (cuenta de Google): ahí te compartimos tus guías para que las abras al instante.</small></label>
+                <label>WhatsApp<input id="pg-tel" inputmode="tel" autocomplete="tel" placeholder="10 dígitos"></label>
+                <div class="pg-tarj">
+                    <span>Datos de la tarjeta</span>
+                    <div id="pg-checkout"></div>
+                    <p class="pg-nota"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Este recuadro lo pone Clip de forma segura: ALEMA nunca ve ni guarda los datos de tu tarjeta.</p>
+                </div>
+                <p class="pg-msg" id="pg-msg" role="alert"></p>
+                <button type="submit" class="pg-btn" id="pg-btn">Pagar</button>
+                <a href="#" class="pg-lin" id="pg-transf" target="_blank" rel="noopener">¿Prefieres transferencia? Escríbenos por WhatsApp</a>
+            </form>
+            <div id="pg-estado" hidden></div>
+        </div>
+    </div>
+    <script>
+    // ===== ALEMA Pagos: guías con pago con tarjeta dentro de la página (Checkout Transparente de Clip) =====
+    (function () {
+        var API_PAGOS = 'https://script.google.com/macros/s/AKfycbxEuJj0uT8av0Kzv0OUS2HIqgUv1pZS2GFkqv4rBgNkStFilyiFSfSovdybKzTkXfHF/exec';
+        var CLIP_KEY = 'c133e2c3-094d-4a6e-9226-6f2c56f89952'; // API Key pública de Clip (producción)
+        // Producto de la página -> producto del servidor (el precio real lo pone el servidor).
+        var EN_PAGINA = {
+            "Interes_Guias_Coleccion": "coleccion", "Interes_Guias_Combo_Velas": "combo", "Interes_Guia_Velas": "velas",
+            "Interes_Guias_Fundamentos": "fundamentos", "Interes_Guias_Avanzado": "avanzado",
+            "Interes_Guia_Tomo1": "tomo1", "Interes_Guia_Tomo2": "tomo2", "Interes_Guia_Tomo3": "tomo3",
+            "Interes_Guia_Tomo4": "tomo4", "Interes_Guia_Tomo5": "tomo5", "Interes_Guia_Tomo6": "tomo6",
+            "Interes_Guia_Elite": "elite", "Interes_Guia_Starter": "starter",
+            "Interes_Suscripcion": "suscripcion", "Interes_Programa": "programa", "Interes_PropFirm": "propfirm",
+            "Interes_Programa_Anual": "programa_anual", "Interes_Programa_Anticipo": "programa_anticipo"
+        };
+        // Servicios (se dan de alta a mano) y lo que se agrega junto al precio.
+        var SERVICIO = { "Interes_Suscripcion": " · 1 mes", "Interes_PropFirm": " · 1 mes", "Interes_Programa": " · 1 mes",
+            "Interes_Programa_Anual": " · 12 meses", "Interes_Programa_Anticipo": " · anticipo 50%" };
+        // Servicios que incluyen guía de regalo (piden Gmail para poder abrirla).
+        var CON_REGALO = { "Interes_Programa": 1, "Interes_Programa_Anual": 1, "Interes_Programa_Anticipo": 1 };
+        // Modalidades anuales del Programa: precio, título y mensaje de transferencia.
+        PRECIOS_MXN["Interes_Programa_Anual"] = 9200; PRECIOS_MXN["Interes_Programa_Anticipo"] = 5670;
+        MENSAJES_WHATSAPP["Interes_Programa_Anual"] = "¡Hola! 👋 Quiero inscribirme al Programa Académico de ALEMA con el pago único anual ($9,200 MXN) por transferencia.";
+        MENSAJES_WHATSAPP["Interes_Programa_Anticipo"] = "¡Hola! 👋 Quiero inscribirme al Programa Académico de ALEMA con pago diferido: anticipo de $5,670 MXN por transferencia.";
+        var AYUDA_REGALO = 'Usa un correo de Gmail (cuenta de Google): ahí te llega tu confirmación y te compartimos tu guía de regalo.';
+        var AYUDA_GMAIL = 'Usa un correo de Gmail (cuenta de Google): ahí te compartimos tus guías para que las abras al instante.';
+        var PRUEBA1 = new URLSearchParams(location.search).has('prueba1'); // ?prueba1: cobra $1 (para probar)
+        var $ = function (i) { return document.getElementById(i); };
+        var ov = $('pg-ov'), card = null, actual = null;
+        var limpio = function (x) { return String(x || '').replace(/[<>&"]/g, ''); };
+        var GIRO = function (t, s) { return '<div class="pg-est" role="status"><div class="pg-giro"></div><h3>' + t + '</h3><p>' + s + '</p></div>'; };
+        var OK = '<div class="pg-ok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></div>';
+        var MAL = '<div class="pg-ok mal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M7 7l10 10M17 7 7 17"/></svg></div>';
+        var LIBRO = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5v14z"/><path d="M6.5 17A2.5 2.5 0 0 0 4 19.5 2.5 2.5 0 0 0 6.5 22H20v-5"/></svg>';
+        function precio() { return PRUEBA1 ? 1 : (PRECIOS_MXN[actual.tipo] || 0); }
+        function fmt(n) { return (Number(n) || 0).toLocaleString('es-MX'); }
+        function textoBtn() { return 'Pagar $' + fmt(precio()) + ' MXN'; }
+        function montar() {
+            if (card) return;
+            try { var sdk = new ClipSDK(CLIP_KEY); card = sdk.element.create('Card', { theme: 'dark', locale: 'es' }); card.mount('pg-checkout'); }
+            catch (e) { $('pg-msg').textContent = 'No se pudo cargar el formulario de Clip. Recarga la página.'; }
+        }
+        function formulario() { $('pg-estado').hidden = true; $('pg-form').hidden = false; $('pg-btn').disabled = false; $('pg-btn').textContent = textoBtn(); }
+        function estado(html) { $('pg-form').hidden = true; var e = $('pg-estado'); e.hidden = false; e.innerHTML = html; }
+        function abrir(tipo, nombre) {
+            actual = { tipo: tipo, nombre: nombre, producto: PRUEBA1 ? 'prueba1' : EN_PAGINA[tipo] };
+            $('pg-prod').textContent = PRUEBA1 ? 'Cobro de prueba · ' + nombre : nombre;
+            $('pg-precio').textContent = '$' + fmt(precio()) + ' MXN' + (SERVICIO[tipo] && !PRUEBA1 ? SERVICIO[tipo] : '');
+            actual.servicio = !!SERVICIO[tipo];
+            actual.gmail = !actual.servicio || !!CON_REGALO[tipo];
+            $('pg-mail-lbl').firstChild.nodeValue = actual.gmail ? 'Correo de Gmail' : 'Correo';
+            $('pg-mail').placeholder = actual.gmail ? 'tucorreo@gmail.com' : 'tucorreo@ejemplo.com';
+            var ay = $('pg-mail-ayuda'); ay.classList.remove('aviso');
+            ay.textContent = !actual.gmail ? 'Ahí te llega la confirmación de tu pago.' : (actual.servicio ? AYUDA_REGALO : AYUDA_GMAIL);
+            $('pg-transf').href = urlWhatsApp(MENSAJES_WHATSAPP[tipo]);
+            $('pg-msg').textContent = '';
+            formulario();
+            ov.classList.add('activo'); document.body.style.overflow = 'hidden';
+            montar();
+            setTimeout(function () { $('pg-nom').focus({ preventScroll: true }); }, 200);
+        }
+        function cerrar() { if (document.querySelector('.pg-3ds')) return; ov.classList.remove('activo'); document.body.style.overflow = ''; }
+        $('pg-x').addEventListener('click', cerrar);
+        ov.addEventListener('click', function (e) { if (e.target === ov) cerrar(); });
+        document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && ov.classList.contains('activo')) cerrar(); });
+        $('pg-transf').addEventListener('click', function () { registrarClicPago('transferencia'); });
+
+        // Las guías abren el pago con tarjeta aquí mismo; los demás productos siguen igual que antes.
+        var abrirAntes = window.abrirModalLead;
+        window.abrirModalLead = function (tipo, nombre) {
+            if (!EN_PAGINA[tipo]) return abrirAntes(tipo, nombre);
+            productoActual = { tipo: tipo, nombre: nombre };
+            rastrear('track', 'InitiateCheckout', { content_name: nombre, value: PRECIOS_MXN[tipo], currency: 'MXN' });
+            abrir(tipo, nombre);
+        };
+
+        // Aviso suave si el correo no es de Gmail
+        $('pg-mail').addEventListener('input', function () {
+            if (actual && !actual.gmail) return;
+            var v = this.value.trim().toLowerCase(), a = $('pg-mail-ayuda'), dom = v.split('@')[1] || '';
+            var otro = dom.indexOf('.') > 0 && !/^(gmail|googlemail)\.com$/.test(dom);
+            a.classList.toggle('aviso', otro);
+            a.textContent = otro ? 'Este correo no es de Gmail. Las guías se abren con una cuenta de Google: si este correo no tiene una, mejor usa tu Gmail.'
+                                 : (actual && actual.servicio ? AYUDA_REGALO : AYUDA_GMAIL);
+        });
+
+        function aprobado(r, correo) {
+            if (r.servicio) {
+                var reg = ((r.entrega && r.entrega.guias) || []).map(function (g) { return '<a href="' + limpio(g.url) + '" target="_blank" rel="noopener">' + LIBRO + '<span>Tu regalo · ' + limpio(g.titulo) + '</span></a>'; }).join('');
+                if (!PRUEBA1) rastrear('track', 'Purchase', { content_name: actual.nombre, value: Number(r.monto) || precio(), currency: 'MXN' });
+                estado('<div class="pg-est">' + OK + '<h3>¡Pago aprobado!</h3><p>Te enviamos la confirmación a <b>' + limpio(correo) + '</b>. En breve te contactamos por WhatsApp para darte tu acceso.' + (reg ? ' Mientras, ya puedes abrir tu guía de regalo con esa cuenta de Google:' : '') + '</p>'
+                    + (reg ? '<div class="pg-guias">' + reg + '</div>' : '')
+                    + '<div class="pg-rec"><div><span>Producto</span><b>' + limpio(r.producto) + '</b></div><div><span>Total</span><b>$' + fmt(r.monto) + ' MXN</b></div>' + (r.tarjeta ? '<div><span>Tarjeta</span><b>•••• ' + limpio(r.tarjeta) + '</b></div>' : '') + '<div><span>Folio</span><b>' + limpio(r.orden) + '</b></div></div>'
+                    + '<a class="pg-btn" href="' + urlWhatsApp('¡Hola! Ya pagué ' + actual.nombre + ' (folio ' + limpio(r.orden) + '). Quiero mi acceso.') + '" target="_blank" rel="noopener">Escribir por WhatsApp para mi acceso</a></div>');
+                return;
+            }
+            var gs = (r.entrega && r.entrega.guias) || [];
+            if (!gs.length) {
+                estado('<div class="pg-est">' + OK + '<h3>¡Cobro de prueba aprobado!</h3><p>Clip aprobó el cargo de $' + limpio(r.monto) + ' MXN. Puedes reembolsarlo desde tu panel de Clip.</p><div class="pg-rec"><div><span>Folio</span><b>' + limpio(r.orden) + '</b></div>' + (r.tarjeta ? '<div><span>Tarjeta</span><b>•••• ' + limpio(r.tarjeta) + '</b></div>' : '') + '</div><button type="button" class="pg-btn" id="pg-otra2">Probar con otra tarjeta</button></div>');
+                $('pg-otra2').addEventListener('click', function () { location.reload(); });
+                return;
+            }
+            if (!PRUEBA1) rastrear('track', 'Purchase', { content_name: actual.nombre, value: Number(r.monto) || precio(), currency: 'MXN' });
+            var lista = gs.map(function (g) { return '<a href="' + limpio(g.url) + '" target="_blank" rel="noopener">' + LIBRO + '<span>Abrir · ' + limpio(g.titulo) + '</span></a>'; }).join('');
+            estado('<div class="pg-est">' + OK + '<h3>¡Pago aprobado!</h3><p>' + (gs.length === 1 ? 'Tu guía ya está compartida' : 'Tus ' + gs.length + ' guías ya están compartidas') + ' con <b>' + limpio(correo) + '</b>. Ábrelas con esa cuenta de Google; también te llegaron por correo.</p>'
+                + '<div class="pg-guias">' + lista + '</div>'
+                + '<div class="pg-rec"><div><span>Producto</span><b>' + limpio(r.producto) + '</b></div><div><span>Total</span><b>$' + fmt(r.monto) + ' MXN</b></div>' + (r.tarjeta ? '<div><span>Tarjeta</span><b>•••• ' + limpio(r.tarjeta) + '</b></div>' : '') + '<div><span>Folio</span><b>' + limpio(r.orden) + '</b></div></div>'
+                + '<a class="pg-lin" href="' + urlWhatsApp('¡Hola! Compré ' + actual.nombre + ' (folio ' + limpio(r.orden) + ') y necesito ayuda para abrir mis guías.') + '" target="_blank" rel="noopener">¿No puedes abrirlas? Escríbenos por WhatsApp</a></div>');
+        }
+        function rechazado(msg) {
+            estado('<div class="pg-est">' + MAL + '<h3>Tu pago no se completó</h3><p>' + limpio(msg) + '</p><button type="button" class="pg-btn" id="pg-otra">Intentar de nuevo</button></div>');
+            $('pg-otra').addEventListener('click', formulario);
+        }
+        function resultado(r, correo, yaVerificado) {
+            if (!r || !r.ok) return rechazado(((r && r.error) || 'No pudimos procesar el pago. Intenta de nuevo o escríbenos por WhatsApp.') + (r && r.detalle ? ' [' + r.detalle + ']' : ''));
+            if (r.estado === 'aprobado') return aprobado(r, correo);
+            if (r.estado === '3ds' && yaVerificado) return sigueVerificando(r, correo);
+            if (r.estado === '3ds') return abrir3ds(r, correo);
+            if (r.estado === 'pendiente') return estado('<div class="pg-est"><h3>Pago en revisión</h3><p>' + limpio(r.mensaje) + '</p></div>');
+            rechazado(r.mensaje);
+        }
+        async function llamar(datos) { var res = await fetch(API_PAGOS, { method: 'POST', body: JSON.stringify(datos) }); return res.json(); }
+        async function consultar(r, correo) {
+            estado(GIRO('Confirmando tu pago', 'Estamos revisando la respuesta de tu banco…'));
+            try { resultado(await llamar({ accion: 'consultar', orden: r.orden, pago_id: r.pago_id }), correo, true); } catch (e) { sigueVerificando(r, correo); }
+        }
+        function sigueVerificando(r, correo) {
+            estado('<div class="pg-est"><h3>Falta la confirmación de tu banco</h3><p>Todavía no recibimos la respuesta de tu banco. Si ya confirmaste, revisa de nuevo en unos segundos.</p><button type="button" class="pg-btn" id="pg-rev">Revisar de nuevo</button><button type="button" class="pg-lin" id="pg-abr">Abrir la verificación otra vez</button></div>');
+            $('pg-rev').addEventListener('click', function () { consultar(r, correo); });
+            $('pg-abr').addEventListener('click', function () { abrir3ds(r, correo); });
+        }
+        function abrir3ds(r, correo) {
+            estado(GIRO('Confirma con tu banco', 'Se abrió una ventana de tu banco para confirmar la compra.'));
+            var origen; try { origen = new URL(r.url3ds).origin; } catch (e) { origen = ''; }
+            var m = document.createElement('div'); m.className = 'pg-3ds';
+            m.innerHTML = '<div class="pg-3ds-caja"><div class="pg-3ds-cab"><span>Verificación de tu banco</span><button type="button">Ya terminé</button></div><iframe title="Verificación 3D Secure" src="' + limpio(r.url3ds) + '"></iframe></div>';
+            document.body.appendChild(m);
+            var listo = false;
+            function terminar() { if (listo) return; listo = true; window.removeEventListener('message', oir); m.remove(); consultar(r, correo); }
+            // Solo cuenta el aviso del banco que trae el ID del pago (la página del banco manda otros mensajes al cargar).
+            function oir(ev) {
+                if (origen && ev.origin !== origen) return; var d = ev.data; if (typeof d === 'string') { try { d = JSON.parse(d); } catch (_) { } }
+                var id = d && typeof d === 'object' ? (d.paymentId || d.payment_id || d.id) : (typeof d === 'string' ? d : '');
+                if (!id || String(id).indexOf(r.pago_id) < 0 && String(id).length < 20) return; terminar();
+            }
+            window.addEventListener('message', oir);
+            m.querySelector('button').addEventListener('click', terminar);
+        }
+        $('pg-form').addEventListener('submit', async function (e) {
+            e.preventDefault(); var m = $('pg-msg'); m.textContent = '';
+            ov.querySelectorAll('input').forEach(function (i) { i.classList.remove('err'); });
+            var falta = null;
+            if (!$('pg-nom').value.trim()) falta = ['pg-nom', 'Escribe tu nombre como aparece en tu tarjeta.'];
+            else if (!/^\S+@\S+\.\S+$/.test($('pg-mail').value.trim())) falta = ['pg-mail', 'Escribe un correo válido: ahí te compartimos tus guías.'];
+            else if ($('pg-tel').value.replace(/\D/g, '').length < 10) falta = ['pg-tel', 'Escribe tu WhatsApp a 10 dígitos.'];
+            if (falta) { $(falta[0]).classList.add('err'); $(falta[0]).focus(); m.textContent = falta[1]; return; }
+            if (!card) { montar(); m.textContent = 'Escribe los datos de tu tarjeta.'; return; }
+            var b = $('pg-btn'); b.disabled = true; b.textContent = 'Procesando…';
+            var tok;
+            try { tok = await card.cardToken(); } catch (err) { b.disabled = false; b.textContent = textoBtn(); m.textContent = (err && err.message) || 'Revisa los datos de tu tarjeta.'; return; }
+            var correo = $('pg-mail').value.trim();
+            estado(GIRO('Procesando tu pago', 'Clip está validando tu tarjeta…'));
+            try { resultado(await llamar({ accion: 'cobrar', producto: actual.producto, token: tok.id, nombre: $('pg-nom').value.trim(), correo: correo, telefono: $('pg-tel').value, origen: 'landing' }), correo); }
+            catch (err) { rechazado('No hay conexión con el servidor de pagos. No se cobró nada. Intenta de nuevo.'); }
+        });
+    })();
+    </script>
 <script src="noticias/config.js?v=1"></script>
 <script src="noticias/formato.js?v=1"></script>
 <script>
