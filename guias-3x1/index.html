@@ -30,6 +30,7 @@
     src="https://www.facebook.com/tr?id=1709948527428609&ev=PageView&noscript=1"
     /></noscript>
     <!-- End Meta Pixel Code -->
+<script src="https://sdk.clip.mx/js/clip-sdk.js"></script>
 <style>
 :root{--bg:#060A12;--card:#0D1422;--line:rgba(255,255,255,.09);--ink:#F3F5F9;--muted:#B5BECC;--faint:#8892A3;--oro:#FFD75E;--ambar:#FEA621;--wa:#25D366;--rojo:#FF4D57}
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
@@ -100,6 +101,47 @@ h1 span{color:var(--oro)}
 .pie{margin-top:26px;text-align:center;font-size:11.5px;line-height:1.6;color:var(--faint)}
 .pie a{color:var(--muted)}
 @media (max-width:420px){.libro{width:124px;height:198px}.l2{width:136px;height:218px;left:calc(50% - 68px)}.l1{left:calc(50% - 172px)}.l3{left:calc(50% + 48px)}.prod{height:250px}h1{font-size:26px}.monto{font-size:58px}}
+
+/* ===== Prueba: pago con tarjeta dentro de la página (Checkout Transparente de Clip) ===== */
+.demo-banda{position:sticky;top:0;z-index:30;margin:-18px -18px 14px;padding:9px 14px;background:#1B2A12;border-bottom:1px solid rgba(59,224,126,.35);color:#BFF2D2;font-size:12.5px;line-height:1.45;text-align:center}
+.demo-banda b{color:#fff}
+.pago{margin-top:16px;padding:18px;border-radius:20px;background:var(--card);border:1px solid rgba(255,215,94,.35);box-shadow:0 24px 50px -30px rgba(0,0,0,.9);animation:aparece .3s ease-out}
+@keyframes aparece{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.pago-cab{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:14px}
+.pago-cab b{font-size:18px;font-weight:800}.pago-cab span{font-size:12.5px;color:var(--faint)}
+.resumen{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 14px;border-radius:14px;background:rgba(255,215,94,.07);border:1px solid rgba(255,215,94,.25);margin-bottom:14px;font-size:14px}
+.resumen strong{font-size:18px;font-weight:900;color:var(--oro)}
+.pago label{display:grid;gap:6px;font-size:13px;font-weight:600;color:var(--muted);margin-bottom:12px}
+.pago input,.pago select{width:100%;min-height:50px;border-radius:12px;border:1px solid var(--line);background:#0A101C;color:var(--ink);padding:0 14px;font:500 16px Lexend,sans-serif}
+.pago input:focus,.pago select:focus{outline:none;border-color:rgba(255,215,94,.7);box-shadow:0 0 0 3px rgba(255,215,94,.15)}
+.pago input.err{border-color:var(--rojo)}
+.tarjeta{padding:14px;border-radius:16px;background:linear-gradient(160deg,#121B2E,#0B111D);border:1px solid rgba(255,255,255,.12);margin-bottom:12px}
+.t-cab{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;font-size:13px;font-weight:700;color:var(--ink)}
+.marcas{display:flex;gap:6px}.marcas i{font-style:normal;font-size:10.5px;font-weight:800;letter-spacing:.04em;padding:3px 6px;border-radius:5px;background:rgba(255,255,255,.08);color:var(--muted)}
+.marcas i.on{background:var(--oro);color:#1A1203}
+.tarjeta input{margin-bottom:10px}
+.t-fila{display:grid;grid-template-columns:1fr 1fr;gap:10px}.t-fila input{margin-bottom:0}
+.t-nota{display:flex;gap:8px;align-items:flex-start;margin-top:12px;font-size:12px;line-height:1.45;color:var(--faint)}
+.t-nota svg{flex:none;width:15px;height:15px;color:var(--wa);margin-top:1px}
+.pmsg{min-height:20px;font-size:13.5px;color:#FF8A90;margin:4px 0 0}
+.pago .btn{margin-top:10px}
+.paso-pago{text-align:center;padding:22px 6px 8px}
+.giro{width:54px;height:54px;margin:0 auto 16px;border-radius:50%;border:4px solid rgba(255,215,94,.2);border-top-color:var(--oro);animation:gira .9s linear infinite}
+@keyframes gira{to{transform:rotate(360deg)}}
+.paso-pago h3{font-size:20px;font-weight:800}.paso-pago p{font-size:14px;color:var(--muted);margin-top:6px;line-height:1.5}
+.ok-ic{width:64px;height:64px;margin:0 auto 14px;border-radius:50%;display:grid;place-items:center;background:rgba(37,211,102,.15);color:var(--wa)}
+.ok-ic svg{width:34px;height:34px}
+.recibo{margin:16px 0 0;padding:12px 14px;border-radius:14px;background:rgba(255,255,255,.04);border:1px solid var(--line);font-size:13.5px;text-align:left;display:grid;gap:6px}
+.recibo div{display:flex;justify-content:space-between;gap:10px}.recibo span{color:var(--faint)}.recibo b{font-weight:700}
+.mal-ic{background:rgba(255,77,87,.14);color:var(--rojo)}
+@media (prefers-reduced-motion:reduce){.pago{animation:none}.giro{animation-duration:2.5s}}
+
+.tarjeta #checkout{min-height:150px;background:#fff;border-radius:12px;overflow:hidden;box-shadow:inset 0 0 0 1px rgba(0,0,0,.06)}
+.m3ds{position:fixed;inset:0;z-index:80;display:grid;place-items:center;background:rgba(3,6,12,.85);padding:10px}
+.m3ds-caja{width:min(100%,900px);height:min(94vh,900px);background:#fff;border-radius:16px;overflow:hidden;position:relative;display:flex;flex-direction:column}
+.m3ds-cab{display:flex;justify-content:space-between;align-items:center;padding:10px 14px;background:#0D1422;color:#F3F5F9;font-size:14px;font-weight:700}
+.m3ds-cab button{background:none;border:1px solid rgba(255,255,255,.2);color:#F3F5F9;border-radius:10px;padding:6px 10px;font:600 13px Lexend,sans-serif;cursor:pointer}
+.m3ds iframe{flex:1;width:100%;border:0}
 </style>
 </head>
 <body>
@@ -127,13 +169,30 @@ h1 span{color:var(--oro)}
   <div class="precio"><span class="tach">$349</span><span class="monto">$150</span><span class="mxn">MXN</span></div>
   <p class="nota">Las 3 guías en PDF · pago único</p>
 
-  <a class="btn btn-clip" id="btnClip" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20M6 15h4"/></svg>Pagar $150 con tarjeta</a>
-  <div class="seguro"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Pago seguro con Clip · débito o crédito</div>
+  <button class="btn btn-clip" id="btnClip" type="button" aria-expanded="false" aria-controls="pago"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20M6 15h4"/></svg>Pagar $150 con tarjeta</button>
+  <div class="seguro"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Pago seguro con Clip · débito o crédito · sin salir de esta página</div>
+  <section class="pago" id="pago" hidden aria-label="Pago con tarjeta">
+    <div class="pago-cab"><b>Pago con tarjeta</b><span>Procesado por Clip</span></div>
+    <div class="resumen"><span>3 guías de trading en PDF</span><strong>$150 MXN</strong></div>
+    <form id="fPago" novalidate>
+      <label>Nombre completo<input id="pNom" autocomplete="name" placeholder="Como aparece en tu tarjeta"></label>
+      <label>Correo<input id="pMail" type="email" autocomplete="email" placeholder="Ahí te llega tu recibo y tus guías"></label>
+      <label>WhatsApp<input id="pTel" inputmode="tel" autocomplete="tel" placeholder="10 dígitos"></label>
+      <div class="tarjeta">
+        <div class="t-cab"><span>Datos de la tarjeta</span></div>
+        <div id="checkout"></div>
+        <p class="t-nota"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Este recuadro lo pone Clip de forma segura: ALEMA nunca ve ni guarda los datos de tu tarjeta.</p>
+      </div>
+      <p class="pmsg" id="pMsg" role="alert"></p>
+      <button class="btn btn-clip" type="submit" id="pBtn">Pagar $150 MXN</button>
+    </form>
+    <div id="pEstado" hidden></div>
+  </section>
 
   <section class="pasos">
     <h2>Así recibes tus guías</h2>
-    <div class="paso"><b>1</b><p><strong>Paga con tarjeta</strong> en el botón de arriba. Es la página segura de Clip.</p></div>
-    <div class="paso"><b>2</b><p><strong>Al confirmarse tu pago</strong> te llevamos directo a la página para descargar tus 3 guías en PDF.</p></div>
+    <div class="paso"><b>1</b><p><strong>Paga con tarjeta</strong> aquí mismo, sin salir de la página. El cobro lo procesa Clip.</p></div>
+    <div class="paso"><b>2</b><p><strong>Al aprobarse tu pago</strong> descargas tus 3 guías al momento y te llega tu recibo por correo.</p></div>
     <div class="paso"><b>3</b><p><strong>¿Pagaste por transferencia?</strong> Mándanos tu comprobante con el botón de abajo y te las enviamos por WhatsApp.</p></div>
     <a class="btn btn-wa" id="btnYaPague" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21h.01c5.46 0 9.91-4.45 9.91-9.91A9.85 9.85 0 0 0 12.04 2Zm0 18.15h-.01a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.23 8.23 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.25-8.24 2.2 0 4.27.86 5.83 2.42a8.18 8.18 0 0 1 2.41 5.83c0 4.54-3.7 8.23-8.24 8.23Zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.24-.64.8-.78.97-.14.16-.29.18-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.02-.38.11-.5.11-.11.25-.29.37-.43.12-.15.16-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.22.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.14-1.18-.06-.1-.22-.16-.47-.28Z"/></svg>Pagué por transferencia: enviar comprobante</a>
   </section>
@@ -220,14 +279,85 @@ h1 span{color:var(--oro)}
   var PHONE = '5218136462129';
   function wa(t){return 'https://wa.me/'+PHONE+'?text='+encodeURIComponent(t)}
   var clip=document.getElementById('btnClip');
-  if (/^https:\/\/pago\.clip\.mx\//.test(CLIP)) clip.href = CLIP;
-  else { clip.href = wa('¡Hola! Quiero las 3 guías por $150. ¿Me pasas el link de pago?'); }
   document.getElementById('btnYaPague').href = wa('¡Hola! Pagué mis 3 guías por $150 por transferencia. Te envío mi comprobante.');
   document.getElementById('btnTransf').href = wa('¡Hola! Quiero las 3 guías por $150 y prefiero pagar por transferencia.');
   try{ if(new URLSearchParams(location.search).get('pago')==='rechazado'){ var r=document.getElementById('rechazo'); r.hidden=false; setTimeout(function(){ r.scrollIntoView({block:'center'}); },300); } }catch(e){}
   function ev(n,d){ try{ if(typeof fbq==='function') fbq('track',n,d); }catch(e){} }
   ev('ViewContent',{content_name:'Guías 3x1',value:150,currency:'MXN'});
-  clip.addEventListener('click',function(){ ev('InitiateCheckout',{content_name:'Guías 3x1',value:150,currency:'MXN'}); });
+  clip.addEventListener('click',function(){ ev('InitiateCheckout',{content_name:'Guías 3x1',value:150,currency:'MXN'});
+    var p=document.getElementById('pago'); p.hidden=false; clip.setAttribute('aria-expanded','true');
+    p.scrollIntoView({behavior:'smooth',block:'start'}); setTimeout(function(){ document.getElementById('pNom').focus({preventScroll:true}); },450); });
+  // ---- Pago con tarjeta dentro de la página (Checkout Transparente de Clip) ----
+  var API_PAGOS = 'https://script.google.com/macros/s/AKfycbxEuJj0uT8av0Kzv0OUS2HIqgUv1pZS2GFkqv4rBgNkStFilyiFSfSovdybKzTkXfHF/exec'; // URL de la aplicación web de "ALEMA Pagos" (Apps Script)
+  var CLIP_KEY = 'c133e2c3-094d-4a6e-9226-6f2c56f89952'; // API Key pública de Clip (producción)
+  var PRUEBA1 = false;
+  var PRODUCTO = 'guias3x1';
+  var $=function(i){return document.getElementById(i)};
+  var card=null;
+  function montar(){ if(card) return; try{ var sdk=new ClipSDK(CLIP_KEY); card=sdk.element.create('Card',{theme:'dark',locale:'es'}); card.mount('checkout'); }catch(e){ $('pMsg').textContent='No se pudo cargar el formulario de Clip. Recarga la página.'; } }
+  clip.addEventListener('click',montar);
+  function estado(html){ $('fPago').hidden=true; var e=$('pEstado'); e.hidden=false; e.innerHTML=html; }
+  function volver(){ $('pEstado').hidden=true; $('fPago').hidden=false; $('pBtn').disabled=false; $('pBtn').textContent=PRUEBA1?'Pagar $1 MXN':'Pagar $150 MXN'; }
+  var GIRO=function(t,s){return '<div class="paso-pago" role="status"><div class="giro"></div><h3>'+t+'</h3><p>'+s+'</p></div>'};
+  var limpio=function(x){return String(x||'').replace(/[<>&"]/g,'')};
+  function aprobado(r,correo){
+    if(r.entrega) ev('Purchase',{content_name:'Guías 3x1',value:Number(r.monto)||150,currency:'MXN'});
+    if(!r.entrega){ estado('<div class="paso-pago"><div class="ok-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></div><h3>¡Cobro de prueba aprobado!</h3><p>Clip aprobó el cargo de $'+limpio(r.monto)+' MXN. Ya puedes reembolsarlo desde tu panel de Clip.</p><div class="recibo"><div><span>Folio</span><b>'+limpio(r.orden)+'</b></div>'+(r.tarjeta?'<div><span>Tarjeta</span><b>•••• '+limpio(r.tarjeta)+'</b></div>':'')+'</div><button class="btn btn-clip" type="button" id="pOtra2">Probar con otra tarjeta</button></div>'); $('pOtra2').addEventListener('click',function(){ location.reload(); }); return; }
+    estado('<div class="paso-pago"><div class="ok-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></div><h3>¡Pago aprobado!</h3><p>Tus 3 guías ya están listas. También te enviamos el recibo y el link de descarga a <b>'+limpio(correo)+'</b>.</p>'
+      +'<div class="recibo"><div><span>Producto</span><b>'+limpio(r.producto)+'</b></div><div><span>Total</span><b>$'+limpio(r.monto)+' MXN</b></div>'+(r.tarjeta?'<div><span>Tarjeta</span><b>•••• '+limpio(r.tarjeta)+'</b></div>':'')+'<div><span>Folio</span><b>'+limpio(r.orden)+'</b></div></div>'
+      +'<a class="btn btn-clip" href="'+limpio(r.entrega&&r.entrega.url)+'">Descargar mis 3 guías</a></div>');
+  }
+  function rechazado(msg){
+    estado('<div class="paso-pago"><div class="ok-ic mal-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M7 7l10 10M17 7 7 17"/></svg></div><h3>Tu pago no se completó</h3><p>'+limpio(msg)+'</p><button class="btn btn-clip" type="button" id="pOtra">Intentar de nuevo</button></div>');
+    $('pOtra').addEventListener('click',volver);
+  }
+  function resultado(r,correo,yaVerificado){
+    if(!r||!r.ok) return rechazado(((r&&r.error)||'No pudimos procesar el pago. Intenta de nuevo o escríbenos por WhatsApp.')+(r&&r.detalle?' ['+r.detalle+']':''));
+    if(r.estado==='aprobado') return aprobado(r,correo);
+    if(r.estado==='3ds'&&yaVerificado) return sigueVerificando(r,correo);
+    if(r.estado==='3ds') return abrir3ds(r,correo);
+    if(r.estado==='pendiente') return estado('<div class="paso-pago"><h3>Pago en revisión</h3><p>'+limpio(r.mensaje)+'</p></div>');
+    rechazado(r.mensaje);
+  }
+  function sigueVerificando(r,correo){
+    estado('<div class="paso-pago"><h3>Falta la confirmación de tu banco</h3><p>Todavía no recibimos la respuesta de tu banco. Si ya confirmaste, revisa de nuevo en unos segundos.</p><button class="btn btn-clip" type="button" id="pRev">Revisar de nuevo</button><button class="btn btn-linea" type="button" id="pAbr">Abrir la verificación otra vez</button></div>');
+    $('pRev').addEventListener('click',async function(){ estado(GIRO('Confirmando tu pago','Estamos revisando la respuesta de tu banco…')); try{ resultado(await llamar({accion:'consultar',orden:r.orden,pago_id:r.pago_id}),correo,true); }catch(e){ sigueVerificando(r,correo); } });
+    $('pAbr').addEventListener('click',function(){ abrir3ds(r,correo); });
+  }
+  async function llamar(datos){ var res=await fetch(API_PAGOS,{method:'POST',body:JSON.stringify(datos)}); return res.json(); }
+  function abrir3ds(r,correo){
+    estado(GIRO('Confirma con tu banco','Se abrió una ventana de tu banco para confirmar la compra.'));
+    var origen; try{ origen=new URL(r.url3ds).origin }catch(e){ origen='' }
+    var m=document.createElement('div'); m.className='m3ds';
+    m.innerHTML='<div class="m3ds-caja"><div class="m3ds-cab"><span>Verificación de tu banco</span><button type="button">Ya terminé</button></div><iframe title="Verificación 3D Secure" src="'+limpio(r.url3ds)+'"></iframe></div>';
+    document.body.appendChild(m);
+    var listo=false;
+    async function terminar(){ if(listo) return; listo=true; window.removeEventListener('message',oir); m.remove();
+      estado(GIRO('Confirmando tu pago','Estamos revisando la respuesta de tu banco…'));
+      try{ resultado(await llamar({accion:'consultar',orden:r.orden,pago_id:r.pago_id}),correo,true); }catch(e){ sigueVerificando(r,correo); } }
+    // Solo cuenta el aviso del banco que trae el ID del pago (la página del banco manda otros mensajes al cargar).
+    function oir(ev){ if(origen && ev.origin!==origen) return; var d=ev.data; if(typeof d==='string'){ try{ d=JSON.parse(d) }catch(_){ } }
+      var id=d&&typeof d==='object'?(d.paymentId||d.payment_id||d.id):(typeof d==='string'?d:''); if(!id||String(id).indexOf(r.pago_id)<0&&String(id).length<20) return; terminar(); }
+    window.addEventListener('message',oir);
+    m.querySelector('button').addEventListener('click',terminar);
+  }
+  $('fPago').addEventListener('submit',async function(e){
+    e.preventDefault(); var m=$('pMsg'); m.textContent=''; document.querySelectorAll('.pago input').forEach(function(i){i.classList.remove('err')});
+    var falta=null;
+    if(!$('pNom').value.trim()) falta=['pNom','Escribe tu nombre como aparece en tu tarjeta.'];
+    else if(!/^\S+@\S+\.\S+$/.test($('pMail').value.trim())) falta=['pMail','Escribe un correo válido: ahí te llega tu recibo.'];
+    else if($('pTel').value.replace(/\D/g,'').length<10) falta=['pTel','Escribe tu WhatsApp a 10 dígitos.'];
+    if(falta){ $(falta[0]).classList.add('err'); $(falta[0]).focus(); m.textContent=falta[1]; return; }
+    if(!API_PAGOS){ m.textContent='Falta conectar el servidor de pagos (Apps Script).'; return; }
+    if(!card){ montar(); m.textContent='Escribe los datos de tu tarjeta.'; return; }
+    var b=$('pBtn'); b.disabled=true; b.textContent='Procesando…';
+    var tok;
+    try{ tok=await card.cardToken(); }catch(err){ b.disabled=false; b.textContent=PRUEBA1?'Pagar $1 MXN':'Pagar $150 MXN'; m.textContent=(err&&err.message)||'Revisa los datos de tu tarjeta.'; return; }
+    var correo=$('pMail').value.trim();
+    estado(GIRO('Procesando tu pago','Clip está validando tu tarjeta…'));
+    try{ resultado(await llamar({accion:'cobrar',producto:PRODUCTO,token:tok.id,nombre:$('pNom').value.trim(),correo:correo,telefono:$('pTel').value,origen:'guias-3x1'}),correo); }
+    catch(err){ rechazado('No hay conexión con el servidor de pagos. No se cobró nada. Intenta de nuevo.'); }
+  });
   document.getElementById('btnYaPague').addEventListener('click',function(){ ev('Contact',{content_name:'Comprobante Guías 3x1'}); });
   document.getElementById('btnTransf').addEventListener('click',function(){ ev('Contact',{content_name:'Transferencia Guías 3x1'}); });
 })();
