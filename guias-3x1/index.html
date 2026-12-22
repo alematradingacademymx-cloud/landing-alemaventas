@@ -65,6 +65,10 @@ h1 span{color:var(--oro)}
 .monto{font-weight:900;font-size:68px;line-height:.9;color:var(--oro);letter-spacing:-.04em;text-shadow:0 0 40px rgba(255,200,60,.35)}
 .mxn{font-weight:800;font-size:18px;margin-bottom:10px}
 .nota{text-align:center;color:var(--muted);font-size:13.5px;margin-top:8px}
+.distintivo{display:flex;align-items:center;justify-content:center;gap:10px;margin:14px auto 0;padding:9px 14px;border-radius:999px;border:1px solid rgba(255,215,94,.35);background:linear-gradient(135deg,rgba(255,215,94,.12),rgba(255,255,255,.02));color:var(--ink);font-size:13px;font-weight:600;line-height:1.35;text-align:left;width:fit-content;max-width:100%}
+.distintivo svg{flex:none;width:18px;height:18px;color:var(--oro)}
+.distintivo b{color:var(--oro);font-weight:800}
+
 .btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:60px;margin-top:20px;border-radius:18px;border:0;font:800 18px Lexend,sans-serif;text-decoration:none;cursor:pointer}
 .btn svg{width:22px;height:22px;flex:none}
 .btn-clip{color:#2B1C02;background:linear-gradient(180deg,#FFD58A,#FEA621 55%,#F08F0C);box-shadow:0 18px 34px -14px rgba(254,166,33,.9)}
@@ -174,6 +178,7 @@ h1 span{color:var(--oro)}
   <div class="rechazo" id="rechazo" hidden role="alert"><b>Tu pago no se completó.</b> No se hizo ningún cargo. Puedes intentarlo de nuevo con el botón de pago o escribirnos por WhatsApp y te ayudamos.</div>
   <div class="precio"><span class="tach">$349</span><span class="monto">$150</span><span class="mxn">MXN</span></div>
   <p class="nota">Las 3 guías en PDF · pago único</p>
+  <p class="distintivo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 21h8M12 17v4"/><path d="M7 4h10v5a5 5 0 0 1-10 0V4z"/><path d="M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/></svg><span>Academia <b>#4</b> especializada en México según Tradoshi 2027</span></p>
 
   <button class="btn btn-clip" id="btnClip" type="button" aria-expanded="false" aria-controls="pago"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20M6 15h4"/></svg>Pagar $150 con tarjeta</button>
   <div class="seguro"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Pago seguro con Clip · débito o crédito · sin salir de esta página</div>

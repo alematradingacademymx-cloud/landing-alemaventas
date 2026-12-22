@@ -213,6 +213,17 @@ h1 em,.contador b{background:none;-webkit-background-clip:initial;background-cli
 .prog-pagar-mini{grid-column:1/-1;justify-self:start;margin-top:6px;padding:8px 14px;font-size:.84rem}
 </style>
 <script src="https://sdk.clip.mx/js/clip-sdk.js"></script>
+<style>
+/* Distintivo Tradoshi (banda de confianza) */
+.distintivo-wrap{padding-block:4px 8px}
+.distintivo{display:flex;align-items:center;gap:16px;max-width:860px;margin:0 auto;padding:14px 22px;border-radius:18px;border:1px solid rgb(254 166 33 / .32);background:linear-gradient(135deg,rgb(254 166 33 / .10),rgb(255 255 255 / .02) 60%);box-shadow:inset 0 1px 0 rgb(255 255 255 / .04)}
+.distintivo .d-sello{flex:none;width:52px;height:52px;border-radius:50%;display:grid;place-items:center;color:#FFD08A;background:radial-gradient(circle at 35% 30%,rgb(254 166 33 / .28),rgb(254 166 33 / .06) 70%);border:1px solid rgb(254 166 33 / .45)}
+.distintivo .d-sello svg{width:26px;height:26px}
+.distintivo .d-tit{margin:0;font-size:1.02rem;font-weight:600;color:var(--tinta);line-height:1.35}
+.distintivo .d-tit b{color:var(--ambar);font-weight:800}
+.distintivo .d-sub{margin:3px 0 0;font-size:.84rem;color:var(--tenue);line-height:1.45}
+@media (max-width:560px){.distintivo{gap:12px;padding:12px 14px;align-items:flex-start}.distintivo .d-sello{width:42px;height:42px}.distintivo .d-sello svg{width:21px;height:21px}.distintivo .d-tit{font-size:.95rem}}
+</style>
 </head>
 <body>
 
@@ -267,6 +278,17 @@ h1 em,.contador b{background:none;-webkit-background-clip:initial;background-cli
                 <img src="images/alema-view.jpg" alt="Gráfica de EURUSD en Alema View con medias móviles y niveles de soporte y resistencia" width="1600" height="900" fetchpriority="high">
             </a>
 
+        </section>
+
+        <!-- DISTINTIVO TRADOSHI (sin link saliente) -->
+        <section class="contenedor distintivo-wrap" aria-label="Reconocimiento">
+            <div class="distintivo">
+                <span class="d-sello"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 21h8M12 17v4"/><path d="M7 4h10v5a5 5 0 0 1-10 0V4z"/><path d="M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/></svg></span>
+                <div>
+                    <p class="d-tit"><b>#4</b> entre las academias especializadas de trading en México</p>
+                    <p class="d-sub">Clasificación Tradoshi 2027 · Pedagogía 5.0/5 · Por encima de GBM</p>
+                </div>
+            </div>
         </section>
 
         <!-- QUIÉNES SOMOS (mismo texto que la ventana "Información general") -->
