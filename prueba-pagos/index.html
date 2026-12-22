@@ -189,7 +189,7 @@ h1 em,.contador b{background:none;-webkit-background-clip:initial;background-cli
 <script src="https://sdk.clip.mx/js/clip-sdk.js"></script>
 </head>
 <body>
-<div style="position:sticky;top:0;z-index:9998;background:#FEA621;color:#1A1203;text-align:center;font:600 13px Lexend,sans-serif;padding:7px 10px">Página de prueba · pago con tarjeta en todas las guías · cobros reales (agrega ?prueba1 para cobrar $1)</div>
+<div style="position:sticky;top:0;z-index:9998;background:#FEA621;color:#1A1203;text-align:center;font:600 13px Lexend,sans-serif;padding:7px 10px">Página de prueba · pago con tarjeta en guías, Starter Kit, Suscripción, Programa y Prop Firm · cobros reales (agrega ?prueba1 para cobrar $1)</div>
 
     <div class="fondo-luces" aria-hidden="true"></div>
     <div class="fondo-rejilla" aria-hidden="true"></div>
@@ -1114,7 +1114,7 @@ h1 em,.contador b{background:none;-webkit-background-clip:initial;background-cli
             <div class="pg-res"><span id="pg-prod"></span><b id="pg-precio"></b></div>
             <form id="pg-form" novalidate>
                 <label>Nombre completo<input id="pg-nom" autocomplete="name" placeholder="Como aparece en tu tarjeta"></label>
-                <label>Correo de Gmail<input id="pg-mail" type="email" autocomplete="email" placeholder="tucorreo@gmail.com">
+                <label id="pg-mail-lbl">Correo de Gmail<input id="pg-mail" type="email" autocomplete="email" placeholder="tucorreo@gmail.com">
                     <small class="pg-ayuda" id="pg-mail-ayuda">Usa un correo de Gmail (cuenta de Google): ahí te compartimos tus guías para que las abras al instante.</small></label>
                 <label>WhatsApp<input id="pg-tel" inputmode="tel" autocomplete="tel" placeholder="10 dígitos"></label>
                 <div class="pg-tarj">
@@ -1140,8 +1140,11 @@ h1 em,.contador b{background:none;-webkit-background-clip:initial;background-cli
             "Interes_Guias_Fundamentos": "fundamentos", "Interes_Guias_Avanzado": "avanzado",
             "Interes_Guia_Tomo1": "tomo1", "Interes_Guia_Tomo2": "tomo2", "Interes_Guia_Tomo3": "tomo3",
             "Interes_Guia_Tomo4": "tomo4", "Interes_Guia_Tomo5": "tomo5", "Interes_Guia_Tomo6": "tomo6",
-            "Interes_Guia_Elite": "elite"
+            "Interes_Guia_Elite": "elite", "Interes_Guia_Starter": "starter",
+            "Interes_Suscripcion": "suscripcion", "Interes_Programa": "programa", "Interes_PropFirm": "propfirm"
         };
+        var MENSUAL = { "Interes_Suscripcion": 1, "Interes_Programa": 1, "Interes_PropFirm": 1 };
+        var AYUDA_GMAIL = 'Usa un correo de Gmail (cuenta de Google): ahí te compartimos tus guías para que las abras al instante.';
         var PRUEBA1 = new URLSearchParams(location.search).has('prueba1'); // ?prueba1: cobra $1 (para probar)
         var $ = function (i) { return document.getElementById(i); };
         var ov = $('pg-ov'), card = null, actual = null;
@@ -1151,7 +1154,8 @@ h1 em,.contador b{background:none;-webkit-background-clip:initial;background-cli
         var MAL = '<div class="pg-ok mal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M7 7l10 10M17 7 7 17"/></svg></div>';
         var LIBRO = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5v14z"/><path d="M6.5 17A2.5 2.5 0 0 0 4 19.5 2.5 2.5 0 0 0 6.5 22H20v-5"/></svg>';
         function precio() { return PRUEBA1 ? 1 : (PRECIOS_MXN[actual.tipo] || 0); }
-        function textoBtn() { return 'Pagar $' + precio() + ' MXN'; }
+        function fmt(n) { return (Number(n) || 0).toLocaleString('es-MX'); }
+        function textoBtn() { return 'Pagar $' + fmt(precio()) + ' MXN'; }
         function montar() {
             if (card) return;
             try { var sdk = new ClipSDK(CLIP_KEY); card = sdk.element.create('Card', { theme: 'dark', locale: 'es' }); card.mount('pg-checkout'); }
@@ -1162,7 +1166,12 @@ h1 em,.contador b{background:none;-webkit-background-clip:initial;background-cli
         function abrir(tipo, nombre) {
             actual = { tipo: tipo, nombre: nombre, producto: PRUEBA1 ? 'prueba1' : EN_PAGINA[tipo] };
             $('pg-prod').textContent = PRUEBA1 ? 'Cobro de prueba · ' + nombre : nombre;
-            $('pg-precio').textContent = '$' + precio() + ' MXN';
+            $('pg-precio').textContent = '$' + fmt(precio()) + ' MXN' + (MENSUAL[tipo] && !PRUEBA1 ? ' · 1 mes' : '');
+            actual.servicio = !!MENSUAL[tipo];
+            $('pg-mail-lbl').firstChild.nodeValue = actual.servicio ? 'Correo' : 'Correo de Gmail';
+            $('pg-mail').placeholder = actual.servicio ? 'tucorreo@ejemplo.com' : 'tucorreo@gmail.com';
+            var ay = $('pg-mail-ayuda'); ay.classList.remove('aviso');
+            ay.textContent = actual.servicio ? 'Ahí te llega la confirmación de tu pago.' : AYUDA_GMAIL;
             $('pg-transf').href = urlWhatsApp(MENSAJES_WHATSAPP[tipo]);
             $('pg-msg').textContent = '';
             formulario();
@@ -1187,14 +1196,22 @@ h1 em,.contador b{background:none;-webkit-background-clip:initial;background-cli
 
         // Aviso suave si el correo no es de Gmail
         $('pg-mail').addEventListener('input', function () {
+            if (actual && actual.servicio) return;
             var v = this.value.trim().toLowerCase(), a = $('pg-mail-ayuda'), dom = v.split('@')[1] || '';
             var otro = dom.indexOf('.') > 0 && !/^(gmail|googlemail)\.com$/.test(dom);
             a.classList.toggle('aviso', otro);
             a.textContent = otro ? 'Este correo no es de Gmail. Las guías se abren con una cuenta de Google: si este correo no tiene una, mejor usa tu Gmail.'
-                                 : 'Usa un correo de Gmail (cuenta de Google): ahí te compartimos tus guías para que las abras al instante.';
+                                 : AYUDA_GMAIL;
         });
 
         function aprobado(r, correo) {
+            if (r.servicio) {
+                if (!PRUEBA1) rastrear('track', 'Purchase', { content_name: actual.nombre, value: Number(r.monto) || precio(), currency: 'MXN' });
+                estado('<div class="pg-est">' + OK + '<h3>¡Pago aprobado!</h3><p>Te enviamos la confirmación a <b>' + limpio(correo) + '</b>. En breve te contactamos por WhatsApp para darte tu acceso.</p>'
+                    + '<div class="pg-rec"><div><span>Producto</span><b>' + limpio(r.producto) + '</b></div><div><span>Total</span><b>$' + fmt(r.monto) + ' MXN</b></div>' + (r.tarjeta ? '<div><span>Tarjeta</span><b>•••• ' + limpio(r.tarjeta) + '</b></div>' : '') + '<div><span>Folio</span><b>' + limpio(r.orden) + '</b></div></div>'
+                    + '<a class="pg-btn" href="' + urlWhatsApp('¡Hola! Ya pagué ' + actual.nombre + ' (folio ' + limpio(r.orden) + '). Quiero mi acceso.') + '" target="_blank" rel="noopener">Escribir por WhatsApp para mi acceso</a></div>');
+                return;
+            }
             var gs = (r.entrega && r.entrega.guias) || [];
             if (!gs.length) {
                 estado('<div class="pg-est">' + OK + '<h3>¡Cobro de prueba aprobado!</h3><p>Clip aprobó el cargo de $' + limpio(r.monto) + ' MXN. Puedes reembolsarlo desde tu panel de Clip.</p><div class="pg-rec"><div><span>Folio</span><b>' + limpio(r.orden) + '</b></div>' + (r.tarjeta ? '<div><span>Tarjeta</span><b>•••• ' + limpio(r.tarjeta) + '</b></div>' : '') + '</div><button type="button" class="pg-btn" id="pg-otra2">Probar con otra tarjeta</button></div>');
@@ -1205,7 +1222,7 @@ h1 em,.contador b{background:none;-webkit-background-clip:initial;background-cli
             var lista = gs.map(function (g) { return '<a href="' + limpio(g.url) + '" target="_blank" rel="noopener">' + LIBRO + '<span>Abrir · ' + limpio(g.titulo) + '</span></a>'; }).join('');
             estado('<div class="pg-est">' + OK + '<h3>¡Pago aprobado!</h3><p>' + (gs.length === 1 ? 'Tu guía ya está compartida' : 'Tus ' + gs.length + ' guías ya están compartidas') + ' con <b>' + limpio(correo) + '</b>. Ábrelas con esa cuenta de Google; también te llegaron por correo.</p>'
                 + '<div class="pg-guias">' + lista + '</div>'
-                + '<div class="pg-rec"><div><span>Producto</span><b>' + limpio(r.producto) + '</b></div><div><span>Total</span><b>$' + limpio(r.monto) + ' MXN</b></div>' + (r.tarjeta ? '<div><span>Tarjeta</span><b>•••• ' + limpio(r.tarjeta) + '</b></div>' : '') + '<div><span>Folio</span><b>' + limpio(r.orden) + '</b></div></div>'
+                + '<div class="pg-rec"><div><span>Producto</span><b>' + limpio(r.producto) + '</b></div><div><span>Total</span><b>$' + fmt(r.monto) + ' MXN</b></div>' + (r.tarjeta ? '<div><span>Tarjeta</span><b>•••• ' + limpio(r.tarjeta) + '</b></div>' : '') + '<div><span>Folio</span><b>' + limpio(r.orden) + '</b></div></div>'
                 + '<a class="pg-lin" href="' + urlWhatsApp('¡Hola! Compré ' + actual.nombre + ' (folio ' + limpio(r.orden) + ') y necesito ayuda para abrir mis guías.') + '" target="_blank" rel="noopener">¿No puedes abrirlas? Escríbenos por WhatsApp</a></div>');
         }
         function rechazado(msg) {
