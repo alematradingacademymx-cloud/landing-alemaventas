@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<title>Agenda tu asesoría gratuita · ALEMA Trading Academy</title>
+<meta name="description" content="Aparta tu asesoría gratuita de 30 minutos por Zoom con un mentor de ALEMA Trading Academy.">
+<link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png">
+<meta name="theme-color" content="#070B13">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--fondo:#070B13;--panel:#0D1422;--panel2:#111A2B;--tinta:#E9EDF4;--tenue:#98A2B3;--debil:#6B7588;--ambar:#FEA621;--linea:rgba(255,255,255,.09);--verde:#2BD49A;--wa:#25D366;--rojo:#FF5A64}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{font-family:Lexend,system-ui,sans-serif;background:var(--fondo);color:var(--tinta);min-height:100vh;line-height:1.5;
+  background-image:radial-gradient(900px 500px at 85% -10%,rgba(254,166,33,.10),transparent 60%),radial-gradient(700px 400px at -10% 110%,rgba(254,166,33,.06),transparent 60%)}
+::selection{background:rgba(254,166,33,.35)}
+a{color:inherit}
+.envoltura{width:min(100% - 32px,1080px);margin:0 auto;padding:22px 0 48px}
+.cab{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:34px}
+.marca{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:700;letter-spacing:.02em}
+.marca img{width:38px;height:38px;object-fit:contain}
+.marca small{display:block;font-size:.72rem;font-weight:500;color:var(--tenue);letter-spacing:0}
+.volver{font-size:.85rem;color:var(--tenue);text-decoration:none;border:1px solid var(--linea);padding:8px 14px;border-radius:999px}
+.volver:hover{color:var(--tinta);border-color:rgba(255,255,255,.2)}
+.rejilla{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:40px;align-items:start}
+.intro h1{font-size:clamp(2rem,4.4vw,3rem);line-height:1.08;letter-spacing:-.025em;font-weight:800;text-wrap:balance}
+.intro h1 em{font-style:normal;color:var(--ambar)}
+.intro .lead{margin-top:14px;color:var(--tenue);font-size:1.02rem;max-width:46ch}
+.datos{margin-top:22px;display:grid;gap:10px}
+.dato{display:flex;gap:12px;align-items:flex-start;font-size:.93rem}
+.dato svg{flex:none;width:20px;height:20px;color:var(--ambar);margin-top:2px}
+.dato b{font-weight:600}
+.dato span{color:var(--tenue)}
+.aviso-legal{margin-top:22px;font-size:.78rem;color:var(--debil);max-width:52ch}
+.tarjeta{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--linea);border-radius:22px;padding:22px;box-shadow:0 30px 70px -30px rgba(0,0,0,.7)}
+.pasos{display:flex;gap:6px;margin-bottom:18px}
+.pasos i{flex:1;height:4px;border-radius:9px;background:rgba(255,255,255,.08);transition:background .3s}
+.pasos i.on{background:var(--ambar)}
+.paso-et{font-size:.74rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--ambar)}
+.tarjeta h2{font-size:1.3rem;font-weight:700;margin:2px 0 14px}
+.dias{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;scrollbar-width:thin;scroll-snap-type:x mandatory}
+.dia{flex:none;scroll-snap-align:start;min-width:74px;padding:10px 8px;border-radius:14px;border:1px solid var(--linea);background:rgba(255,255,255,.03);color:var(--tinta);font:inherit;cursor:pointer;text-align:center;transition:border-color .15s,background .15s}
+.dia small{display:block;font-size:.72rem;color:var(--tenue);text-transform:capitalize}
+.dia b{display:block;font-size:1.2rem;line-height:1.2}
+.dia span{display:block;font-size:.72rem;color:var(--tenue)}
+.dia:hover{border-color:rgba(254,166,33,.5)}
+.dia.sel{background:rgba(254,166,33,.14);border-color:var(--ambar)}
+.dia.sel small,.dia.sel span{color:#FFD08A}
+.sub{font-size:.85rem;color:var(--tenue);margin:16px 0 8px}
+.horas{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px}
+.hora{padding:11px 6px;border-radius:12px;border:1px solid var(--linea);background:rgba(255,255,255,.03);color:var(--tinta);font:600 .95rem Lexend,sans-serif;cursor:pointer;transition:border-color .15s,background .15s}
+.hora:hover{border-color:rgba(254,166,33,.5)}
+.hora.sel{background:var(--ambar);border-color:var(--ambar);color:#1A1203}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;margin-top:18px;padding:14px 18px;border:0;border-radius:14px;background:linear-gradient(180deg,#FFBE4D,var(--ambar));color:#2B1C02;font:700 1rem Lexend,sans-serif;cursor:pointer;text-decoration:none;transition:transform .15s,opacity .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn:disabled{opacity:.45;cursor:not-allowed;transform:none}
+.btn-sec{background:transparent;border:1px solid var(--linea);color:var(--tinta);font-weight:600}
+.btn-wa{background:var(--wa);color:#fff}
+.btn svg{width:18px;height:18px;flex:none}
+.lin{display:block;margin-top:12px;text-align:center;font-size:.85rem;color:var(--tenue);background:none;border:0;width:100%;font-family:inherit;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.lin:hover{color:var(--tinta)}
+.elegido{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 14px;border-radius:14px;background:rgba(254,166,33,.08);border:1px solid rgba(254,166,33,.28);margin-bottom:16px;font-size:.92rem}
+.elegido b{color:#FFD08A}
+.elegido button{background:none;border:0;color:var(--tenue);font:500 .82rem Lexend,sans-serif;text-decoration:underline;cursor:pointer}
+label{display:block;font-size:.82rem;font-weight:600;color:var(--tenue);margin-bottom:12px}
+input,select{display:block;width:100%;margin-top:5px;padding:12px 13px;border-radius:12px;border:1px solid var(--linea);background:rgba(255,255,255,.04);color:var(--tinta);font:500 15px Lexend,sans-serif;outline:none;appearance:none}
+select{background-image:linear-gradient(45deg,transparent 50%,var(--tenue) 50%),linear-gradient(135deg,var(--tenue) 50%,transparent 50%);background-position:calc(100% - 18px) 52%,calc(100% - 13px) 52%;background-size:5px 5px;background-repeat:no-repeat;padding-right:34px}
+select option{background:#0D1422}
+input:focus,select:focus{border-color:var(--ambar);box-shadow:0 0 0 3px rgba(254,166,33,.18)}
+input.err,select.err{border-color:var(--rojo)}
+.fila2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.msg{min-height:20px;font-size:.85rem;color:#FF8A90;margin-top:4px}
+.estado{text-align:center;padding:18px 4px 6px}
+.estado h3{font-size:1.25rem;font-weight:700}
+.estado p{color:var(--tenue);font-size:.93rem;margin-top:6px}
+.giro{width:46px;height:46px;margin:10px auto 14px;border-radius:50%;border:4px solid rgba(254,166,33,.2);border-top-color:var(--ambar);animation:gira .9s linear infinite}
+@keyframes gira{to{transform:rotate(360deg)}}
+.ok{width:62px;height:62px;margin:0 auto 12px;border-radius:50%;display:grid;place-items:center;background:rgba(37,211,102,.15);color:var(--wa)}
+.ok svg{width:32px;height:32px}
+.recibo{margin:16px 0 0;padding:12px 14px;border-radius:14px;background:rgba(255,255,255,.04);border:1px solid var(--linea);font-size:.88rem;text-align:left;display:grid;gap:6px}
+.recibo div{display:flex;justify-content:space-between;gap:12px}
+.recibo span{color:var(--tenue)}
+.recibo b{text-align:right}
+.vacio{padding:18px;border-radius:14px;border:1px dashed var(--linea);text-align:center;color:var(--tenue);font-size:.92rem}
+.demo{margin-bottom:14px;padding:8px 12px;border-radius:10px;background:rgba(254,166,33,.12);color:#FFD08A;font-size:.8rem;text-align:center}
+.oculto{display:none!important}
+@media (max-width:860px){.rejilla{grid-template-columns:1fr;gap:26px}.cab{margin-bottom:22px}}
+@media (max-width:420px){.tarjeta{padding:18px;border-radius:18px}.fila2{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}.giro{animation-duration:2.5s}}
+</style>
+</head>
+<body>
+<div class="envoltura">
+  <header class="cab">
+    <a class="marca" href="/"><img src="/images/alema_iso.png.png" alt="ALEMA"><span>ALEMA<small>Trading Academy</small></span></a>
+    <a class="volver" href="/">Volver al sitio</a>
+  </header>
+
+  <div class="rejilla">
+    <section class="intro">
+      <h1>Agenda tu <em>asesoría gratuita</em></h1>
+      <p class="lead">Platica 30 minutos por Zoom con un mentor de ALEMA. Te orientamos según tu nivel y lo que quieres lograr, y resolvemos tus dudas del programa.</p>
+      <div class="datos">
+        <div class="dato"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><p><b>30 minutos</b> <span>· de lunes a viernes por la tarde</span></p></div>
+        <div class="dato"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="14" height="12" rx="2"/><path d="m16 10 6-3v10l-6-3"/></svg><p><b>Por Zoom</b> <span>· desde tu celular o computadora</span></p></div>
+        <div class="dato"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 11h18"/></svg><p><b>Te llega la invitación</b> <span>· a tu correo, con el link de Zoom y recordatorio</span></p></div>
+        <div class="dato"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><p><b>Sin costo y sin compromiso</b> <span>· hora del centro de México</span></p></div>
+      </div>
+      <p class="aviso-legal">ALEMA es una academia, no un bróker. La asesoría es educativa: no damos recomendaciones de inversión ni manejamos dinero de alumnos.</p>
+    </section>
+
+    <section class="tarjeta" aria-live="polite">
+      <div class="demo oculto" id="demo">Modo demostración: horarios de ejemplo, no se guarda ninguna cita.</div>
+      <div class="pasos"><i class="on" id="p1"></i><i id="p2"></i><i id="p3"></i></div>
+
+      <!-- Paso 1: día y hora -->
+      <div id="paso1">
+        <p class="paso-et">Paso 1 de 3</p>
+        <h2>Elige día y hora</h2>
+        <div id="cargando" class="estado"><div class="giro"></div><p>Buscando horarios libres…</p></div>
+        <div id="sinHorarios" class="vacio oculto">Por ahora no hay horarios libres en los próximos días. Escríbenos por WhatsApp y te buscamos un espacio.
+          <a class="btn btn-wa" id="waVacio" href="#" target="_blank" rel="noopener">Escribir por WhatsApp</a></div>
+        <div id="elegir" class="oculto">
+          <div class="dias" id="dias" role="listbox" aria-label="Días disponibles"></div>
+          <p class="sub" id="subHoras">Horarios disponibles</p>
+          <div class="horas" id="horas" role="listbox" aria-label="Horarios disponibles"></div>
+          <button class="btn" type="button" id="btnContinuar" disabled>Continuar</button>
+        </div>
+      </div>
+
+      <!-- Paso 2: datos -->
+      <form id="paso2" class="oculto" novalidate>
+        <p class="paso-et">Paso 2 de 3</p>
+        <h2>Tus datos</h2>
+        <div class="elegido"><span id="elegidoTxt"></span><button type="button" id="btnCambiar">Cambiar</button></div>
+        <label>Nombre completo<input id="fNom" autocomplete="name" placeholder="Tu nombre"></label>
+        <label>Correo<input id="fMail" type="email" autocomplete="email" placeholder="tucorreo@gmail.com"></label>
+        <label>WhatsApp<input id="fTel" inputmode="tel" autocomplete="tel" placeholder="10 dígitos"></label>
+        <div class="fila2">
+          <label>¿Qué te gustaría lograr?
+            <select id="fObj">
+              <option value="">Elige una opción</option>
+              <option>Aprender trading desde cero</option>
+              <option>Ya opero y quiero mejorar</option>
+              <option>Conocer el Programa Académico</option>
+              <option>Dudas sobre las guías</option>
+              <option>Otro</option>
+            </select></label>
+          <label>Tu experiencia
+            <select id="fNiv">
+              <option value="">Elige una opción</option>
+              <option>Nunca he operado</option>
+              <option>Menos de 1 año</option>
+              <option>Más de 1 año</option>
+            </select></label>
+        </div>
+        <p class="msg" id="msg" role="alert"></p>
+        <button class="btn" type="submit" id="btnAgendar">Agendar mi asesoría</button>
+      </form>
+
+      <!-- Paso 3: resultado -->
+      <div id="paso3" class="oculto"></div>
+    </section>
+  </div>
+</div>
+
+<script>
+(function () {
+  // URL de la aplicación web "ALEMA Agenda" (Apps Script). Vacía = modo demostración.
+  var API_AGENDA = '';
+  var WHATSAPP = '5218136462129';
+  var $ = function (i) { return document.getElementById(i); };
+  var limpio = function (x) { return String(x || '').replace(/[<>&"]/g, ''); };
+  var wa = function (t) { return 'https://wa.me/' + WHATSAPP + '?text=' + encodeURIComponent(t); };
+  var DIAS = ['dom', 'lun', 'mar', 'mié', 'jue', 'vie', 'sáb'], MESES = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'];
+  var datos = null, diaSel = null, horaSel = null;
+  function ev(n, d) { try { if (typeof fbq === 'function') fbq('track', n, d || {}); } catch (e) {} }
+  function h12(hm) { var h = +hm.split(':')[0], m = hm.split(':')[1]; return (h > 12 ? h - 12 : h) + ':' + m + ' ' + (h >= 12 ? 'pm' : 'am'); }
+  function paso(n) {
+    ['paso1', 'paso2', 'paso3'].forEach(function (id, i) { $(id).classList.toggle('oculto', i !== n - 1); });
+    ['p1', 'p2', 'p3'].forEach(function (id, i) { $(id).classList.toggle('on', i < n); });
+  }
+  $('waVacio').href = wa('¡Hola! Quiero agendar una asesoría gratuita, pero no encontré horario en la página.');
+
+  // ---- modo demostración (antes de conectar el servidor) ----
+  function demo() {
+    $('demo').classList.remove('oculto');
+    var dias = [], d = new Date(); d.setHours(12, 0, 0, 0);
+    while (dias.length < 8) {
+      d.setDate(d.getDate() + 1);
+      if (d.getDay() === 0 || d.getDay() === 6) continue;
+      var ymd = d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2);
+      var horas = ['13:00', '13:30', '14:00', '14:30'].filter(function (h, i) { return (i + dias.length) % 3 !== 0; });
+      dias.push({ fecha: ymd, etiqueta: DIAS[d.getDay()] + ' ' + d.getDate() + ' ' + MESES[d.getMonth()], horas: horas });
+    }
+    return { ok: true, duracion: 30, dias: dias };
+  }
+
+  async function cargar() {
+    $('cargando').classList.remove('oculto'); $('elegir').classList.add('oculto'); $('sinHorarios').classList.add('oculto');
+    try {
+      datos = API_AGENDA ? await fetch(API_AGENDA + '?accion=horarios&t=' + Date.now()).then(function (r) { return r.json(); }) : demo();
+    } catch (e) { datos = { ok: false }; }
+    $('cargando').classList.add('oculto');
+    if (!datos || !datos.ok) { $('sinHorarios').classList.remove('oculto'); $('sinHorarios').firstChild.textContent = 'No pudimos cargar los horarios. Recarga la página o escríbenos por WhatsApp.'; return; }
+    if (!datos.dias.length) { $('sinHorarios').classList.remove('oculto'); return; }
+    pintarDias();
+    $('elegir').classList.remove('oculto');
+  }
+  function pintarDias() {
+    var c = $('dias'); c.innerHTML = '';
+    datos.dias.forEach(function (d, i) {
+      var p = d.etiqueta.split(' ');
+      var b = document.createElement('button'); b.type = 'button'; b.className = 'dia'; b.setAttribute('role', 'option');
+      b.innerHTML = '<small>' + limpio(p[0]) + '</small><b>' + limpio(p[1]) + '</b><span>' + limpio(p[2]) + '</span>';
+      b.addEventListener('click', function () { elegirDia(i); });
+      c.appendChild(b);
+    });
+    var i = diaSel ? datos.dias.findIndex(function (d) { return d.fecha === diaSel.fecha; }) : 0;
+    elegirDia(i < 0 ? 0 : i);
+  }
+  function elegirDia(i) {
+    diaSel = datos.dias[i]; horaSel = null; $('btnContinuar').disabled = true;
+    [].forEach.call($('dias').children, function (b, j) { b.classList.toggle('sel', j === i); b.setAttribute('aria-selected', j === i); });
+    $('subHoras').textContent = 'Horarios disponibles el ' + diaSel.etiqueta;
+    var c = $('horas'); c.innerHTML = '';
+    diaSel.horas.forEach(function (hm) {
+      var b = document.createElement('button'); b.type = 'button'; b.className = 'hora'; b.textContent = h12(hm); b.setAttribute('role', 'option');
+      b.addEventListener('click', function () {
+        horaSel = hm; [].forEach.call(c.children, function (x) { x.classList.toggle('sel', x === b); x.setAttribute('aria-selected', x === b); });
+        $('btnContinuar').disabled = false;
+      });
+      c.appendChild(b);
+    });
+  }
+  $('btnContinuar').addEventListener('click', function () {
+    if (!diaSel || !horaSel) return;
+    $('elegidoTxt').innerHTML = '<b>' + limpio(diaSel.etiqueta) + ' · ' + h12(horaSel) + '</b> · ' + (datos.duracion || 30) + ' min por Zoom';
+    paso(2); setTimeout(function () { $('fNom').focus({ preventScroll: true }); }, 100);
+  });
+  $('btnCambiar').addEventListener('click', function () { paso(1); });
+
+  document.querySelectorAll('#paso2 input,#paso2 select').forEach(function (x) {
+    x.addEventListener(x.tagName === 'SELECT' ? 'change' : 'input', function () { if (x.classList.contains('err')) { x.classList.remove('err'); $('msg').textContent = ''; } });
+  });
+  $('paso2').addEventListener('submit', async function (e) {
+    e.preventDefault(); var m = $('msg'); m.textContent = '';
+    document.querySelectorAll('#paso2 input,#paso2 select').forEach(function (x) { x.classList.remove('err'); });
+    var falta = null;
+    if (!$('fNom').value.trim()) falta = ['fNom', 'Escribe tu nombre.'];
+    else if (!/^\S+@\S+\.\S+$/.test($('fMail').value.trim())) falta = ['fMail', 'Escribe un correo válido: ahí te llega la invitación.'];
+    else if ($('fTel').value.replace(/\D/g, '').length < 10) falta = ['fTel', 'Escribe tu WhatsApp a 10 dígitos.'];
+    else if (!$('fObj').value) falta = ['fObj', 'Cuéntanos qué te gustaría lograr.'];
+    else if (!$('fNiv').value) falta = ['fNiv', 'Elige tu experiencia.'];
+    if (falta) { $(falta[0]).classList.add('err'); $(falta[0]).focus(); m.textContent = falta[1]; return; }
+    var b = $('btnAgendar'); b.disabled = true; b.textContent = 'Agendando…';
+    var cuerpo = { accion: 'agendar', fecha: diaSel.fecha, hora: horaSel, nombre: $('fNom').value.trim(), correo: $('fMail').value.trim(), telefono: $('fTel').value, objetivo: $('fObj').value, nivel: $('fNiv').value };
+    var r;
+    try {
+      r = API_AGENDA ? await fetch(API_AGENDA, { method: 'POST', body: JSON.stringify(cuerpo) }).then(function (x) { return x.json(); })
+                     : { ok: true, folio: 'AS-DEMO', cuando: diaSel.etiqueta + ' a las ' + h12(horaSel), zoom: '#', duracion: 30 };
+    } catch (err) { r = { ok: false, error: 'No hay conexión. Intenta de nuevo o escríbenos por WhatsApp.' }; }
+    b.disabled = false; b.textContent = 'Agendar mi asesoría';
+    if (!r || !r.ok) {
+      m.textContent = (r && r.error) || 'No pudimos agendar tu asesoría. Intenta de nuevo.';
+      if (r && r.ocupado) { paso(1); cargar(); }
+      return;
+    }
+    ev('Schedule', { content_name: 'Asesoría gratuita' });
+    $('paso3').innerHTML = '<div class="estado"><div class="ok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></div>'
+      + '<h3>¡Listo, tu asesoría está agendada!</h3><p>Te enviamos la invitación con el link de Zoom a <b>' + limpio(cuerpo.correo) + '</b>. El día de tu asesoría también te llega un recordatorio.</p>'
+      + '<div class="recibo"><div><span>Cuándo</span><b>' + limpio(r.cuando) + '</b></div><div><span>Duración</span><b>' + limpio(r.duracion) + ' min por Zoom</b></div><div><span>Folio</span><b>' + limpio(r.folio) + '</b></div></div>'
+      + (r.zoom ? '<a class="btn" href="' + limpio(r.zoom) + '" target="_blank" rel="noopener">Guardar el link de Zoom</a>' : '')
+      + '<a class="lin" href="' + wa('¡Hola! Agendé mi asesoría gratuita (folio ' + limpio(r.folio) + ') para el ' + limpio(r.cuando) + '. Tengo una duda.') + '" target="_blank" rel="noopener">¿Necesitas cambiarla? Escríbenos por WhatsApp</a></div>';
+    paso(3);
+  });
+
+  cargar();
+})();
+</script>
+</body>
+</html>
