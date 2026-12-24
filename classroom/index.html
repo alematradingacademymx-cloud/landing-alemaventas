@@ -90,6 +90,10 @@ h2{font-size:30px;font-weight:700;line-height:1.15}
 .prog{flex:1;height:6px;border-radius:99px;background:rgba(255,255,255,.2);overflow:hidden}
 .prog i{display:block;height:100%;width:0;background:var(--oro)}
 .tiempo{font-size:13px;color:#ddd;font-variant-numeric:tabular-nums}
+/* controles: ocultos fuera del video para no tapar los subtítulos */
+.ctrl{opacity:0;pointer-events:none;transition:opacity .25s ease}
+@media (hover:hover){.player:hover .ctrl{opacity:1;pointer-events:auto}}
+.player.ver .ctrl,.player.pausa .ctrl,.player:has(:focus-visible) .ctrl{opacity:1;pointer-events:auto}
 .grande{position:absolute;inset:0;margin:auto;width:84px;height:84px;border-radius:50%;border:0;background:rgba(254,166,33,.92);display:grid;place-items:center}
 .grande svg{width:34px;height:34px;color:#2B1C02}
 .aviso{margin-top:14px;padding:14px 16px;border-radius:14px;background:rgba(255,215,94,.07);border:1px solid rgba(255,215,94,.25);font-size:14px;color:var(--muted);line-height:1.5}
@@ -615,6 +619,9 @@ async function iniciarVideo(p){TOCADO=true;
   VID.addEventListener('ended',async()=>{if(!VID)return;maxVisto=VID.duration||maxVisto;const v=VID;VID=null;clearInterval(timerM);const r=await enviarProgreso(true);delete CACHE_TEMA[TEMA.tema.id];CACHE_RUTA=null;try{v.removeAttribute('src');v.load()}catch(e){}terminoVideo(r)});
   VID.addEventListener('error',()=>{if(!VID||!VID.getAttribute('src'))return;pl.innerHTML='<p class="cargando" style="padding-top:22%">No se pudo cargar el video. Recarga la página para intentarlo de nuevo.</p>'});
   $('bPlay').addEventListener('click',()=>VID.paused?VID.play():VID.pause());
+  {let tV=0;const mostrar=()=>{pl.classList.add('ver');clearTimeout(tV);tV=setTimeout(()=>pl.classList.remove('ver'),3000)};
+   pl.addEventListener('touchstart',mostrar,{passive:true});
+   VID.addEventListener('pause',()=>pl.classList.add('pausa'));VID.addEventListener('play',()=>pl.classList.remove('pausa'))}
   $('bFull').addEventListener('click',()=>{const el=$('player');document.fullscreenElement?document.exitFullscreen():(el.requestFullscreen?el.requestFullscreen():null)?.catch?.(()=>{})});
   moverMarca();timerM=setInterval(moverMarca,7000);
 }
