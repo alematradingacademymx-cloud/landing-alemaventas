@@ -96,6 +96,19 @@ h2{font-size:30px;font-weight:700;line-height:1.15}
 .player.ver .ctrl,.player.pausa .ctrl,.player:has(:focus-visible) .ctrl{opacity:1;pointer-events:auto}
 .grande{position:absolute;inset:0;margin:auto;width:84px;height:84px;border-radius:50%;border:0;background:rgba(254,166,33,.92);display:grid;place-items:center}
 .grande svg{width:34px;height:34px;color:#2B1C02}
+/* video interactivo */
+.vi-wrap{position:relative}
+.elige{position:absolute;left:0;right:0;bottom:0;top:18px;border-radius:16px;background:rgba(6,10,18,.86);display:flex;flex-direction:column;justify-content:center;gap:16px;padding:24px 28px;animation:aparece .35s ease-out}
+@keyframes aparece{from{opacity:0}to{opacity:1}}
+.elige-q{font-size:26px;font-weight:800;color:var(--oro);text-align:center}
+.elige-ops{display:grid;gap:10px;max-width:760px;width:100%;margin:0 auto}
+.opc{display:flex;align-items:center;gap:14px;text-align:left;min-height:56px;padding:10px 16px;border-radius:14px;border:1px solid var(--line);background:rgba(255,255,255,.06);color:var(--ink);font:inherit;font-size:16px;font-weight:600;cursor:pointer;transition:border-color .2s,background .2s}
+.opc:hover,.opc:focus-visible{border-color:rgba(255,215,94,.7);background:rgba(255,215,94,.09);outline:none}
+.opc-l{flex:none;width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:rgba(255,215,94,.16);color:var(--oro);font-weight:800}
+@media (max-width:720px){.elige{position:static;margin-top:12px;padding:18px;background:rgba(255,255,255,.03);border:1px solid var(--line)}.elige-q{font-size:21px}.opc{font-size:15px}}
+@media (prefers-reduced-motion:reduce){.elige{animation:none}}
+.resultado.medio{background:rgba(254,166,33,.09);border:1px solid rgba(254,166,33,.45)}
+.resultado .elegiste{display:block;margin-top:8px;font-size:15px;color:var(--muted)}
 .aviso{margin-top:14px;padding:14px 16px;border-radius:14px;background:rgba(255,215,94,.07);border:1px solid rgba(255,215,94,.25);font-size:14px;color:var(--muted);line-height:1.5}
 .aviso b{color:var(--ink)}
 .acciones{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
@@ -450,7 +463,7 @@ const IC={
  pausa:'<svg viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>',
  full:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>'
 };
-const NOMBRE_TIPO={video:'Video',ejercicio:'Ejercicio',evaluacion:'Evaluación'};
+const NOMBRE_TIPO={video:'Video',ejercicio:'Ejercicio',evaluacion:'Evaluación',interactivo:'Video interactivo'};
 let TOKEN=null,USR=null,RUTA=null,TEMA=null,PASO=null,WA='',REPASO=false;
 const guardar=(k,v)=>{try{v==null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch(e){}};
 const leer=k=>{try{return localStorage.getItem(k)}catch(e){return null}};
@@ -565,7 +578,7 @@ function pintarTema(j,pasoAbrir){
 }
 function botonPaso(p,actual){
   const hecho=p.estado==='completado',bloq=p.estado==='bloqueado';
-  const sub=bloq?'Bloqueado':hecho?(p.tipo==='video'?'Visto':'Completado'+(p.calificacion!=null?' · '+p.calificacion:'')):p.estado==='agotado'?'Sin intentos':p.estado==='en_curso'?'En curso':'Disponible';
+  const sub=bloq?'Bloqueado':hecho?((p.tipo==='video'||p.tipo==='interactivo')?'Visto':'Completado'+(p.calificacion!=null?' · '+p.calificacion:'')):p.estado==='agotado'?'Sin intentos':p.estado==='en_curso'?'En curso':'Disponible';
   return `<button class="paso ${hecho?'hecho':''} ${p.paso===actual?'activo':''}" type="button" data-paso="${p.paso}" ${bloq?'disabled':''}>
    <span class="pi">${hecho?IC.hecho:bloq?IC.candado:IC[p.tipo]||IC.video}</span><span class="pt">${esc(p.titulo)}<small>${NOMBRE_TIPO[p.tipo]||''} · ${esc(sub)}</small></span></button>`;
 }
@@ -574,6 +587,7 @@ function abrirPaso(n){
   $('main').querySelectorAll('.paso').forEach(b=>b.classList.toggle('activo',+b.dataset.paso===n));
   const z=$('zona');
   if(p.tipo==='video') return panelVideo(z,p);
+  if(p.tipo==='interactivo') return panelInteractivo(z,p);
   return panelPreguntas(z,p);
 }
 
@@ -624,6 +638,63 @@ async function iniciarVideo(p){TOCADO=true;
    VID.addEventListener('pause',()=>pl.classList.add('pausa'));VID.addEventListener('play',()=>pl.classList.remove('pausa'))}
   $('bFull').addEventListener('click',()=>{const el=$('player');document.fullscreenElement?document.exitFullscreen():(el.requestFullscreen?el.requestFullscreen():null)?.catch?.(()=>{})});
   moverMarca();timerM=setInterval(moverMarca,7000);
+}
+// ---- video interactivo: situación → el alumno elige → desenlace ----
+let VI_PASO=null;
+function panelInteractivo(z,p){VI_PASO=p;const hecho=p.estado==='completado';
+  z.innerHTML=`<div class="panel"><h3>${esc(p.titulo)}</h3><p class="sub">Video interactivo · tú decides la jugada · no se puede adelantar</p>
+   <div class="vi-wrap" id="viWrap"><div class="player" id="player"><button class="grande" type="button" id="bGrande" aria-label="Reproducir">${IC.play}</button></div></div>
+   <p class="aviso"><b>Cómo funciona:</b> mira la situación completa. Al final el video se detiene y tú eliges qué hacer. Después verás qué pasó con tu decisión${hecho?'. Ya lo completaste: puedes verlo otra vez y probar otras opciones.':'.'}</p></div>`;
+  $('bGrande').addEventListener('click',()=>viReproducir(p,'s'),{once:true});
+}
+async function viReproducir(p,clip){TOCADO=true;
+  const w=$('viWrap'),pl=$('player');const e0=w.querySelector('.elige');if(e0)e0.remove();
+  pl.innerHTML='<div class="cargador" role="status"><div class="velas" aria-hidden="true"><span class="vela"></span><span class="vela"></span><span class="vela"></span></div><span>Cargando tu video…</span></div>';
+  const j=await api('video',{tema:TEMA.tema.id,paso:p.paso,clip});
+  if(!j.ok){pl.outerHTML=`<p class="aviso"><b>${esc(j.error)}</b></p>`;return}
+  pl.innerHTML=`<video id="vid" playsinline preload="auto" controlslist="nodownload noplaybackrate" disablepictureinpicture></video>
+   <span class="marca-agua" id="marca">${esc(j.marca)}</span>
+   <div class="ctrl"><button type="button" id="bPlay" aria-label="Pausar">${IC.pausa}</button><span class="prog"><i id="pBar"></i></span><span class="tiempo" id="tTime">0:00</span><button type="button" id="bFull" aria-label="Pantalla completa">${IC.full}</button></div>`;
+  VID=$('vid');maxVisto=0;
+  if(j.datos){const bin=atob(j.datos),arr=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)arr[i]=bin.charCodeAt(i);
+    if(BLOB)URL.revokeObjectURL(BLOB);BLOB=URL.createObjectURL(new Blob([arr],{type:j.tipo||'video/mp4'}));VID.src=BLOB}
+  else VID.src=j.url;
+  VID.addEventListener('contextmenu',e=>e.preventDefault());
+  VID.addEventListener('loadedmetadata',()=>{VID.play().catch(()=>{})},{once:true});
+  VID.addEventListener('timeupdate',()=>{
+    if(!VID||!$('pBar'))return;
+    if(VID.currentTime>maxVisto+1.5){VID.currentTime=maxVisto;return}
+    if(!VID.seeking&&VID.currentTime>maxVisto)maxVisto=VID.currentTime;
+    const d=VID.duration||1;$('pBar').style.width=(VID.currentTime/d*100)+'%';$('tTime').textContent=fmt(VID.currentTime)+' / '+fmt(d)});
+  VID.addEventListener('seeking',()=>{if(VID&&VID.currentTime>maxVisto+1.5)VID.currentTime=maxVisto});
+  VID.addEventListener('play',()=>{if($('bPlay'))$('bPlay').innerHTML=IC.pausa});
+  VID.addEventListener('pause',()=>{if(VID&&$('bPlay'))$('bPlay').innerHTML=IC.play});
+  VID.addEventListener('ended',()=>{if(!VID)return;const v=VID;VID=null;clearInterval(timerM);
+    if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});
+    if(clip==='s')viElegir(p);else{try{v.removeAttribute('src');v.load()}catch(e){}viResultado(p,clip)}});
+  VID.addEventListener('error',()=>{if(!VID||!VID.getAttribute('src'))return;pl.innerHTML='<p class="cargando" style="padding-top:22%">No se pudo cargar el video. Recarga la página para intentarlo de nuevo.</p>'});
+  $('bPlay').addEventListener('click',()=>VID.paused?VID.play():VID.pause());
+  {let tV=0;const mostrar=()=>{pl.classList.add('ver');clearTimeout(tV);tV=setTimeout(()=>pl.classList.remove('ver'),3000)};
+   pl.addEventListener('touchstart',mostrar,{passive:true});
+   VID.addEventListener('pause',()=>pl.classList.add('pausa'));VID.addEventListener('play',()=>pl.classList.remove('pausa'))}
+  $('bFull').addEventListener('click',()=>{const el=$('player');document.fullscreenElement?document.exitFullscreen():(el.requestFullscreen?el.requestFullscreen():null)?.catch?.(()=>{})});
+  moverMarca();timerM=setInterval(moverMarca,7000);
+}
+function viElegir(p){const d=p.interactivo||{opciones:[]},w=$('viWrap');if(!w)return;
+  const pl=$('player');if(pl){pl.classList.remove('pausa','ver');const c=pl.querySelector('.ctrl');if(c)c.remove()}
+  const el=document.createElement('div');el.className='elige';el.setAttribute('role','group');el.setAttribute('aria-label','Elige una opción');
+  el.innerHTML=`<p class="elige-q">${esc(d.pregunta||'¿Qué haces?')}</p><div class="elige-ops">${d.opciones.map((o,i)=>`<button type="button" class="opc" data-i="${i}"><span class="opc-l">${'ABCD'[i]}</span><span>${esc(o.t)}</span></button>`).join('')}</div>`;
+  w.appendChild(el);
+  el.querySelectorAll('.opc').forEach(b=>b.addEventListener('click',()=>{TOCADO=true;el.remove();viReproducir(p,+b.dataset.i)}));
+}
+async function viResultado(p,i){const o=(p.interactivo.opciones||[])[i]||{};
+  try{await api('progreso',{tema:TEMA.tema.id,paso:p.paso,segundo:0,fin:true,eleccion:i})}catch(e){}
+  delete CACHE_TEMA[TEMA.tema.id];CACHE_RUTA=null;
+  const K={ok:['ok','Buena decisión'],medio:['medio','Decisión a medias'],mal:['no','Esa no era la jugada']}[o.r]||['ok','Listo'];
+  $('zona').innerHTML=`<div class="panel"><h3>${esc(p.titulo)}</h3><div class="resultado ${K[0]}"><b>${K[1]}</b><span class="elegiste">Elegiste: ${esc(o.t||'')}</span></div>
+   <div class="acciones"><button class="btn btn-sec" type="button" id="bOtra">Probar otra opción</button><button class="btn btn-oro" type="button" id="bSig">Continuar</button></div></div>`;
+  $('bOtra').addEventListener('click',()=>{panelInteractivo($('zona'),p);viElegir(p)});
+  $('bSig').addEventListener('click',()=>verTema(TEMA.tema.id));
 }
 function moverMarca(){const m=$('marca');if(!m)return;m.style.left=(5+Math.random()*60)+'%';m.style.top=(6+Math.random()*70)+'%'}
 function fmt(s){s=Math.floor(s||0);return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')}
