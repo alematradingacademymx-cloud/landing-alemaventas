@@ -69,12 +69,12 @@ h1 span{color:var(--oro)}
 .distintivo svg{flex:none;width:18px;height:18px;color:var(--oro)}
 .distintivo b{color:var(--oro);font-weight:800}
 
-.btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:60px;margin-top:20px;border-radius:18px;border:0;font:800 18px Lexend,sans-serif;text-decoration:none;cursor:pointer}
+.btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:60px;margin-top:20px;border-radius:18px;border:0;font:800 18px Lexend,sans-serif;text-decoration:none;cursor:pointer;padding:10px 18px;text-align:center;line-height:1.25}
 .btn svg{width:22px;height:22px;flex:none}
 .btn-clip{color:#2B1C02;background:linear-gradient(180deg,#FFD58A,#FEA621 55%,#F08F0C);box-shadow:0 18px 34px -14px rgba(254,166,33,.9)}
 .btn-wa{min-height:54px;margin-top:12px;font-size:16px;color:#04140A;background:linear-gradient(180deg,#3BE07E,#25D366 55%,#1DB455)}
 .btn-linea{min-height:50px;margin-top:10px;font-size:14.5px;font-weight:700;color:var(--ink);background:rgba(255,255,255,.04);border:1px solid var(--line)}
-.seguro{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:10px;font-size:12.5px;color:var(--faint)}
+.seguro{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:10px;font-size:12.5px;color:var(--faint);text-align:center}
 .seguro svg{width:15px;height:15px;color:var(--wa)}
 .pasos{margin-top:26px;padding:18px;border-radius:20px;background:rgba(255,255,255,.035);border:1px solid var(--line)}
 .pasos h2{font-size:13px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--ambar);margin-bottom:12px}
@@ -102,10 +102,13 @@ h1 span{color:var(--oro)}
 .btn-muestra{margin-top:12px}
 /* visor de guías (vista previa) */
 .ver-guias{margin-top:30px}
+.ver-guias{text-align:center}
 .ver-guias h2{font-size:18px;font-weight:800;margin-bottom:4px}
 .ver-guias p{font-size:13.5px;color:var(--muted);margin-bottom:6px}
-.btn-ver{justify-content:flex-start;gap:10px;text-align:left}
+.btn-ver{justify-content:center;gap:10px;text-align:center}
 .btn-ver svg{flex:none;width:18px;height:18px;color:var(--oro)}
+.ver-t{display:flex;flex-direction:column;align-items:center;gap:1px}
+.ver-t small{font-size:11.5px;font-weight:700;letter-spacing:.04em;color:var(--oro)}
 .visor{position:fixed;inset:0;z-index:50;background:rgba(4,7,13,.96);display:flex;flex-direction:column}
 .visor[hidden]{display:none}
 .visor-cab{display:flex;align-items:center;gap:12px;padding:12px 16px;border-bottom:1px solid var(--line);background:#070C16}
@@ -229,9 +232,9 @@ h1 span{color:var(--oro)}
   <section class="ver-guias" aria-label="Vista previa de las guías">
     <h2>Mira las primeras páginas</h2>
     <p>Hojea el inicio de cada guía antes de comprar.</p>
-    <button class="btn btn-linea btn-ver" type="button" data-guia="manual"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>Visualizar guía · Manual del Trader Básico</button>
-    <button class="btn btn-linea btn-ver" type="button" data-guia="accion"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>Visualizar guía · Guía de Acción del Precio</button>
-    <button class="btn btn-linea btn-ver" type="button" data-guia="inicial"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>Visualizar guía · Guía Inicial del Trader Completa</button>
+    <button class="btn btn-linea btn-ver" type="button" data-guia="manual"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><span class="ver-t"><small>Visualizar guía</small>Manual del Trader Básico</span></button>
+    <button class="btn btn-linea btn-ver" type="button" data-guia="accion"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><span class="ver-t"><small>Visualizar guía</small>Guía de Acción del Precio</span></button>
+    <button class="btn btn-linea btn-ver" type="button" data-guia="inicial"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><span class="ver-t"><small>Visualizar guía</small>Guía Inicial del Trader Completa</span></button>
   </section>
   <div class="visor" id="visor" hidden role="dialog" aria-modal="true" aria-labelledby="visorT">
     <div class="visor-cab"><b id="visorT">Vista previa<small>Primeras 5 páginas</small></b><button class="visor-x" type="button" id="visorX" aria-label="Cerrar vista previa">×</button></div>
