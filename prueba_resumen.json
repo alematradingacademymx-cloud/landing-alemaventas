@@ -1,0 +1,38 @@
+{
+ "EURUSD": {
+  "instr": "EURUSD",
+  "completo": true,
+  "escala": 100000,
+  "refYahoo": 1.08648,
+  "ultimoDuka": 1.08825,
+  "h1": 92986,
+  "h1Desde": "2012-01-01T22:00:00.000Z",
+  "h1ConVolumen": 100,
+  "m1": 30303,
+  "m1ConVolumen": 100
+ },
+ "GER40": {
+  "instr": "DEUIDXEUR",
+  "completo": true,
+  "escala": 1000,
+  "refYahoo": 25558.8,
+  "ultimoDuka": 25484.066,
+  "h1": 70368,
+  "h1Desde": "2013-09-30T14:00:00.000Z",
+  "h1ConVolumen": 99,
+  "m1": 27961,
+  "m1ConVolumen": 100
+ },
+ "NVDA": {
+  "instr": "NVDAUSUSD",
+  "completo": true,
+  "escala": 1000,
+  "refYahoo": 157.19,
+  "ultimoDuka": 152.447,
+  "h1": 17353,
+  "h1Desde": "2017-01-26T14:00:00.000Z",
+  "h1ConVolumen": 100,
+  "m1": 7620,
+  "m1ConVolumen": 100
+ }
+}
